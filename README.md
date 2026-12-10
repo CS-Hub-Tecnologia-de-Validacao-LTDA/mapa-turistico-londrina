@@ -1,5 +1,7 @@
 # Visite Londrina — Guia & Mapa Turístico Interativo
 
+**Acesso público:** https://teamolondrina.com.br/ *(espelho Cloudflare Pages: https://mapa-turistico-londrina.pages.dev/)*
+
 Guia e mapa turístico interativo, aberto e editorial de **Londrina (PR)**, construído em parceria entre a **Simprax** (`www.simprax.ai`), a **Nossa Comunidade Sustentável — NCS** (`www.ncs.org.br`) e a **Prof.ª Eliane Aparecida Candoti** (conselheira do COMTUR) como bem público digital aberto à governança compartilhada com o **COMTUR**, a **CODEL**, o **Londrina Convention & Visitors Bureau (LCVB)** e o trade turístico local.
 
 ## O que o guia entrega

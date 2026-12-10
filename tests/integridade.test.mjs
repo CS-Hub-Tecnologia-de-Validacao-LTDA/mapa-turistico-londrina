@@ -159,5 +159,6 @@ test('integridade factual, jurídica e WCAG AA crítica (v3)', () => {
   const html = readFileSync(resolve(RAIZ, 'index.html'), 'utf8');
   assert.ok(!html.includes('46 lugares') && !html.includes('46 atrativos'), 'Sem contagem 46 hardcoded no index.html');
   assert.ok(!/<button[^>]*>[\s\S]*?<h1/i.test(html), 'HTML5 válido: <h1> não pode ficar dentro de <button>');
-  assert.ok(html.includes('https://mapa-turistico-londrina.pages.dev/og-visite-londrina.png'), 'og:image absoluto obrigatório');
+  assert.ok(html.includes('rel="canonical" href="https://teamolondrina.com.br/"'), 'link rel=canonical oficial obrigatório');
+  assert.ok(html.includes('https://teamolondrina.com.br/og-visite-londrina.png'), 'og:image absoluto oficial obrigatório');
 });

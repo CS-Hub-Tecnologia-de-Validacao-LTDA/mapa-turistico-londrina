@@ -445,8 +445,10 @@ export class PortfolioComturModal {
     if (!canvas) return;
 
     const urlBase =
-      window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
-        ? 'https://mapa-turistico-londrina.pages.dev/'
+      window.location.hostname === '127.0.0.1' ||
+      window.location.hostname === 'localhost' ||
+      window.location.hostname.endsWith('.pages.dev')
+        ? 'https://teamolondrina.com.br/'
         : `${window.location.origin}${window.location.pathname}`;
 
     let timer: number | undefined;
