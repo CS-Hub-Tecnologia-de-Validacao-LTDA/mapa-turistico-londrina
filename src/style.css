@@ -351,6 +351,133 @@ a {
   color: var(--ink-sec);
 }
 
+/* ===== MOTOR CARTOGRÁFICO 2D FALLBACK (SEM WEBGL) ===== */
+.mapa2d-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #efe8da;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.mapa2d-root.is-dragging {
+  cursor: grabbing;
+}
+
+.mapa2d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mapa2d-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.mapa2d-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.mapa2d-user-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 25;
+}
+
+.mapa2d-ctrl-nav {
+  position: absolute;
+  right: 12px;
+  bottom: 44px;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  box-shadow: var(--sombra-sm);
+  overflow: hidden;
+}
+
+.mapa2d-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mapa2d-ctrl-btn + .mapa2d-ctrl-btn {
+  border-top: 1px solid var(--borda);
+}
+
+.mapa2d-ctrl-btn:hover {
+  background: var(--bg-suave);
+  color: var(--terra);
+}
+
+.mapa2d-scale {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 26;
+  padding: 1px 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-sec);
+  background: rgba(255, 253, 248, 0.88);
+  border: 1.5px solid var(--ink-sec);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  pointer-events: none;
+  transition: left 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.mapa2d-attrib {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid var(--borda);
+  font-size: 0.67rem;
+  color: var(--ink-muted);
+  max-width: calc(100vw - 140px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mapa2d-modo-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(152, 54, 34, 0.12);
+  color: var(--terra);
+  font-weight: 700;
+}
+
 /* ===== CADERNO DE CAMPO FLUTUANTE (DESKTOP) ===== */
 .painel-lateral {
   position: absolute;
@@ -989,15 +1116,16 @@ a {
 @media (min-width: 960px) {
   .roteiro-banner {
     left: 192px;
-    max-width: min(400px, calc(100% - 620px));
+    max-width: min(440px, calc(100% - 580px));
   }
 
   .workspace.is-sidebar-visivel .roteiro-banner {
     left: calc(var(--sidebar-w) + 24px);
-    max-width: min(400px, calc(100% - var(--sidebar-w) - 320px));
+    max-width: min(440px, calc(100% - var(--sidebar-w) - 300px));
   }
 
-  .workspace.is-sidebar-visivel .maplibregl-ctrl-bottom-left {
+  .workspace.is-sidebar-visivel .maplibregl-ctrl-bottom-left,
+  .workspace.is-sidebar-visivel .mapa2d-scale {
     left: calc(var(--sidebar-w) + 22px);
   }
 }
@@ -2899,6 +3027,19 @@ a {
 
   .pass-placar {
     text-align: left;
+  }
+
+  .mapa2d-scale {
+    bottom: 108px;
+  }
+
+  .mapa2d-attrib {
+    bottom: 106px;
+    font-size: 0.62rem;
+  }
+
+  .mapa2d-ctrl-nav {
+    bottom: 138px;
   }
 }
 

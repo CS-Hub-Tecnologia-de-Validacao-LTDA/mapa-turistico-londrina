@@ -10,6 +10,7 @@ import {
 import { escapeHtml } from '../lib/html';
 import { pinMedalhaoSvg } from '../lib/icones';
 import type { Atrativo, Regiao, Roteiro } from '../types';
+import type { Mapa2DFallback } from './Mapa2DFallback';
 
 const CENTRO_PADRAO: [number, number] = [-51.1615, -23.3185];
 const ZOOM_PADRAO = 12.7;
@@ -52,6 +53,10 @@ interface RegistroMarker {
 
 export class MapaInterativo {
   private map: MapLibreMap | null = null;
+  private fallback2d: Mapa2DFallback | null = null;
+  private usandoFallback2D = false;
+  private destruido = false;
+  private acaoPendenteFallback: (() => void) | null = null;
   private container: HTMLElement;
   private markers = new Map<string, RegistroMarker>();
   private userMarker: Marker | null = null;
@@ -79,6 +84,14 @@ export class MapaInterativo {
     this.onSelecionarAtrativo = opcoes.onSelecionarAtrativo;
     this.isSidebarVisivelDesktop = opcoes.isSidebarVisivelDesktop || (() => window.innerWidth >= 960);
 
+    const forcar2D =
+      typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('modo') === '2d';
+
+    if (forcar2D) {
+      this.ativarFallback2D();
+      return;
+    }
+
     try {
       this.map = new maplibregl.Map({
         container: opcoes.container,
@@ -90,8 +103,9 @@ export class MapaInterativo {
         maxBounds: LIMITES_LONDRINA,
         attributionControl: false,
       });
-    } catch {
-      this.renderizarFallbackSemWebGL();
+    } catch (erro) {
+      console.warn('[Visite Londrina] WebGL indisponível; ativando motor cartográfico 2D:', erro);
+      this.ativarFallback2D();
       return;
     }
 
@@ -165,8 +179,14 @@ export class MapaInterativo {
   }
 
   public destroy(): void {
+    this.destruido = true;
+    this.acaoPendenteFallback = null;
     window.clearTimeout(this.fallbackTimer);
     this.estiloVersao++;
+    if (this.fallback2d) {
+      this.fallback2d.destroy();
+      this.fallback2d = null;
+    }
     for (const reg of this.markers.values()) {
       reg.marker.remove();
     }
@@ -179,6 +199,38 @@ export class MapaInterativo {
       this.map.remove();
       this.map = null;
     }
+  }
+
+  private ativarFallback2D(): void {
+    this.usandoFallback2D = true;
+    void import('./Mapa2DFallback')
+      .then(({ Mapa2DFallback }) => {
+        if (this.destruido) return;
+        const mapa2d = new Mapa2DFallback({
+          container: this.container,
+          onSelecionarAtrativo: this.onSelecionarAtrativo,
+          obterPaddingCamera: (fichaAberta) => this.obterPaddingCamera(fichaAberta),
+        });
+        this.fallback2d = mapa2d;
+        mapa2d.alternarDistritos(this.mostrarDistritos);
+        mapa2d.alternarFerrovia(this.mostrarFerrovia);
+        if (this.ultimosAtrativos.length > 0) {
+          mapa2d.atualizarMarcadores(
+            this.ultimosAtrativos,
+            this.ultimosVisitados,
+            this.roteiroPendente,
+            this.selecionadoId,
+          );
+        }
+        if (this.acaoPendenteFallback) {
+          const acao = this.acaoPendenteFallback;
+          this.acaoPendenteFallback = null;
+          acao();
+        }
+      })
+      .catch(() => {
+        if (!this.destruido) this.renderizarFallbackSemWebGL();
+      });
   }
 
   private renderizarFallbackSemWebGL(): void {
@@ -669,6 +721,11 @@ export class MapaInterativo {
     this.roteiroPendente = roteiroAtivo;
     this.selecionadoId = selecionadoId;
 
+    if (this.fallback2d) {
+      this.fallback2d.atualizarMarcadores(atrativosVisiveis, visitados, roteiroAtivo, selecionadoId);
+      return;
+    }
+
     const map = this.map;
     if (!map) return;
 
@@ -849,9 +906,17 @@ export class MapaInterativo {
   }
 
   public voarParaAtrativo(atrativo: Atrativo, fichaAberta = true): void {
+    this.selecionadoId = atrativo.id;
+    if (this.fallback2d) {
+      this.fallback2d.voarParaAtrativo(atrativo, fichaAberta);
+      return;
+    }
+    if (this.usandoFallback2D) {
+      this.acaoPendenteFallback = () => this.fallback2d?.voarParaAtrativo(atrativo, fichaAberta);
+      return;
+    }
     const map = this.map;
     if (!map) return;
-    this.selecionadoId = atrativo.id;
 
     const zoomAlvo = Math.max(map.getZoom(), atrativo.regiao === 'distritos-rurais' ? 12.6 : 15.1);
 
@@ -864,6 +929,14 @@ export class MapaInterativo {
   }
 
   public voarParaRegiao(regiao: Regiao, fichaAberta = false): void {
+    if (this.fallback2d) {
+      this.fallback2d.voarParaRegiao(regiao, fichaAberta);
+      return;
+    }
+    if (this.usandoFallback2D) {
+      this.acaoPendenteFallback = () => this.fallback2d?.voarParaRegiao(regiao, fichaAberta);
+      return;
+    }
     const map = this.map;
     if (!map) return;
     map.flyTo({
@@ -875,6 +948,14 @@ export class MapaInterativo {
   }
 
   public enquadrarRoteiro(roteiro: Roteiro, fichaAberta = false): void {
+    if (this.fallback2d) {
+      this.fallback2d.enquadrarRoteiro(roteiro, fichaAberta);
+      return;
+    }
+    if (this.usandoFallback2D) {
+      this.acaoPendenteFallback = () => this.fallback2d?.enquadrarRoteiro(roteiro, fichaAberta);
+      return;
+    }
     const map = this.map;
     if (!map) return;
     const bounds = new LngLatBounds();
@@ -902,6 +983,14 @@ export class MapaInterativo {
   }
 
   public resetarVisao(fichaAberta = false): void {
+    if (this.fallback2d) {
+      this.fallback2d.resetarVisao(fichaAberta);
+      return;
+    }
+    if (this.usandoFallback2D) {
+      this.acaoPendenteFallback = () => this.fallback2d?.resetarVisao(fichaAberta);
+      return;
+    }
     const map = this.map;
     if (!map) return;
     map.flyTo({
@@ -914,6 +1003,10 @@ export class MapaInterativo {
 
   public alternarDistritos(visivel: boolean): void {
     this.mostrarDistritos = visivel;
+    if (this.fallback2d) {
+      this.fallback2d.alternarDistritos(visivel);
+      return;
+    }
     const map = this.map;
     if (!map || !this.camadasProntas) return;
     const v = visivel ? 'visible' : 'none';
@@ -924,6 +1017,10 @@ export class MapaInterativo {
 
   public alternarFerrovia(visivel: boolean): void {
     this.mostrarFerrovia = visivel;
+    if (this.fallback2d) {
+      this.fallback2d.alternarFerrovia(visivel);
+      return;
+    }
     const map = this.map;
     if (!map || !this.camadasProntas) return;
     if (visivel && !this.ferroviaCarregada) {
@@ -937,6 +1034,9 @@ export class MapaInterativo {
   }
 
   public centralizarUsuario(): Promise<{ coords: [number, number] | null; mensagem: string }> {
+    if (this.fallback2d) {
+      return this.fallback2d.centralizarUsuario();
+    }
     return new Promise((resolve) => {
       if (!('geolocation' in navigator)) {
         resolve({ coords: null, mensagem: 'Seu navegador não suporta geolocalização.' });
