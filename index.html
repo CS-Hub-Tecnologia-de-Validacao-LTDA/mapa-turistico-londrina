@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Visite Londrina — Guia &amp; Mapa Turístico Interativo</title>
+    <meta
+      name="description"
+      content="O que fazer em Londrina hoje: mapa turístico interativo aberto com atrativos verificados nas 7 regiões e 9 distritos, 8 roteiros prontos, horários reais, Passaporte Pé-Vermelho e Cartão-Postal digital."
+    />
+    <meta property="og:title" content="Visite Londrina — Guia &amp; Mapa Turístico Interativo" />
+    <meta
+      property="og:description"
+      content="Lago Igapó, obras de Vilanova Artigas e Niemeyer, Museu do Café, parques de Mata Atlântica, mercados raiz e os 9 distritos em um só mapa aberto."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mapa-turistico-londrina.pages.dev/" />
+    <meta property="og:image" content="https://mapa-turistico-londrina.pages.dev/og-visite-londrina.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Visite Londrina — Guia e Mapa Turístico Interativo com Jardim Botânico, Salto do Apucaraninha e Catedral Metropolitana" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#983622" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="topbar-brand">
+          <h1 class="brand-heading">
+            <button type="button" class="brand-btn" id="btn-reset-home" title="Ver Londrina inteira no mapa">
+              <span class="brand-mark" id="brand-mark-slot" aria-hidden="true"></span>
+              <span class="brand-text">
+                <span class="brand-title">Visite Londrina</span>
+                <span class="brand-sub">Guia Turístico Interativo · PR</span>
+              </span>
+            </button>
+          </h1>
+        </div>
+
+        <nav class="topbar-regioes" id="barra-regioes" aria-label="Navegação rápida por regiões de Londrina"></nav>
+
+        <div class="topbar-acoes">
+          <button type="button" class="btn-topbar-link" id="btn-abrir-galeria">
+            Galeria
+          </button>
+          <button type="button" class="btn-topbar-passaporte" id="btn-abrir-passaporte" aria-label="Abrir Passaporte Pé-Vermelho">
+            <span class="pass-icone-slot" id="pass-icone-slot" aria-hidden="true"></span>
+            <span class="pass-texto">Passaporte</span>
+            <strong class="pass-badge mono-inline" id="contador-passaporte">0</strong>
+          </button>
+          <button type="button" class="btn-topbar-sobre" id="btn-abrir-sobre">
+            Sobre<span class="sobre-extra"> o Guia</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace is-sidebar-visivel" id="workspace">
+        <section class="mapa-palco" id="mapa-palco" aria-label="Mapa interativo de Londrina">
+          <div id="mapa-container" class="mapa-canvas"></div>
+
+          <!-- Faixa de roteiro ativo -->
+          <div class="roteiro-banner" id="roteiro-banner" hidden></div>
+
+          <!-- Barra compacta de controles do mapa -->
+          <div class="mapa-controles-stack" id="mapa-controles-stack">
+            <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Onde estou">
+              <span id="ico-gps" aria-hidden="true"></span>
+              <span class="ctrl-label">Perto de mim</span>
+            </button>
+            <button type="button" class="mapa-ctrl-btn" id="btn-ver-tudo" title="Centralizar em Londrina" aria-label="Centralizar em Londrina">
+              <span id="ico-compass" aria-hidden="true"></span>
+              <span class="ctrl-label">Centralizar</span>
+            </button>
+            <div class="camadas-wrap">
+              <button type="button" class="mapa-ctrl-btn" id="btn-camadas" aria-expanded="false" aria-controls="popover-camadas" title="Alternar camadas históricas e territoriais">
+                <span id="ico-layers" aria-hidden="true"></span>
+                <span class="ctrl-label">Camadas</span>
+              </button>
+              <div class="camadas-popover" id="popover-camadas" hidden>
+                <p class="camadas-titulo">Camadas do Atlas</p>
+                <label class="camada-toggle">
+                  <input type="checkbox" id="chk-distritos" />
+                  <span>Divisas dos 9 distritos <small>(Lei 13.718)</small></span>
+                </label>
+                <label class="camada-toggle">
+                  <input type="checkbox" id="chk-ferrovia" />
+                  <span>Ferrovia Histórica <small>(1935)</small></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boas-vindas compactas na 1ª visita -->
+          <div class="boas-vindas-card" id="boas-vindas-card" hidden>
+            <button type="button" class="boas-vindas-fechar" id="btn-fechar-boas-vindas" aria-label="Fechar boas-vindas"></button>
+            <span class="boas-vindas-kicker">Guia de bolso · Londrina, PR</span>
+            <h2>O que fazer em Londrina hoje</h2>
+            <p id="boas-vindas-texto">
+              Escolha um roteiro pronto ou filtre pelo seu momento: pôr do sol no Igapó, passeio de domingo, bares à noite, obras de Artigas e Niemeyer ou os 9 distritos.
+            </p>
+            <div class="boas-vindas-acoes">
+              <button type="button" class="btn-primario" id="btn-comecar-roteiro">Ver roteiro de 1 dia</button>
+              <button type="button" class="btn-secundario" id="btn-comecar-explorar">Abrir mapa livre</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Caderno de Campo flutuante (Desktop) / Bottom Sheet (Mobile) -->
+        <aside class="painel-lateral" id="painel-lateral" aria-label="Explorar atrativos e roteiros">
+          <button
+            type="button"
+            class="painel-mobile-handle"
+            id="btn-toggle-sheet"
+            aria-expanded="false"
+            aria-controls="painel-conteudo"
+          >
+            <span class="handle-bar" aria-hidden="true"></span>
+            <span class="handle-texto" id="mobile-sheet-label">Explorar lugares e roteiros</span>
+          </button>
+
+          <div class="painel-header-desktop">
+            <div class="painel-tabs" role="tablist" aria-label="Modos de exploração">
+              <button
+                type="button"
+                role="tab"
+                id="tab-explorar"
+                aria-controls="painel-conteudo"
+                aria-selected="true"
+                tabindex="0"
+                class="painel-tab is-active"
+                data-painel-tab="explorar"
+              >
+                Explorar
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="tab-roteiros"
+                aria-controls="painel-conteudo"
+                aria-selected="false"
+                tabindex="-1"
+                class="painel-tab"
+                data-painel-tab="roteiros"
+              >
+                Roteiros
+              </button>
+            </div>
+            <button type="button" class="btn-recolher-painel" id="btn-recolher-painel" title="Recolher caderno para ampliar o mapa" aria-label="Recolher painel lateral">
+              <span id="ico-recolher" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="painel-conteudo" id="painel-conteudo" role="tabpanel" aria-labelledby="tab-explorar"></div>
+        </aside>
+
+        <!-- Botão flutuante para reabrir o caderno quando recolhido no desktop -->
+        <button type="button" class="btn-reabrir-painel" id="btn-reabrir-painel" hidden>
+          <span id="ico-reabrir" aria-hidden="true"></span>
+          <span>Abrir lista e roteiros</span>
+        </button>
+
+        <!-- Gaveta de detalhes do atrativo selecionado -->
+        <aside class="ficha-drawer" id="ficha-drawer" aria-hidden="true" aria-label="Detalhes do atrativo"></aside>
+      </main>
+
+      <!-- Modais nativos <dialog> (focus trap, Escape e Top Layer nativos) -->
+      <dialog class="modal-dialog" id="dialog-passaporte" aria-label="Passaporte Pé-Vermelho"></dialog>
+      <dialog class="modal-dialog" id="dialog-comtur" aria-label="Sobre o Guia e Parcerias"></dialog>
+      <dialog class="modal-dialog" id="dialog-galeria" aria-label="Galeria de Fotografias de Londrina"></dialog>
+
+      <!-- Toast acessível no Top Layer (popover="manual" renderiza sempre ACIMA de <dialog>) -->
+      <div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

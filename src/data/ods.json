@@ -1,0 +1,52 @@
+[
+  {
+    "codigo": "ODS8",
+    "numero": 8,
+    "titulo": "Economia Local e Trabalho Decente",
+    "metaTurismo": "Meta 8.9 — Turismo sustentável que gera renda e valoriza cultura e produtores locais",
+    "cor": "#8F183B",
+    "corTextoClaro": "#8F183B",
+    "corTextoNoFundo": "#FFFFFF",
+    "descricaoCurta": "Fortalece feiras, mercados municipais, gastronomia de bairro, economia criativa e empreendimentos dos distritos rurais."
+  },
+  {
+    "codigo": "ODS10",
+    "numero": 10,
+    "titulo": "Diversidade e Pertencimento Territorial",
+    "metaTurismo": "Visibilidade para povos originários, cultura afro-londrinense, imigrantes e bairros fora do eixo central",
+    "cor": "#AD1152",
+    "corTextoClaro": "#AD1152",
+    "corTextoNoFundo": "#FFFFFF",
+    "descricaoCurta": "Coloca no mapa a memória Kaingang, as africanidades londrinenses (AROL, Alma Brasil, Venda do Alto) e comunidades dos distritos."
+  },
+  {
+    "codigo": "ODS11",
+    "numero": 11,
+    "titulo": "Cidades, Patrimônio e Espaços Públicos",
+    "metaTurismo": "Meta 11.4 — Proteção do patrimônio cultural e natural + mobilidade ativa e praças acessíveis",
+    "cor": "#A05606",
+    "corTextoClaro": "#854504",
+    "corTextoNoFundo": "#FFFFFF",
+    "descricaoCurta": "Valoriza bens tombados (IPHAN), áreas abertas gratuitas, acessibilidade urbana e circuitos seguros a pé ou de bicicleta."
+  },
+  {
+    "codigo": "ODS12",
+    "numero": 12,
+    "titulo": "Turismo e Consumo Responsáveis",
+    "metaTurismo": "Meta 12.b — Ferramentas abertas para qualificar e monitorar o turismo sustentável",
+    "cor": "#8C6317",
+    "corTextoClaro": "#734F0E",
+    "corTextoNoFundo": "#FFFFFF",
+    "descricaoCurta": "Incentiva cadeias curtas de café e alimentos, respeito às unidades de conservação e visitação consciente em terras indígenas."
+  },
+  {
+    "codigo": "ODS15",
+    "numero": 15,
+    "titulo": "Vida Terrestre e Mata Atlântica",
+    "metaTurismo": "Conservação da floresta estacional, nascentes, ribeirões e biodiversidade regional",
+    "cor": "#2F7A1C",
+    "corTextoClaro": "#246115",
+    "corTextoNoFundo": "#FFFFFF",
+    "descricaoCurta": "Divulga com responsabilidade a Mata dos Godoy, o Parque Arthur Thomas, o Jardim Botânico e as bacias do Cambé e do Apucaraninha."
+  }
+]

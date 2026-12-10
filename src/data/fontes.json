@@ -1,0 +1,86 @@
+[
+  {
+    "id": "livro-londrina-2016",
+    "categoria": "material-parceria",
+    "titulo": "História e Geografia — Londrina (4º ano)",
+    "autoria": "Eliane Aparecida Candoti & Eliane Teixeira França (Prefeitura de Londrina / SME, 2016)",
+    "descricao": "Referência histórica e geográfica sobre paisagens londrinenses, povo Kaingang, terra roxa, hidrografia, movimento negro, Lago Igapó e distritos rurais."
+  },
+  {
+    "id": "aprende-mais-2021",
+    "categoria": "material-parceria",
+    "titulo": "Cadernos Aprende Mais Londrina — Lugares da Cidade, Rodoviária e Bairros (2021)",
+    "autoria": "Eliane Aparecida Candoti & Rosemeire Ferreira Lopes Pereira (SME Londrina)",
+    "descricao": "Pesquisas sobre diversidade religiosa e imigrante, tombamento do Museu de Arte pelo IPHAN, Memorial do Pioneiro, Rua Sergipe ('Pequena Tóquio'), Praça dos Viajantes, africanidades e distrito de Lerroville."
+  },
+  {
+    "id": "conhecer-londrina-digital",
+    "categoria": "material-parceria",
+    "titulo": "Conhecer Londrina Digital",
+    "autoria": "Secretaria Municipal de Educação de Londrina",
+    "descricao": "Plataforma de estudo da cidade e patrimônio local que complementa este guia para quem deseja aprofundamento pedagógico.",
+    "url": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/"
+  },
+  {
+    "id": "londrina-2d",
+    "categoria": "material-parceria",
+    "titulo": "Londrina 2D — Passeio Virtual em Três Épocas",
+    "autoria": "Simprax & Nossa Comunidade Sustentável (NCS)",
+    "descricao": "Projeto irmão que cedeu coordenadas verificadas, camadas geográficas municipais e base de fotos sob licença aberta.",
+    "url": "https://ncs.org.br/londrina-2d/"
+  },
+  {
+    "id": "trilhas-venda-nova",
+    "categoria": "referencia-cartografica",
+    "titulo": "Trilhas de Memórias de Venda Nova (BH/MG)",
+    "autoria": "PPGE-UEMG / Polis e Mnemosine — Prof.ªs Lana Mara de Castro Siman & Karla Cunha Pádua",
+    "descricao": "Inspiração conceitual em cartografia cultural, memória viva e valorização das histórias locais."
+  },
+  {
+    "id": "mapa-memorial",
+    "categoria": "referencia-cartografica",
+    "titulo": "Território do Bem — Mapa Memorial (Vitória/ES)",
+    "autoria": "Iniciativa comunitária Mapa Memorial",
+    "descricao": "Referência em cartografia participativa e visibilidade das comunidades além do eixo central.",
+    "url": "https://mapa-memorial.com/"
+  },
+  {
+    "id": "viaje-parana",
+    "categoria": "referencia-cartografica",
+    "titulo": "Viaje Paraná — Destino Londrina",
+    "autoria": "Governo do Estado do Paraná / Secretaria do Turismo (SETU-PR)",
+    "descricao": "Referência estadual oficial dos atrativos turísticos consolidados de Londrina e da Rota do Café.",
+    "url": "https://www.viajeparana.com/Londrina"
+  },
+  {
+    "id": "blog-londrina",
+    "categoria": "referencia-cartografica",
+    "titulo": "Blog Londrina — Núcleo de Comunicação (N.COM / PML)",
+    "autoria": "Prefeitura do Município de Londrina",
+    "descricao": "Canal oficial de cobertura fotográfica e eventos municipais (inclusão de imagens sujeita à autorização formal do N.COM/PML e crédito integral ao fotógrafo).",
+    "url": "https://blog.londrina.pr.gov.br/"
+  },
+  {
+    "id": "osm-odbl",
+    "categoria": "base-aberta",
+    "titulo": "OpenStreetMap & OpenFreeMap",
+    "autoria": "Colaboradores do OpenStreetMap (ODbL 1.0)",
+    "descricao": "Base cartográfica vetorial aberta de ruas, parques, lagos e vias urbanas.",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  {
+    "id": "lei-13718",
+    "categoria": "base-aberta",
+    "titulo": "Limites dos Distritos de Londrina — Lei Municipal nº 13.718 / IPPUL (SIGLON)",
+    "autoria": "Prefeitura de Londrina / IPPUL",
+    "descricao": "Polígonos oficiais dos 9 distritos que formam o território urbano e rural do município."
+  },
+  {
+    "id": "agenda-2030",
+    "categoria": "bibliografia",
+    "titulo": "Agenda 2030 para o Desenvolvimento Sustentável (ONU Brasil)",
+    "autoria": "Organização das Nações Unidas",
+    "descricao": "Referencial dos ODS 8, 10, 11, 12 e 15 aplicados ao turismo cultural, comunitário e de natureza.",
+    "url": "https://brasil.un.org/pt-br/sdgs"
+  }
+]

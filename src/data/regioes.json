@@ -1,0 +1,65 @@
+[
+  {
+    "id": "centro-historico",
+    "nome": "Centro Histórico & Arquitetura",
+    "nomeCurto": "Centro Histórico",
+    "cor": "#983622",
+    "resumo": "Antiga estação ferroviária, arquitetura modernista de Vilanova Artigas, calçadão pioneiro, Museu do Café e praças da diversidade.",
+    "centro": [-51.1585, -23.3112],
+    "zoom": 15.1
+  },
+  {
+    "id": "lagos-zerao",
+    "nome": "Lagos Igapó & Zerão",
+    "nomeCurto": "Lagos & Zerão",
+    "cor": "#185A73",
+    "resumo": "Pistas planas à beira d'água, pôr do sol no Igapó II, piquenique no Aterro, caminhada no Zerão e bares na Rua Paranaguá.",
+    "centro": [-51.168, -23.327],
+    "zoom": 13.7
+  },
+  {
+    "id": "zona-sul",
+    "nome": "Parques, Gastronomia & Sul",
+    "nomeCurto": "Zona Sul",
+    "cor": "#265942",
+    "resumo": "Cachoeira urbana do Parque Arthur Thomas, Jardim Botânico, Mata dos Godoy, Mercadão da Prochet e restaurantes da Gleba Palhano.",
+    "centro": [-51.168, -23.356],
+    "zoom": 12.2
+  },
+  {
+    "id": "oeste-uel",
+    "nome": "Oeste, UEL & Tradição",
+    "nomeCurto": "Oeste & UEL",
+    "cor": "#5B3B6E",
+    "resumo": "Campus arborizado da UEL, Museu de Ciência, pastel do Mercado Shangri-Lá, Templo Hongwanji e Parque Ney Braga.",
+    "centro": [-51.196, -23.309],
+    "zoom": 12.8
+  },
+  {
+    "id": "zona-norte",
+    "nome": "Zona Norte & Esportes",
+    "nomeCurto": "Zona Norte",
+    "cor": "#944E12",
+    "resumo": "Autódromo Ayrton Senna, Estádio do Café, Lago Norte, memória negra da Vila Nova e o comércio popular da Av. Saul Elkind.",
+    "centro": [-51.159, -23.279],
+    "zoom": 13.0
+  },
+  {
+    "id": "zona-leste",
+    "nome": "Zona Leste & Marco Zero",
+    "nomeCurto": "Zona Leste",
+    "cor": "#2F4E7A",
+    "resumo": "Marco Zero de 1929, Rodoviária de Oscar Niemeyer, Estádio VGD, Mesquita Rei Faiçal, Vila Cultural Alma Brasil e Praça Nishinomiya.",
+    "centro": [-51.146, -23.317],
+    "zoom": 13.3
+  },
+  {
+    "id": "distritos-rurais",
+    "nome": "Distritos Rurais & Águas",
+    "nomeCurto": "Distritos Rurais",
+    "cor": "#4B612A",
+    "resumo": "Heimtal e Warta ao norte; Espírito Santo, São Luiz, Maravilha, Irerê, Paiquerê, Guaravera, Lerroville e o Salto do Apucaraninha ao sul.",
+    "centro": [-51.135, -23.475],
+    "zoom": 10.0
+  }
+]

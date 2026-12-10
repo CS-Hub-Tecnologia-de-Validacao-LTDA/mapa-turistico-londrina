@@ -1,0 +1,50 @@
+[
+  {
+    "id": "patrimonio",
+    "nome": "História & Arquitetura",
+    "nomeCurto": "Patrimônio",
+    "cor": "#983622",
+    "corClara": "#F8EAE5",
+    "descricao": "Obras de Vilanova Artigas e Oscar Niemeyer, antiga estação ferroviária, bens tombados e marcos da fundação."
+  },
+  {
+    "id": "natureza",
+    "nome": "Parques & Águas",
+    "nomeCurto": "Natureza",
+    "cor": "#265942",
+    "corClara": "#E5F1EA",
+    "descricao": "Lagos Igapó, cachoeira urbana, Jardim Botânico, Mata Atlântica preservada e cânion do Apucaraninha."
+  },
+  {
+    "id": "cultura",
+    "nome": "Cultura, Fé & Memória",
+    "nomeCurto": "Cultura & Fé",
+    "cor": "#5B3B6E",
+    "corClara": "#EFEAF5",
+    "descricao": "Teatros, museus, planetário, vilas culturais, templos históricos e memória indígena, afro-londrinense e imigrante."
+  },
+  {
+    "id": "sabores",
+    "nome": "Café & Sabores",
+    "nomeCurto": "Sabores",
+    "cor": "#8F4F14",
+    "corClara": "#F8EFE3",
+    "descricao": "Mercados tradicionais, Museu do Café, pastel com caldo de cana, bares, cafeterias e polos gastronômicos."
+  },
+  {
+    "id": "lazer",
+    "nome": "Esporte, Lazer & Eventos",
+    "nomeCurto": "Lazer",
+    "cor": "#185A73",
+    "corClara": "#E3EFF4",
+    "descricao": "Pistas de caminhada e corrida, estádios, automobilismo, grandes feiras e praças abertas."
+  },
+  {
+    "id": "rural",
+    "nome": "Distritos & Campo",
+    "nomeCurto": "Distritos",
+    "cor": "#4B612A",
+    "corClara": "#ECF2E3",
+    "descricao": "Capelas pioneiras, estradas de terra roxa, colônias antigas e comunidades rurais do município."
+  }
+]

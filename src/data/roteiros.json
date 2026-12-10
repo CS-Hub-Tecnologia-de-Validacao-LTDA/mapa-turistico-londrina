@@ -1,0 +1,160 @@
+[
+  {
+    "id": "centro-historico-a-pe",
+    "nome": "Centro Histórico a Pé",
+    "subtitulo": "Maria Fumaça, arcos de Vilanova Artigas e café na antiga cadeia",
+    "cor": "#983622",
+    "duracao": "2h30 a 3h",
+    "distanciaAprox": "2,4 km planos",
+    "perfil": "Caminhada matinal · ter a sáb",
+    "modo": "A pé",
+    "descricao": "Sete paradas essenciais para fazer sem carro numa manhã: começa nos trilhos do Museu Histórico, cruza o prédio tombado pelo IPHAN, o Calçadão, o Cine Ouro Verde, a Catedral e termina com café e exposições no Sesc Cadeião / Museu do Café.",
+    "ods": ["ODS11", "ODS8"],
+    "paradas": [
+      "museu-historico",
+      "museu-de-arte",
+      "calcadao-centro",
+      "cine-ouro-verde",
+      "catedral-metropolitana",
+      "concha-acustica",
+      "sesc-cadeiao"
+    ]
+  },
+  {
+    "id": "um-dia-em-londrina",
+    "nome": "1 Dia em Londrina",
+    "subtitulo": "Sequência sem zigue-zague para quem chega a trabalho ou no fim de semana",
+    "cor": "#8F4F14",
+    "duracao": "7h a 8h",
+    "distanciaAprox": "24 km (carro/app)",
+    "perfil": "Primeira visita, eventos e congressos · ter a sáb (museus fecham seg)",
+    "modo": "Carro / app",
+    "descricao": "Manhã no eixo histórico do Centro, almoço raiz no Mercado Shangri-Lá, tarde entre os lagos do Jardim Botânico, pôr do sol no Lago Igapó II e jantar na Gleba Palhano ou na Rua Paranaguá.",
+    "ods": ["ODS8", "ODS11"],
+    "paradas": [
+      "museu-historico",
+      "museu-de-arte",
+      "catedral-metropolitana",
+      "mercado-shangrila",
+      "jardim-botanico",
+      "lago-igapo-2",
+      "gleba-palhano"
+    ]
+  },
+  {
+    "id": "orla-dos-lagos-bike",
+    "nome": "Orla dos Lagos & Zerão",
+    "subtitulo": "Circuito plano e seguro para caminhar, correr ou pedalar",
+    "cor": "#185A73",
+    "duracao": "1h30 a 2h30",
+    "distanciaAprox": "6,5 km planos",
+    "perfil": "Famílias, corredores e ciclistas",
+    "modo": "A pé ou de bicicleta",
+    "descricao": "Todo o trajeto segue por pistas planas e arborizadas, sem enfrentar avenidas rápidas: saia do Zerão, contorne o Lago Igapó I e II e feche o fim de tarde no gramado do Aterro.",
+    "ods": ["ODS11", "ODS15"],
+    "paradas": [
+      "zerao",
+      "lago-igapo-1",
+      "lago-igapo-2",
+      "aterro-igapo"
+    ]
+  },
+  {
+    "id": "parques-mata-atlantica",
+    "nome": "Parques & Mata Atlântica",
+    "subtitulo": "Cachoeira urbana, Jardim Botânico e floresta intacta na Zona Sul",
+    "cor": "#265942",
+    "duracao": "4h a 5h",
+    "distanciaAprox": "42 km (carro/app)",
+    "perfil": "Natureza, trilhas leves e fotografia · qua a dom (parques fecham seg/ter)",
+    "modo": "Carro / app",
+    "descricao": "Do bosque no meio do Centro até a mata primária preservada: cachoeira de 20 metros no Parque Arthur Thomas, 97 hectares de jardins no Botânico e as perobas centenárias da Mata dos Godoy.",
+    "ods": ["ODS15", "ODS12"],
+    "paradas": [
+      "bosque-central",
+      "parque-arthur-thomas",
+      "jardim-botanico",
+      "mata-dos-godoy"
+    ]
+  },
+  {
+    "id": "terra-de-todas-as-gentes",
+    "nome": "Terra de Todas as Gentes",
+    "subtitulo": "Memória Kaingang, africanidades, imigrantes e diversidade de fé",
+    "cor": "#5B3B6E",
+    "duracao": "3h30",
+    "distanciaAprox": "18 km (carro/app)",
+    "perfil": "Cultura, história plural e espiritualidade",
+    "modo": "Carro / app",
+    "descricao": "A Pequena Londres nasceu do encontro de muitos povos: começa na homenagem ao povo Kaingang, passa pela memória negra da Vila Nova e da Vila Cultural Alma Brasil, pela Praça Tomi Nakagawa, pelo Templo Hongwanji, pela 1ª IPI e pela Mesquita Rei Faiçal.",
+    "ods": ["ODS10", "ODS11"],
+    "paradas": [
+      "memorial-do-pioneiro",
+      "arol-memoria-negra",
+      "templo-budista-hongwanji",
+      "praca-tomi-nakagawa",
+      "primeira-ipi",
+      "mesquita-rei-faical",
+      "alma-brasil",
+      "praca-nishinomiya"
+    ]
+  },
+  {
+    "id": "capital-do-cafe-sabores",
+    "nome": "Capital do Café & Sabores",
+    "subtitulo": "Museu do Café, mercados raiz e polos gastronômicos",
+    "cor": "#8F4F14",
+    "duracao": "4h",
+    "distanciaAprox": "16 km (carro/app)",
+    "perfil": "Gastronomia, cafés e compras locais",
+    "modo": "Carro / app",
+    "descricao": "Comece entendendo o ciclo cafeeiro no Museu do Café do Sesc PR e no Museu Histórico, prove o pastel com caldo de cana no Mercado Shangri-Lá, compre queijos no Mercadão da Prochet e feche à noite na Rua Paranaguá ou na Gleba Palhano.",
+    "ods": ["ODS8", "ODS12"],
+    "paradas": [
+      "sesc-cadeiao",
+      "museu-historico",
+      "mercado-shangrila",
+      "mercadao-prochet",
+      "rua-paranagua",
+      "gleba-palhano"
+    ]
+  },
+  {
+    "id": "norte-colonial",
+    "nome": "Manhã Colonial ao Norte",
+    "subtitulo": "Heimtal, Warta e as raízes alemãs e polonesas",
+    "cor": "#4B612A",
+    "duracao": "3h",
+    "distanciaAprox": "44 km (ida e volta)",
+    "perfil": "Passeio leve de fim de semana ou pedal",
+    "modo": "Carro ou cicloturismo",
+    "descricao": "Trajeto curto e tranquilo pela saída norte: começa no Santuário N. Sra. Aparecida na Vila Nova, segue para a Capela São Miguel Arcanjo no Heimtal (1931) e fecha na praça e igreja do distrito de Warta.",
+    "ods": ["ODS8", "ODS11"],
+    "paradas": [
+      "santuario-aparecida",
+      "heimtal",
+      "warta"
+    ]
+  },
+  {
+    "id": "expedicao-sul-rural",
+    "nome": "Expedição Sul Rural & Apucaraninha",
+    "subtitulo": "Mata dos Godoy, distritos históricos e cânion de 116 metros",
+    "cor": "#4B612A",
+    "duracao": "Dia inteiro (7h a 8h)",
+    "distanciaAprox": "170 km (ida e volta)",
+    "perfil": "Estrada panorâmica, natureza e história rural",
+    "modo": "Carro (PR-538 e PR-445)",
+    "descricao": "Um dia inteiro pelo sul profundo de Londrina: Espírito Santo (memória da Venda do Alto), Mata dos Godoy e São Luiz pela PR-538, depois ligação por estrada rural (ou retorno à PR-445) passando por Irerê, Guaravera e Lerroville até a divisa com Tamarana no Salto do Apucaraninha.",
+    "ods": ["ODS8", "ODS10", "ODS15"],
+    "paradas": [
+      "espirito-santo",
+      "mata-dos-godoy",
+      "sao-luiz",
+      "irere",
+      "guaravera",
+      "lerroville",
+      "salto-apucaraninha"
+    ]
+  }
+]
