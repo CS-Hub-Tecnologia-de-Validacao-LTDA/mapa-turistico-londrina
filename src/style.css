@@ -407,6 +407,7 @@ a {
   border-radius: 8px;
   box-shadow: var(--sombra-sm);
   overflow: hidden;
+  transition: right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .mapa2d-ctrl-btn {
@@ -468,6 +469,7 @@ a {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: right 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .mapa2d-modo-tag {
@@ -1251,8 +1253,10 @@ a {
 }
 
 @media (min-width: 960px) {
-  .mapa-palco.is-ficha-aberta .maplibregl-ctrl-bottom-right {
-    right: 448px;
+  .mapa-palco.is-ficha-aberta .maplibregl-ctrl-bottom-right,
+  .mapa-palco.is-ficha-aberta .mapa2d-ctrl-nav,
+  .mapa-palco.is-ficha-aberta .mapa2d-attrib {
+    right: 452px;
   }
 }
 

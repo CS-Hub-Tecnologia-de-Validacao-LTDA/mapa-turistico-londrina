@@ -199,7 +199,7 @@ export class Mapa2DFallback {
     attrib.className = 'mapa2d-attrib';
     attrib.innerHTML = `
       <span class="mapa2d-modo-tag" title="Seu navegador está sem WebGL ativo; exibindo mapa interativo 2D">Modo 2D</span>
-      <span>Lei 13.718/IPPUL · © OpenStreetMap © CARTO</span>
+      <span>Lei 13.718/IPPUL · © OpenStreetMap</span>
     `;
 
     this.rootEl.append(this.canvas, this.markersLayer, ctrlNav, this.scaleEl, attrib);
@@ -477,8 +477,6 @@ export class Mapa2DFallback {
       if (oldest) this.tiles.delete(oldest);
     }
 
-    const sub = ['a', 'b', 'c', 'd'][(tx + ty) & 3];
-    const retina = this.dpr > 1.25 ? '@2x' : '';
     const img = new Image();
     img.decoding = 'async';
 
@@ -490,7 +488,7 @@ export class Mapa2DFallback {
     img.onerror = () => {
       entry.failed = true;
     };
-    img.src = `https://${sub}.basemaps.cartocdn.com/rastertiles/voyager/${z}/${tx}/${ty}${retina}.png`;
+    img.src = `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
     this.tiles.set(key, entry);
     return entry;
   }
@@ -513,7 +511,7 @@ export class Mapa2DFallback {
     if (this.geoVerdes) this.desenharPoligonos(ctx, this.geoVerdes, cx, cy, '#BFD7AF', null, 0);
     if (this.geoAguas) this.desenharAguas(ctx, this.geoAguas, cx, cy);
 
-    // 3. Tiles raster editoriais CARTO Voyager com matiz Terra Roxa suave
+    // 3. Tiles raster OpenStreetMap com matiz editorial Terra Roxa suave
     const zTile = clamp(Math.round(this.zoom + 1), 10, 18);
     const nTiles = Math.pow(2, zTile);
     const worldSize = 512 * Math.pow(2, this.zoom);
@@ -527,7 +525,7 @@ export class Mapa2DFallback {
 
     ctx.save();
     if ('filter' in ctx) {
-      ctx.filter = 'sepia(0.18) saturate(0.84) brightness(1.01) contrast(0.97)';
+      ctx.filter = 'sepia(0.24) saturate(0.72) brightness(1.03) contrast(0.95)';
     }
     for (let tx = txMin; tx <= txMax; tx++) {
       for (let ty = tyMin; ty <= tyMax; ty++) {
