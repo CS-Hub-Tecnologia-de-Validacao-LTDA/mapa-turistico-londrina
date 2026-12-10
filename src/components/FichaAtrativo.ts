@@ -4,6 +4,7 @@ import {
   REGIOES_POR_ID,
   todasFotosDoAtrativo,
   urlComoChegar,
+  urlWhatsAppEquipe,
   urlWhatsAppTexto,
 } from '../data/catalogo';
 import { distanciaKm, formatarCoordsDms, formatarDistancia } from '../lib/geo';
@@ -137,6 +138,31 @@ export class FichaAtrativo {
     const cor = cat?.cor || '#983622';
     const dist = coordsUsuario ? formatarDistancia(distanciaKm(coordsUsuario, a.coords)) : null;
 
+    const urlMapsFotos = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.nome}, ${a.endereco}, Londrina - PR`)}`;
+    const urlEnviarFotoWa = urlWhatsAppEquipe(
+      `Olá! Quero enviar uma foto própria autorizada de "${a.nome}" para publicação gratuita com crédito no guia Visite Londrina (teamolondrina.com.br).`,
+    );
+
+    const montarVinhetaEditorialHtml = () => `
+      <div class="ficha-vinheta-canvas">
+        ${vinhetaCartograficaSvg(a, cor, a.subtipo || cat?.nome || 'Londrina')}
+      </div>
+      <div class="ficha-vinheta-bar">
+        <a href="${escapeHtml(urlMapsFotos)}" target="_blank" rel="noopener noreferrer" class="vinheta-acao-link">
+          ${uiIconSvg('camera', 13)} Ver fotos no Google Maps
+        </a>
+        <a href="${escapeHtml(urlEnviarFotoWa)}" target="_blank" rel="noopener noreferrer" class="vinheta-acao-link">
+          Enviar foto do local
+        </a>
+      </div>
+    `;
+
+    const eGastronomia =
+      a.categoria === 'sabores' ||
+      a.categoria === 'boemia' ||
+      a.id === 'venda-dos-pretos' ||
+      a.id === 'cafe-colonial-vila-da-nata';
+
     const blocoMidia = fotoAtiva
       ? `
         <div class="ficha-hero">
@@ -189,7 +215,7 @@ export class FichaAtrativo {
       `
       : `
         <div class="ficha-hero ficha-hero-vinheta">
-          ${vinhetaCartograficaSvg(a, cor, cat?.nome || 'Londrina')}
+          ${montarVinhetaEditorialHtml()}
         </div>
       `;
 
@@ -248,13 +274,13 @@ export class FichaAtrativo {
 
         <div class="ficha-body">
           <div class="ficha-meta-linha">
-            <span class="ficha-cat-tag" style="color: ${cor}">
-              ${iconeCategoriaSvg(a.categoria, 14)} ${escapeHtml(cat?.nome || a.categoria)}
+            <span class="ficha-meta-item ficha-cat-tag" style="color: ${cor}">
+              ${iconeCategoriaSvg(a.categoria, 14)} ${escapeHtml(a.subtipo || cat?.nome || a.categoria)}
             </span>
-            <span class="meta-sep" aria-hidden="true">·</span>
-            <span>${escapeHtml(regiao?.nomeCurto || a.regiao)}</span>
-            ${a.seloEspecial ? `<span class="meta-sep" aria-hidden="true">·</span><span class="selo-editorial">${escapeHtml(a.seloEspecial)}</span>` : ''}
-            ${dist ? `<span class="meta-sep" aria-hidden="true">·</span><span class="meta-dist">a ${escapeHtml(dist)}</span>` : ''}
+            <span class="ficha-meta-item">${escapeHtml(regiao?.nomeCurto || a.regiao)}</span>
+            ${a.faixaPreco ? `<span class="ficha-meta-item ficha-preco-tag mono-inline">${escapeHtml(a.faixaPreco)}</span>` : ''}
+            ${a.seloEspecial ? `<span class="ficha-meta-item selo-editorial">${escapeHtml(a.seloEspecial)}</span>` : ''}
+            ${dist ? `<span class="ficha-meta-item meta-dist">a ${escapeHtml(dist)}</span>` : ''}
           </div>
 
           <h2 class="ficha-titulo">${escapeHtml(a.nome)}</h2>
@@ -300,14 +326,27 @@ export class FichaAtrativo {
             </div>
           </div>
 
-          <section class="ficha-secao">
-            <h3>Por que ir</h3>
-            <p>${escapeHtml(a.porQueVisitar)}</p>
-          </section>
+          ${
+            a.imperdivel
+              ? `<section class="ficha-imperdivel" style="--imp-cor: ${cor}">
+                  <span class="imperdivel-label">${uiIconSvg(eGastronomia ? 'utensils' : 'pin', 13)} ${eGastronomia ? 'O que pedir · Imperdível' : 'Destaque · Imperdível'}</span>
+                  <p>${escapeHtml(a.imperdivel)}</p>
+                </section>`
+              : ''
+          }
+
+          ${
+            a.porQueVisitar
+              ? `<section class="ficha-secao">
+                  <h3>Por que ir</h3>
+                  <p>${escapeHtml(a.porQueVisitar)}</p>
+                </section>`
+              : ''
+          }
 
           <section class="ficha-secao ficha-nota-editorial">
             <h3>História do lugar</h3>
-            <p>${escapeHtml(a.voceSabia)}</p>
+            <p>${escapeHtml(a.voceSabia || '')}</p>
             ${
               a.depoimento
                 ? `<blockquote class="ficha-depoimento">
@@ -320,7 +359,7 @@ export class FichaAtrativo {
 
           <section class="ficha-secao">
             <h3>Dica prática</h3>
-            <p>${escapeHtml(a.dicaPratica)}</p>
+            <p>${escapeHtml(a.dicaPratica || '')}</p>
             ${
               a.acessibilidade
                 ? `<p class="ficha-acessibilidade"><strong>Acessibilidade:</strong> ${escapeHtml(a.acessibilidade)}</p>`
@@ -351,6 +390,16 @@ export class FichaAtrativo {
                   </button>`
                 : ''
             }
+            ${
+              a.curadoria === 'curadoria-editorial'
+                ? `<div class="ficha-curadoria-nota">
+                    <p><strong>Curadoria editorial independente</strong> · Sem ranking pago nem taxa de adesão.</p>
+                    <button type="button" class="ficha-curadoria-btn" data-sou-responsavel>
+                      É responsável por este espaço ou comunidade? Envie foto autorizada, atualização ou pedido de ajuste gratuitamente ${uiIconSvg('arrowRight', 12)}
+                    </button>
+                  </div>`
+                : ''
+            }
             <button type="button" class="link-editorial-sutil" data-sugerir-melhoria>
               ${fotoAtiva ? 'Notou horário desatualizado? Sugira correção' : 'Tem foto livre ou autorizada deste lugar? Envie com crédito'}
             </button>
@@ -365,8 +414,12 @@ export class FichaAtrativo {
       const hero = this.container.querySelector('.ficha-hero');
       if (hero) {
         hero.className = 'ficha-hero ficha-hero-vinheta';
-        hero.innerHTML = vinhetaCartograficaSvg(a, cor, cat?.nome || 'Londrina');
+        hero.innerHTML = montarVinhetaEditorialHtml();
       }
+    });
+
+    this.container.querySelector('[data-sou-responsavel]')?.addEventListener('click', () => {
+      this.callbacks.onAbrirColaboracao(`Responsável por: ${a.nome}`);
     });
 
     this.container.querySelectorAll<HTMLButtonElement>('[data-fechar]').forEach((btn) => {

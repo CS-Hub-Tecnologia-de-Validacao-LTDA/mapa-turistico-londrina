@@ -29,7 +29,15 @@
     "nomeCurto": "Sabores",
     "cor": "#8F4F14",
     "corClara": "#F8EFE3",
-    "descricao": "Mercados tradicionais, Museu do Café, pastel com caldo de cana, bares, cafeterias e polos gastronômicos."
+    "descricao": "Cafeterias especiais da Capital do Café, mercados raiz, comida de rua, culinária imigrante, padarias e gastronomia autoral."
+  },
+  {
+    "id": "boemia",
+    "nome": "Bares, Chope & Noite",
+    "nomeCurto": "Noite & Bares",
+    "cor": "#6E2440",
+    "corClara": "#F7E8EE",
+    "descricao": "Botecos clássicos, circuito Comida di Buteco, cervejarias artesanais, pubs, rooftops e bares com música ao vivo."
   },
   {
     "id": "lazer",

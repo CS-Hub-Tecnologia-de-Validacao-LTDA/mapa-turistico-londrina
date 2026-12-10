@@ -13,8 +13,11 @@ const CENTRO_PADRAO: [number, number] = [-51.1615, -23.3185];
 const ZOOM_PADRAO = 12.7;
 const MIN_ZOOM = 9.2;
 const MAX_ZOOM = 17.5;
+const ZOOM_CLUSTER_LIMITE = 14.0;
 const ZOOM_COMPACTO_LIMITE = 15.6;
-const MAX_TILES_CACHE = 140;
+const MAX_TILES_CACHE = 240;
+
+type CamadaTile2D = 'osm' | 'esri' | 'esri-trans' | 'esri-places';
 
 type PosicaoGeo = number[];
 
@@ -43,12 +46,31 @@ interface RegistroMarker2D {
   assinatura: string;
   atrativo: Atrativo;
   prioridade: number;
+  mx0: number;
+  my0: number;
 }
 
 interface TileEntry {
   img: HTMLImageElement;
+  tintedCanvas?: HTMLCanvasElement;
   loaded: boolean;
   failed: boolean;
+}
+
+interface PolyPreProj {
+  rings: Array<Array<[number, number]>>; // Mercator zoom=0 [0..512]
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
+}
+
+interface LinePreProj {
+  lines: Array<Array<[number, number]>>; // Mercator zoom=0 [0..512]
+  minX: number;
+  maxX: number;
+  minY: number;
+  maxY: number;
 }
 
 interface PaddingCamera {
@@ -62,6 +84,7 @@ export interface OpcoesMapa2D {
   container: HTMLElement;
   onSelecionarAtrativo: (atrativo: Atrativo) => void;
   obterPaddingCamera: (fichaAberta: boolean) => PaddingCamera;
+  onAviso?: (mensagem: string) => void;
 }
 
 function prefereMovimentoReduzido(): boolean {
@@ -98,19 +121,21 @@ function clampCentro(coords: [number, number]): [number, number] {
 /**
  * Motor cartográfico 2D interativo (Canvas + DOM + Web Mercator, zero WebGL).
  * Acionado automaticamente quando o navegador/dispositivo está com WebGL desativado,
- * mantendo tiles editoriais CARTO/OSM, camadas GeoJSON do IPPUL, os 61 pinos clicáveis
- * e os 8 roteiros com curva suavizada e setas direcionais.
+ * mantendo tiles editoriais OpenStreetMap, camadas GeoJSON do IPPUL, todos os pinos clicáveis
+ * e todos os roteiros com curva suavizada e setas direcionais.
  */
 export class Mapa2DFallback {
   private container: HTMLElement;
   private onSelecionarAtrativo: (atrativo: Atrativo) => void;
   private obterPaddingCamera: (fichaAberta: boolean) => PaddingCamera;
+  private onAviso?: (mensagem: string) => void;
 
   private rootEl: HTMLDivElement;
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private markersLayer: HTMLDivElement;
   private scaleEl: HTMLDivElement;
+  private attribTextoEl: HTMLSpanElement;
   private userDotEl: HTMLDivElement | null = null;
   private userCoords: [number, number] | null = null;
 
@@ -121,20 +146,33 @@ export class Mapa2DFallback {
   private dpr = 1;
 
   private markers = new Map<string, RegistroMarker2D>();
+  private clusters: Array<{ root: HTMLDivElement; coords: [number, number]; mx0: number; my0: number }> = [];
   private ultimosAtrativos: Atrativo[] = [];
   private ultimosVisitados: Record<string, string> = {};
   private roteiroAtivo: Roteiro | null = null;
   private rotaSuaveCache: [number, number][] = [];
   private selecionadoId: string | null = null;
   private ultimoEstadoCompacto = true;
+  private ultimoZoomBucket = -1;
+  private ultimoZoomDeclutter = -1;
+  private declutterSuja = true;
+  private ultimaEscalaPx = -1;
+  private ultimaEscalaTxt = '';
 
   private mostrarDistritos = false;
   private mostrarFerrovia = false;
-  private geoDistritos: ColecaoGeo2D | null = null;
-  private geoCentroidesDistritos: ColecaoGeo2D | null = null;
-  private geoAguas: ColecaoGeo2D | null = null;
-  private geoVerdes: ColecaoGeo2D | null = null;
-  private geoFerrovia: ColecaoGeo2D | null = null;
+  private modoSatelite = false;
+  private erroSateliteNotificado = false;
+  private distritosCarregando = false;
+  private baseOfflineCarregando = false;
+  private baseOfflineCarregada = false;
+  private geoDistritosProj: PolyPreProj[] | null = null;
+  private geoCentroidesDistritos: Array<{ x0: number; y0: number; nome: string }> | null = null;
+  private geoAguasPolysProj: PolyPreProj[] | null = null;
+  private geoAguasLinesProj: LinePreProj[] | null = null;
+  private geoVerdesProj: PolyPreProj[] | null = null;
+  private geoFerroviaCargaProj: LinePreProj[] | null = null;
+  private geoFerroviaHistoricaProj: LinePreProj[] | null = null;
   private ferroviaCarregando = false;
 
   private tiles = new Map<string, TileEntry>();
@@ -155,17 +193,22 @@ export class Mapa2DFallback {
     this.container = opcoes.container;
     this.onSelecionarAtrativo = opcoes.onSelecionarAtrativo;
     this.obterPaddingCamera = opcoes.obterPaddingCamera;
+    this.onAviso = opcoes.onAviso;
 
     this.container.innerHTML = '';
 
     this.rootEl = document.createElement('div');
     this.rootEl.className = 'mapa2d-root';
+    this.rootEl.tabIndex = 0;
     this.rootEl.setAttribute('role', 'region');
-    this.rootEl.setAttribute('aria-label', 'Mapa turístico interativo de Londrina em modo 2D');
+    this.rootEl.setAttribute(
+      'aria-label',
+      'Mapa turístico interativo de Londrina em modo 2D — use as setas para mover e + ou - para zoom',
+    );
 
     this.canvas = document.createElement('canvas');
     this.canvas.className = 'mapa2d-canvas';
-    const ctx = this.canvas.getContext('2d');
+    const ctx = this.canvas.getContext('2d', { alpha: false });
     if (!ctx) {
       throw new Error('Contexto 2D indisponível');
     }
@@ -197,17 +240,19 @@ export class Mapa2DFallback {
     // Atribuição + aviso discreto de modo 2D sem WebGL
     const attrib = document.createElement('div');
     attrib.className = 'mapa2d-attrib';
-    attrib.innerHTML = `
-      <span class="mapa2d-modo-tag" title="Seu navegador está sem WebGL ativo; exibindo mapa interativo 2D">Modo 2D</span>
-      <span>Lei 13.718/IPPUL · © OpenStreetMap</span>
-    `;
+    const modoTag = document.createElement('span');
+    modoTag.className = 'mapa2d-modo-tag';
+    modoTag.title = 'Seu navegador está sem WebGL ativo; exibindo mapa interativo 2D';
+    modoTag.textContent = 'Modo 2D';
+    this.attribTextoEl = document.createElement('span');
+    this.atualizarTextoAtribuicao();
+    attrib.append(modoTag, this.attribTextoEl);
 
     this.rootEl.append(this.canvas, this.markersLayer, ctrlNav, this.scaleEl, attrib);
     this.container.appendChild(this.rootEl);
 
     this.atualizarDimensoes();
     this.vincularInteracoes();
-    void this.carregarCamadasBase();
     this.agendarRender();
   }
 
@@ -215,7 +260,7 @@ export class Mapa2DFallback {
     const rect = this.rootEl.getBoundingClientRect();
     this.width = Math.max(240, Math.round(rect.width || this.container.clientWidth || 800));
     this.height = Math.max(240, Math.round(rect.height || this.container.clientHeight || 600));
-    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     this.canvas.width = Math.round(this.width * this.dpr);
     this.canvas.height = Math.round(this.height * this.dpr);
   }
@@ -234,11 +279,54 @@ export class Mapa2DFallback {
     window.addEventListener('pointercancel', this.onPointerUp);
     this.rootEl.addEventListener('wheel', this.onWheel, { passive: false });
     this.rootEl.addEventListener('dblclick', this.onDblClick);
+    this.rootEl.addEventListener('keydown', this.onKeyDown);
+  }
+
+  private onKeyDown = (ev: KeyboardEvent): void => {
+    const passoPx = 96;
+    if (ev.key === 'ArrowUp' || ev.key === 'ArrowDown' || ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      ev.preventDefault();
+      this.cancelarAnimacao();
+      const [cx, cy] = lngLatToWorld(this.center[0], this.center[1], this.zoom);
+      const dx = ev.key === 'ArrowRight' ? passoPx : ev.key === 'ArrowLeft' ? -passoPx : 0;
+      const dy = ev.key === 'ArrowDown' ? passoPx : ev.key === 'ArrowUp' ? -passoPx : 0;
+      this.center = clampCentro(worldToLngLat(cx + dx, cy + dy, this.zoom));
+      this.agendarRender();
+    } else if (ev.key === '+' || ev.key === '=') {
+      ev.preventDefault();
+      this.animarCamera(this.center, clamp(this.zoom + 0.85, MIN_ZOOM, MAX_ZOOM), 200);
+    } else if (ev.key === '-' || ev.key === '_') {
+      ev.preventDefault();
+      this.animarCamera(this.center, clamp(this.zoom - 0.85, MIN_ZOOM, MAX_ZOOM), 200);
+    }
+  };
+
+  private atualizarTextoAtribuicao(): void {
+    this.attribTextoEl.textContent = '';
+    const linkOsm = document.createElement('a');
+    linkOsm.href = 'https://www.openstreetmap.org/copyright';
+    linkOsm.target = '_blank';
+    linkOsm.rel = 'noopener noreferrer';
+    linkOsm.className = 'mapa2d-attrib-link';
+
+    if (this.modoSatelite) {
+      this.attribTextoEl.append(
+        document.createTextNode(
+          'Lei 13.718/IPPUL · Tiles © Esri, Maxar, Earthstar Geographics, GIS User Community · Ref: Esri, HERE, Garmin, ',
+        ),
+      );
+      linkOsm.textContent = '© OSM contributors';
+      this.attribTextoEl.append(linkOsm);
+    } else {
+      this.attribTextoEl.append(document.createTextNode('Lei 13.718/IPPUL · '));
+      linkOsm.textContent = '© OpenStreetMap contributors';
+      this.attribTextoEl.append(linkOsm);
+    }
   }
 
   private onPointerDown = (ev: PointerEvent): void => {
     const alvo = ev.target as HTMLElement | null;
-    if (alvo?.closest('.mapa-pin-btn, .mapa2d-ctrl-nav, .mapa2d-attrib')) return;
+    if (alvo?.closest('.mapa-pin-btn, .mapa-cluster-btn, .mapa2d-ctrl-nav, .mapa2d-attrib')) return;
     if (ev.button !== 0 && ev.pointerType === 'mouse') return;
 
     this.cancelarAnimacao();
@@ -329,7 +417,7 @@ export class Mapa2DFallback {
 
   private onDblClick = (ev: MouseEvent): void => {
     const alvo = ev.target as HTMLElement | null;
-    if (alvo?.closest('.mapa-pin-btn, .mapa2d-ctrl-nav, .mapa2d-attrib')) return;
+    if (alvo?.closest('.mapa-pin-btn, .mapa-cluster-btn, .mapa2d-ctrl-nav, .mapa2d-attrib')) return;
     const rect = this.rootEl.getBoundingClientRect();
     const px = ev.clientX - rect.left;
     const py = ev.clientY - rect.top;
@@ -338,41 +426,136 @@ export class Mapa2DFallback {
     this.animarCamera(alvoCoords, clamp(this.zoom + 1.1, MIN_ZOOM, MAX_ZOOM), 260);
   };
 
-  private async carregarCamadasBase(): Promise<void> {
+  private preProjetarPoligonos(fc: ColecaoGeo2D): PolyPreProj[] {
+    const out: PolyPreProj[] = [];
+    for (const f of fc.features) {
+      const g = f.geometry;
+      const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+      if (polys.length === 0) continue;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      const rings: Array<Array<[number, number]>> = [];
+      for (const poly of polys) {
+        for (const ring of poly) {
+          if (ring.length < 3) continue;
+          const pr: Array<[number, number]> = [];
+          for (const pt of ring) {
+            const [x0, y0] = lngLatToWorld(pt[0], pt[1], 0);
+            if (x0 < minX) minX = x0;
+            if (x0 > maxX) maxX = x0;
+            if (y0 < minY) minY = y0;
+            if (y0 > maxY) maxY = y0;
+            pr.push([x0, y0]);
+          }
+          rings.push(pr);
+        }
+      }
+      if (rings.length > 0) out.push({ rings, minX, maxX, minY, maxY });
+    }
+    return out;
+  }
+
+  private preProjetarLinhas(features: FeatureGeo2D[]): LinePreProj[] {
+    const out: LinePreProj[] = [];
+    for (const f of features) {
+      const g = f.geometry;
+      const rawLines = g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
+      if (rawLines.length === 0) continue;
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      const lines: Array<Array<[number, number]>> = [];
+      for (const line of rawLines) {
+        if (line.length < 2) continue;
+        const pl: Array<[number, number]> = [];
+        for (const pt of line) {
+          const [x0, y0] = lngLatToWorld(pt[0], pt[1], 0);
+          if (x0 < minX) minX = x0;
+          if (x0 > maxX) maxX = x0;
+          if (y0 < minY) minY = y0;
+          if (y0 > maxY) maxY = y0;
+          pl.push([x0, y0]);
+        }
+        lines.push(pl);
+      }
+      if (lines.length > 0) out.push({ lines, minX, maxX, minY, maxY });
+    }
+    return out;
+  }
+
+  private async carregarDistritos(): Promise<void> {
+    if (this.geoDistritosProj || this.distritosCarregando) return;
+    this.distritosCarregando = true;
     try {
-      const [resDist, resAguas, resVerdes] = await Promise.all([
-        fetch('./geo/distritos.geojson'),
+      const res = await fetch('./geo/distritos.geojson');
+      if (!res.ok || this.destruido) return;
+      const distJson = (await res.json()) as Parameters<typeof centroidesDistritos>[0];
+      this.geoDistritosProj = this.preProjetarPoligonos(distJson as unknown as ColecaoGeo2D);
+      const centFc = centroidesDistritos(distJson) as unknown as ColecaoGeo2D;
+      const pts: Array<{ x0: number; y0: number; nome: string }> = [];
+      for (const feat of centFc.features) {
+        if (feat.geometry.type !== 'Point') continue;
+        const [lng, lat] = feat.geometry.coordinates as [number, number];
+        const nome = String((feat.properties as Record<string, unknown>)?.nome || '').toUpperCase();
+        if (!nome) continue;
+        const [x0, y0] = lngLatToWorld(lng, lat, 0);
+        pts.push({ x0, y0, nome });
+      }
+      this.geoCentroidesDistritos = pts;
+      this.agendarRender();
+    } catch {
+      // Silencioso
+    } finally {
+      this.distritosCarregando = false;
+    }
+  }
+
+  private async carregarBaseOffline(): Promise<void> {
+    if (this.baseOfflineCarregada || this.baseOfflineCarregando) return;
+    this.baseOfflineCarregando = true;
+    try {
+      const [resAguas, resVerdes] = await Promise.all([
         fetch('./geo/aguas.geojson'),
         fetch('./geo/areas-verdes.geojson'),
       ]);
       if (this.destruido) return;
-      if (resDist.ok) {
-        const distJson = (await resDist.json()) as Parameters<typeof centroidesDistritos>[0];
-        this.geoDistritos = distJson as unknown as ColecaoGeo2D;
-        this.geoCentroidesDistritos = centroidesDistritos(distJson) as unknown as ColecaoGeo2D;
+      if (resAguas.ok) {
+        const aguas = (await resAguas.json()) as ColecaoGeo2D;
+        this.geoAguasPolysProj = this.preProjetarPoligonos(aguas);
+        this.geoAguasLinesProj = this.preProjetarLinhas(aguas.features);
       }
-      if (resAguas.ok) this.geoAguas = (await resAguas.json()) as ColecaoGeo2D;
-      if (resVerdes.ok) this.geoVerdes = (await resVerdes.json()) as ColecaoGeo2D;
+      if (resVerdes.ok) {
+        const verdes = (await resVerdes.json()) as ColecaoGeo2D;
+        this.geoVerdesProj = this.preProjetarPoligonos(verdes);
+      }
+      this.baseOfflineCarregada = true;
       this.agendarRender();
     } catch {
-      // Silencioso: os tiles continuam operando mesmo se algum GeoJSON falhar
+      // Silencioso
+    } finally {
+      this.baseOfflineCarregando = false;
     }
   }
 
   private async carregarFerrovia(): Promise<void> {
-    if (this.geoFerrovia || this.ferroviaCarregando) return;
+    if (this.geoFerroviaHistoricaProj || this.ferroviaCarregando) return;
     this.ferroviaCarregando = true;
     try {
       const res = await fetch('./geo/ferrovia-historica.geojson');
       if (!res.ok || this.destruido) return;
       const fc = (await res.json()) as ColecaoGeo2D;
-      this.geoFerrovia = {
-        type: 'FeatureCollection',
-        features: fc.features.filter((f) => {
-          const props = (f.properties || {}) as Record<string, unknown>;
-          return props.railway !== 'abandoned' && props.railway !== 'razed';
-        }),
-      };
+      const carga: FeatureGeo2D[] = [];
+      const historica: FeatureGeo2D[] = [];
+      for (const f of fc.features) {
+        const props = (f.properties || {}) as Record<string, unknown>;
+        if (props.estado === 'rail') carga.push(f);
+        else historica.push(f);
+      }
+      this.geoFerroviaCargaProj = this.preProjetarLinhas(carga);
+      this.geoFerroviaHistoricaProj = this.preProjetarLinhas(historica);
       this.agendarRender();
     } catch {
       // Silencioso
@@ -424,22 +607,28 @@ export class Mapa2DFallback {
       const ease = 1 - Math.pow(1 - t, 3);
       this.center = [iniLng + (alvoCenter[0] - iniLng) * ease, iniLat + (alvoCenter[1] - iniLat) * ease];
       this.zoom = iniZoom + (alvoZoom - iniZoom) * ease;
-      this.sincronizarEstadoCompacto();
       this.renderizar();
       if (t < 1) {
         this.rafAnim = window.requestAnimationFrame(passo);
       } else {
         this.rafAnim = 0;
+        this.sincronizarEstadoCompacto(true);
+        this.agendarRender();
       }
     };
 
     this.rafAnim = window.requestAnimationFrame(passo);
   }
 
-  private sincronizarEstadoCompacto(): void {
+  private sincronizarEstadoCompacto(forcarDeclutter = false): void {
     const compacto = this.zoom < ZOOM_COMPACTO_LIMITE;
-    if (compacto !== this.ultimoEstadoCompacto) {
+    const zoomBucket = this.zoom < ZOOM_CLUSTER_LIMITE ? Math.floor(this.zoom * 2) : -1;
+    if (forcarDeclutter || Math.abs(this.zoom - this.ultimoZoomDeclutter) >= 0.4) {
+      this.declutterSuja = true;
+    }
+    if (compacto !== this.ultimoEstadoCompacto || zoomBucket !== this.ultimoZoomBucket) {
       this.ultimoEstadoCompacto = compacto;
+      this.ultimoZoomBucket = zoomBucket;
       this.atualizarMarcadores(
         this.ultimosAtrativos,
         this.ultimosVisitados,
@@ -462,19 +651,50 @@ export class Mapa2DFallback {
     return [wx - cx + this.width / 2, wy - cy + this.height / 2];
   }
 
-  private obterTile(z: number, tx: number, ty: number): TileEntry {
-    const key = `${z}/${tx}/${ty}`;
+  private limparTileEntry(entry: TileEntry): void {
+    entry.img.onload = null;
+    entry.img.onerror = null;
+    entry.img.src = '';
+    if (entry.tintedCanvas) {
+      entry.tintedCanvas.width = 0;
+      entry.tintedCanvas.height = 0;
+      entry.tintedCanvas = undefined;
+    }
+  }
+
+  private preFiltrarTileAtlas(img: HTMLImageElement): HTMLCanvasElement | undefined {
+    try {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth || 256;
+      c.height = img.naturalHeight || 256;
+      const octx = c.getContext('2d', { alpha: false });
+      if (!octx) return undefined;
+      if ('filter' in octx) {
+        octx.filter = 'sepia(0.24) saturate(0.72) brightness(1.03) contrast(0.95)';
+      }
+      octx.drawImage(img, 0, 0, c.width, c.height);
+      return c;
+    } catch {
+      return undefined;
+    }
+  }
+
+  private obterTile(camada: CamadaTile2D, z: number, tx: number, ty: number): TileEntry {
+    const key = `${camada}/${z}/${tx}/${ty}`;
     const cached = this.tiles.get(key);
     if (cached) {
-      // Atualiza recência no LRU
       this.tiles.delete(key);
       this.tiles.set(key, cached);
       return cached;
     }
 
     if (this.tiles.size >= MAX_TILES_CACHE) {
-      const oldest = this.tiles.keys().next().value;
-      if (oldest) this.tiles.delete(oldest);
+      const oldestKey = this.tiles.keys().next().value;
+      if (oldestKey) {
+        const oldEntry = this.tiles.get(oldestKey);
+        if (oldEntry) this.limparTileEntry(oldEntry);
+        this.tiles.delete(oldestKey);
+      }
     }
 
     const img = new Image();
@@ -482,13 +702,32 @@ export class Mapa2DFallback {
 
     const entry: TileEntry = { img, loaded: false, failed: false };
     img.onload = () => {
+      if (this.destruido) return;
+      if (camada === 'osm') {
+        entry.tintedCanvas = this.preFiltrarTileAtlas(img);
+      }
       entry.loaded = true;
       this.agendarRender();
     };
     img.onerror = () => {
+      if (this.destruido) return;
       entry.failed = true;
+      void this.carregarBaseOffline();
+      if (camada === 'esri' && this.modoSatelite && !this.erroSateliteNotificado) {
+        this.erroSateliteNotificado = true;
+        this.onAviso?.('Imagens de satélite indisponíveis no momento; mantendo camadas locais legíveis.');
+      }
+      this.agendarRender();
     };
-    img.src = `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
+    if (camada === 'esri') {
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${ty}/${tx}`;
+    } else if (camada === 'esri-trans') {
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/${z}/${ty}/${tx}`;
+    } else if (camada === 'esri-places') {
+      img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/${z}/${ty}/${tx}`;
+    } else {
+      img.src = `https://tile.openstreetmap.org/${z}/${tx}/${ty}.png`;
+    }
     this.tiles.set(key, entry);
     return entry;
   }
@@ -499,22 +738,23 @@ export class Mapa2DFallback {
     const W = this.width;
     const H = this.height;
     const [cx, cy] = lngLatToWorld(this.center[0], this.center[1], this.zoom);
+    const scaleZoom = Math.pow(2, this.zoom);
+    const viewMinX0 = (cx - W / 2) / scaleZoom;
+    const viewMaxX0 = (cx + W / 2) / scaleZoom;
+    const viewMinY0 = (cy - H / 2) / scaleZoom;
+    const viewMaxY0 = (cy + H / 2) / scaleZoom;
 
     ctx.save();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
-    // 1. Fundo papel quente Atlas Terra Roxa
-    ctx.fillStyle = '#EFE8DA';
+    // 1. Fundo base opaco ({ alpha: false })
+    ctx.fillStyle = this.modoSatelite ? '#181E1B' : '#EFE8DA';
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Base vetorial local (garante mapa legível imediatamente e offline)
-    if (this.geoVerdes) this.desenharPoligonos(ctx, this.geoVerdes, cx, cy, '#BFD7AF', null, 0);
-    if (this.geoAguas) this.desenharAguas(ctx, this.geoAguas, cx, cy);
-
-    // 3. Tiles raster OpenStreetMap com matiz editorial Terra Roxa suave
+    // 2. Grade de tiles visíveis (zero ctx.filter por frame — filtro Atlas pré-assado 1x no onload!)
     const zTile = clamp(Math.round(this.zoom + 1), 10, 18);
     const nTiles = Math.pow(2, zTile);
-    const worldSize = 512 * Math.pow(2, this.zoom);
+    const worldSize = 512 * scaleZoom;
     const tilePx = worldSize / nTiles;
     const worldLeft = cx - W / 2;
     const worldTop = cy - H / 2;
@@ -523,50 +763,154 @@ export class Mapa2DFallback {
     const tyMin = Math.max(0, Math.floor(worldTop / tilePx));
     const tyMax = Math.min(nTiles - 1, Math.floor((cy + H / 2) / tilePx));
 
-    ctx.save();
-    if ('filter' in ctx) {
-      ctx.filter = 'sepia(0.24) saturate(0.72) brightness(1.03) contrast(0.95)';
-    }
-    for (let tx = txMin; tx <= txMax; tx++) {
-      for (let ty = tyMin; ty <= tyMax; ty++) {
-        const tile = this.obterTile(zTile, tx, ty);
+    if (this.modoSatelite) {
+      const baseSatTiles: Array<{ tile: TileEntry; tx: number; ty: number }> = [];
+      let algumFalhou = false;
+      for (let tx = txMin; tx <= txMax; tx++) {
+        for (let ty = tyMin; ty <= tyMax; ty++) {
+          const tile = this.obterTile('esri', zTile, tx, ty);
+          baseSatTiles.push({ tile, tx, ty });
+          if (tile.failed) algumFalhou = true;
+        }
+      }
+      if (algumFalhou) {
+        if (this.geoVerdesProj) {
+          this.desenharPolysProj(ctx, this.geoVerdesProj, cx, cy, scaleZoom, viewMinX0, viewMaxX0, viewMinY0, viewMaxY0, '#2A4331', null, 0);
+        }
+        if (this.geoAguasPolysProj || this.geoAguasLinesProj) {
+          this.desenharAguasProj(ctx, cx, cy, scaleZoom, viewMinX0, viewMaxX0, viewMinY0, viewMaxY0);
+        }
+      }
+      for (const { tile, tx, ty } of baseSatTiles) {
         if (tile.loaded && !tile.failed) {
-          const dx = tx * tilePx - worldLeft;
-          const dy = ty * tilePx - worldTop;
-          ctx.drawImage(tile.img, dx, dy, tilePx + 0.6, tilePx + 0.6);
+          ctx.drawImage(tile.img, tx * tilePx - worldLeft, ty * tilePx - worldTop, tilePx + 0.6, tilePx + 0.6);
+        }
+      }
+      const overlays: Array<{ camada: CamadaTile2D; alpha: number }> = [
+        { camada: 'esri-trans', alpha: 0.72 },
+        { camada: 'esri-places', alpha: 0.96 },
+      ];
+      for (const { camada, alpha } of overlays) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        for (let tx = txMin; tx <= txMax; tx++) {
+          for (let ty = tyMin; ty <= tyMax; ty++) {
+            const tile = this.obterTile(camada, zTile, tx, ty);
+            if (tile.loaded && !tile.failed) {
+              ctx.drawImage(tile.img, tx * tilePx - worldLeft, ty * tilePx - worldTop, tilePx + 0.6, tilePx + 0.6);
+            }
+          }
+        }
+        ctx.restore();
+      }
+    } else {
+      const osmTiles: Array<{ tile: TileEntry; tx: number; ty: number }> = [];
+      let algumFalhou = false;
+      for (let tx = txMin; tx <= txMax; tx++) {
+        for (let ty = tyMin; ty <= tyMax; ty++) {
+          const tile = this.obterTile('osm', zTile, tx, ty);
+          osmTiles.push({ tile, tx, ty });
+          if (tile.failed) algumFalhou = true;
+        }
+      }
+      if (algumFalhou) {
+        if (this.geoVerdesProj) {
+          this.desenharPolysProj(ctx, this.geoVerdesProj, cx, cy, scaleZoom, viewMinX0, viewMaxX0, viewMinY0, viewMaxY0, '#BFD7AF', null, 0);
+        }
+        if (this.geoAguasPolysProj || this.geoAguasLinesProj) {
+          this.desenharAguasProj(ctx, cx, cy, scaleZoom, viewMinX0, viewMaxX0, viewMinY0, viewMaxY0);
+        }
+      }
+      for (const { tile, tx, ty } of osmTiles) {
+        if (tile.loaded && !tile.failed) {
+          const fonte = tile.tintedCanvas || tile.img;
+          ctx.drawImage(fonte, tx * tilePx - worldLeft, ty * tilePx - worldTop, tilePx + 0.6, tilePx + 0.6);
         }
       }
     }
-    ctx.restore();
 
-    // 4. Camada opcional de Distritos Oficiais (Lei 13.718/IPPUL)
-    if (this.mostrarDistritos && this.geoDistritos) {
-      this.desenharPoligonos(ctx, this.geoDistritos, cx, cy, 'rgba(152, 54, 34, 0.05)', '#8B6F52', 1.4, [6, 4]);
+    // 4. Camada opcional de Distritos Oficiais (lazy-loaded + pré-projetada + BBox culling)
+    if (this.mostrarDistritos && this.geoDistritosProj) {
+      this.desenharPolysProj(
+        ctx,
+        this.geoDistritosProj,
+        cx,
+        cy,
+        scaleZoom,
+        viewMinX0,
+        viewMaxX0,
+        viewMinY0,
+        viewMaxY0,
+        this.modoSatelite ? 'rgba(244, 201, 122, 0.06)' : 'rgba(152, 54, 34, 0.05)',
+        this.modoSatelite ? '#F4C97A' : '#8B6F52',
+        1.5,
+        [6, 4],
+      );
       if (this.geoCentroidesDistritos) {
         ctx.save();
-        ctx.font = '600 11px "Instrument Sans", system-ui, sans-serif';
+        ctx.font = '600 11px "Plus Jakarta Sans", system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        for (const feat of this.geoCentroidesDistritos.features) {
-          if (feat.geometry.type !== 'Point') continue;
-          const [lng, lat] = feat.geometry.coordinates as [number, number];
-          const [sx, sy] = this.projetar(lng, lat, cx, cy);
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = this.modoSatelite ? 'rgba(16, 11, 8, 0.92)' : 'rgba(246, 241, 231, 0.92)';
+        ctx.fillStyle = this.modoSatelite ? '#FFFDF8' : '#5C4332';
+        for (const pt of this.geoCentroidesDistritos) {
+          const sx = pt.x0 * scaleZoom - cx + W / 2;
+          const sy = pt.y0 * scaleZoom - cy + H / 2;
           if (sx < -60 || sx > W + 60 || sy < -30 || sy > H + 30) continue;
-          const nome = String((feat.properties as Record<string, unknown>)?.nome || '').toUpperCase();
-          if (!nome) continue;
-          ctx.lineWidth = 3;
-          ctx.strokeStyle = 'rgba(246, 241, 231, 0.92)';
-          ctx.strokeText(nome, sx, sy);
-          ctx.fillStyle = '#5C4332';
-          ctx.fillText(nome, sx, sy);
+          ctx.strokeText(pt.nome, sx, sy);
+          ctx.fillText(pt.nome, sx, sy);
         }
         ctx.restore();
       }
     }
 
-    // 5. Camada opcional do Ramal Ferroviário 1935
-    if (this.mostrarFerrovia && this.geoFerrovia) {
-      this.desenharFerrovia(ctx, this.geoFerrovia, cx, cy);
+    // 5. Camada opcional do Ramal Ferroviário 1935 (pré-projetada + BBox culling)
+    if (this.mostrarFerrovia) {
+      if (this.geoFerroviaCargaProj && this.geoFerroviaCargaProj.length > 0) {
+        this.desenharLinhasProj(
+          ctx,
+          this.geoFerroviaCargaProj,
+          cx,
+          cy,
+          scaleZoom,
+          viewMinX0,
+          viewMaxX0,
+          viewMinY0,
+          viewMaxY0,
+          this.modoSatelite ? 'rgba(229, 195, 138, 0.36)' : 'rgba(139, 107, 86, 0.24)',
+          1.3,
+        );
+      }
+      if (this.geoFerroviaHistoricaProj && this.geoFerroviaHistoricaProj.length > 0) {
+        this.desenharLinhasProj(
+          ctx,
+          this.geoFerroviaHistoricaProj,
+          cx,
+          cy,
+          scaleZoom,
+          viewMinX0,
+          viewMaxX0,
+          viewMinY0,
+          viewMaxY0,
+          this.modoSatelite ? 'rgba(244, 201, 122, 0.92)' : 'rgba(92, 67, 50, 0.85)',
+          2.4,
+        );
+        this.desenharLinhasProj(
+          ctx,
+          this.geoFerroviaHistoricaProj,
+          cx,
+          cy,
+          scaleZoom,
+          viewMinX0,
+          viewMaxX0,
+          viewMinY0,
+          viewMaxY0,
+          this.modoSatelite ? '#F4C97A' : '#5C4332',
+          5.4,
+          [1.6, 8],
+        );
+      }
     }
 
     // 6. Traçado suavizado do roteiro ativo + setas direcionais
@@ -576,45 +920,40 @@ export class Mapa2DFallback {
 
     ctx.restore();
 
-    // 7. Reposicionar marcadores DOM + declutter radial + escala
+    // 7. Reposicionar marcadores DOM + escala com cache
     this.posicionarMarcadores(cx, cy);
     this.atualizarEscala();
   }
 
-  private desenharPoligonos(
+  private desenharPolysProj(
     ctx: CanvasRenderingContext2D,
-    fc: ColecaoGeo2D,
+    itens: PolyPreProj[],
     cx: number,
     cy: number,
+    scaleZoom: number,
+    minX0: number,
+    maxX0: number,
+    minY0: number,
+    maxY0: number,
     fill: string | null,
     stroke: string | null,
     lineWidth: number,
     dash?: number[],
   ): void {
+    const offX = this.width / 2 - cx;
+    const offY = this.height / 2 - cy;
     ctx.save();
     if (dash) ctx.setLineDash(dash);
     ctx.lineWidth = lineWidth;
-
-    const tracarAnel = (ring: PosicaoGeo[]) => {
-      if (ring.length < 2) return;
-      const [x0, y0] = this.projetar(ring[0][0], ring[0][1], cx, cy);
-      ctx.moveTo(x0, y0);
-      for (let i = 1; i < ring.length; i++) {
-        const [x, y] = this.projetar(ring[i][0], ring[i][1], cx, cy);
-        ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-    };
-
     ctx.beginPath();
-    for (const f of fc.features) {
-      const g = f.geometry;
-      if (g.type === 'Polygon') {
-        for (const ring of g.coordinates) tracarAnel(ring);
-      } else if (g.type === 'MultiPolygon') {
-        for (const poly of g.coordinates) {
-          for (const ring of poly) tracarAnel(ring);
+    for (const item of itens) {
+      if (item.maxX < minX0 || item.minX > maxX0 || item.maxY < minY0 || item.minY > maxY0) continue;
+      for (const ring of item.rings) {
+        ctx.moveTo(ring[0][0] * scaleZoom + offX, ring[0][1] * scaleZoom + offY);
+        for (let i = 1; i < ring.length; i++) {
+          ctx.lineTo(ring[i][0] * scaleZoom + offX, ring[i][1] * scaleZoom + offY);
         }
+        ctx.closePath();
       }
     }
     if (fill) {
@@ -628,85 +967,58 @@ export class Mapa2DFallback {
     ctx.restore();
   }
 
-  private desenharAguas(ctx: CanvasRenderingContext2D, fc: ColecaoGeo2D, cx: number, cy: number): void {
-    ctx.save();
-    ctx.fillStyle = '#84B4CA';
-    ctx.strokeStyle = '#6A9DB5';
-    ctx.lineWidth = 1.6;
-
-    for (const f of fc.features) {
-      const g = f.geometry;
-      if (g.type === 'Polygon' || g.type === 'MultiPolygon') {
-        const polys = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-        ctx.beginPath();
-        for (const poly of polys) {
-          for (const ring of poly) {
-            if (ring.length < 2) continue;
-            const [x0, y0] = this.projetar(ring[0][0], ring[0][1], cx, cy);
-            ctx.moveTo(x0, y0);
-            for (let i = 1; i < ring.length; i++) {
-              const [x, y] = this.projetar(ring[i][0], ring[i][1], cx, cy);
-              ctx.lineTo(x, y);
-            }
-            ctx.closePath();
-          }
-        }
-        ctx.fill();
-      } else if (g.type === 'LineString' || g.type === 'MultiLineString') {
-        const lines = g.type === 'LineString' ? [g.coordinates] : g.coordinates;
-        ctx.beginPath();
-        for (const line of lines) {
-          if (line.length < 2) continue;
-          const [x0, y0] = this.projetar(line[0][0], line[0][1], cx, cy);
-          ctx.moveTo(x0, y0);
-          for (let i = 1; i < line.length; i++) {
-            const [x, y] = this.projetar(line[i][0], line[i][1], cx, cy);
-            ctx.lineTo(x, y);
-          }
-        }
-        ctx.stroke();
-      }
-    }
-    ctx.restore();
-  }
-
-  private desenharFerrovia(ctx: CanvasRenderingContext2D, fc: ColecaoGeo2D, cx: number, cy: number): void {
+  private desenharLinhasProj(
+    ctx: CanvasRenderingContext2D,
+    itens: LinePreProj[],
+    cx: number,
+    cy: number,
+    scaleZoom: number,
+    minX0: number,
+    maxX0: number,
+    minY0: number,
+    maxY0: number,
+    stroke: string,
+    lineWidth: number,
+    dash?: number[],
+  ): void {
+    const offX = this.width / 2 - cx;
+    const offY = this.height / 2 - cy;
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-
-    const desenharLinhas = () => {
-      ctx.beginPath();
-      for (const f of fc.features) {
-        const g = f.geometry;
-        const lines =
-          g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiLineString' ? g.coordinates : [];
-        for (const line of lines) {
-          if (line.length < 2) continue;
-          const [x0, y0] = this.projetar(line[0][0], line[0][1], cx, cy);
-          ctx.moveTo(x0, y0);
-          for (let i = 1; i < line.length; i++) {
-            const [x, y] = this.projetar(line[i][0], line[i][1], cx, cy);
-            ctx.lineTo(x, y);
-          }
+    if (dash) ctx.setLineDash(dash);
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lineWidth;
+    ctx.beginPath();
+    for (const item of itens) {
+      if (item.maxX < minX0 || item.minX > maxX0 || item.maxY < minY0 || item.minY > maxY0) continue;
+      for (const line of item.lines) {
+        ctx.moveTo(line[0][0] * scaleZoom + offX, line[0][1] * scaleZoom + offY);
+        for (let i = 1; i < line.length; i++) {
+          ctx.lineTo(line[i][0] * scaleZoom + offX, line[i][1] * scaleZoom + offY);
         }
       }
-    };
-
-    // Base contínua do trilho
-    desenharLinhas();
-    ctx.strokeStyle = 'rgba(92, 67, 50, 0.85)';
-    ctx.lineWidth = 2.4;
-    ctx.setLineDash([]);
-    ctx.stroke();
-
-    // Dormentes tracejados
-    desenharLinhas();
-    ctx.strokeStyle = '#5C4332';
-    ctx.lineWidth = 5.4;
-    ctx.setLineDash([1.6, 8]);
+    }
     ctx.stroke();
     ctx.restore();
+  }
+
+  private desenharAguasProj(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    scaleZoom: number,
+    minX0: number,
+    maxX0: number,
+    minY0: number,
+    maxY0: number,
+  ): void {
+    if (this.geoAguasPolysProj) {
+      this.desenharPolysProj(ctx, this.geoAguasPolysProj, cx, cy, scaleZoom, minX0, maxX0, minY0, maxY0, '#84B4CA', null, 0);
+    }
+    if (this.geoAguasLinesProj) {
+      this.desenharLinhasProj(ctx, this.geoAguasLinesProj, cx, cy, scaleZoom, minX0, maxX0, minY0, maxY0, '#6A9DB5', 1.6);
+    }
   }
 
   private desenharRoteiro(
@@ -773,57 +1085,100 @@ export class Mapa2DFallback {
     ctx.restore();
   }
 
-  private posicionarMarcadores(cx: number, cy: number): void {
-    const itens: { reg: RegistroMarker2D; x: number; y: number; visivel: boolean }[] = [];
+  /**
+   * Declutter determinístico em coordenadas de mundo (zoom atual) com espiral expansível (6 anéis × 12 ângulos):
+   * independe da borda do viewport — elimina 100% o tremor de pinos e o custo O(N²) durante o pan a 60fps.
+   */
+  private recalcularDeclutter(): void {
+    this.declutterSuja = false;
+    this.ultimoZoomDeclutter = this.zoom;
+    if (this.markers.size === 0) return;
 
-    for (const reg of this.markers.values()) {
-      const [sx, sy] = this.projetar(reg.atrativo.coords[0], reg.atrativo.coords[1], cx, cy);
-      const visivel = sx >= -48 && sx <= this.width + 48 && sy >= -48 && sy <= this.height + 64;
-      if (!visivel) {
-        reg.root.style.display = 'none';
-      } else {
-        reg.root.style.display = '';
-        reg.root.style.transform = `translate(${Math.round(sx)}px, ${Math.round(sy)}px) translate(-50%, -100%)`;
-      }
-      itens.push({ reg, x: sx, y: sy, visivel });
+    const lista = Array.from(this.markers.values()).sort((a, b) => {
+      if (b.prioridade !== a.prioridade) return b.prioridade - a.prioridade;
+      return a.atrativo.id.localeCompare(b.atrativo.id);
+    });
+
+    const raioMin = this.zoom >= 14.4 ? 28 : 20;
+    const colocados: Array<{ x: number; y: number; raio: number }> = [];
+
+    // Pré-semeia os centróides dos clusters ativos como obstáculos para nenhum pino avulso ficar sob um badge
+    for (const cl of this.clusters) {
+      const [cwx, cwy] = lngLatToWorld(cl.coords[0], cl.coords[1], this.zoom);
+      colocados.push({ x: cwx, y: cwy, raio: 26 });
     }
 
-    // Declutter radial determinístico em pixels (mesma lógica do MapLibre)
-    const ativos = itens.filter((i) => i.visivel).sort((a, b) => b.reg.prioridade - a.reg.prioridade);
-    const colocados: { x: number; y: number }[] = [];
-    const raioMin = this.zoom < ZOOM_COMPACTO_LIMITE ? 22 : 28;
-
-    for (const item of ativos) {
+    for (const reg of lista) {
+      const [wx, wy] = lngLatToWorld(reg.atrativo.coords[0], reg.atrativo.coords[1], this.zoom);
       let ox = 0;
       let oy = 0;
       const colide = (tx: number, ty: number) =>
-        colocados.some((p) => Math.hypot(p.x - tx, p.y - ty) < raioMin);
+        colocados.some((p) => Math.hypot(p.x - tx, p.y - ty) < Math.max(raioMin, p.raio));
 
-      if (colide(item.x, item.y)) {
+      if (colide(wx, wy)) {
         let encontrou = false;
-        for (let anel = 1; anel <= 2 && !encontrou; anel++) {
-          const r = raioMin * 0.88 * anel;
-          for (let k = 0; k < 8; k++) {
-            const ang = (k * Math.PI) / 4;
+        const fatores = [1, 1.6, 2.2, 2.85, 3.5, 4.2];
+        for (const f of fatores) {
+          const r = raioMin * f;
+          for (let k = 0; k < 12; k++) {
+            const ang = (k / 12) * Math.PI * 2 - Math.PI / 2;
             const cxOff = Math.round(Math.cos(ang) * r);
             const cyOff = Math.round(Math.sin(ang) * r);
-            if (!colide(item.x + cxOff, item.y + cyOff)) {
+            if (!colide(wx + cxOff, wy + cyOff)) {
               ox = cxOff;
               oy = cyOff;
               encontrou = true;
               break;
             }
           }
+          if (encontrou) break;
         }
       }
 
-      item.reg.offsetEl.style.transform = ox !== 0 || oy !== 0 ? `translate(${ox}px, ${oy}px)` : '';
-      colocados.push({ x: item.x + ox, y: item.y + oy });
+      reg.offsetEl.style.transform = ox !== 0 || oy !== 0 ? `translate(${ox}px, ${oy}px)` : '';
+      colocados.push({ x: wx + ox, y: wy + oy, raio: raioMin });
+    }
+  }
+
+  private posicionarMarcadores(cx: number, cy: number): void {
+    if (this.declutterSuja) {
+      this.recalcularDeclutter();
+    }
+
+    const scaleZoom = Math.pow(2, this.zoom);
+    const offX = this.width / 2 - cx;
+    const offY = this.height / 2 - cy;
+
+    for (const reg of this.markers.values()) {
+      const sx = reg.mx0 * scaleZoom + offX;
+      const sy = reg.my0 * scaleZoom + offY;
+      const visivel = sx >= -48 && sx <= this.width + 48 && sy >= -48 && sy <= this.height + 64;
+      if (!visivel) {
+        if (reg.root.style.display !== 'none') reg.root.style.display = 'none';
+      } else {
+        if (reg.root.style.display === 'none') reg.root.style.display = '';
+        const tr = `translate3d(${Math.round(sx)}px, ${Math.round(sy)}px, 0) translate(-50%, -100%)`;
+        if (reg.root.style.transform !== tr) reg.root.style.transform = tr;
+      }
+    }
+
+    for (const cl of this.clusters) {
+      const sx = cl.mx0 * scaleZoom + offX;
+      const sy = cl.my0 * scaleZoom + offY;
+      const visivel = sx >= -48 && sx <= this.width + 48 && sy >= -48 && sy <= this.height + 48;
+      if (!visivel) {
+        if (cl.root.style.display !== 'none') cl.root.style.display = 'none';
+      } else {
+        if (cl.root.style.display === 'none') cl.root.style.display = '';
+        const tr = `translate3d(${Math.round(sx)}px, ${Math.round(sy)}px, 0) translate(-50%, -50%)`;
+        if (cl.root.style.transform !== tr) cl.root.style.transform = tr;
+      }
     }
 
     if (this.userDotEl && this.userCoords) {
       const [ux, uy] = this.projetar(this.userCoords[0], this.userCoords[1], cx, cy);
-      this.userDotEl.style.transform = `translate(${Math.round(ux)}px, ${Math.round(uy)}px) translate(-50%, -50%)`;
+      const tr = `translate3d(${Math.round(ux)}px, ${Math.round(uy)}px, 0) translate(-50%, -50%)`;
+      if (this.userDotEl.style.transform !== tr) this.userDotEl.style.transform = tr;
     }
   }
 
@@ -837,8 +1192,15 @@ export class Mapa2DFallback {
       if (d <= maxMetros) escolhido = d;
     }
     const larguraPx = Math.max(36, Math.round(escolhido / metrosPorPx));
-    this.scaleEl.style.width = `${larguraPx}px`;
-    this.scaleEl.textContent = escolhido >= 1000 ? `${escolhido / 1000} km` : `${escolhido} m`;
+    const texto = escolhido >= 1000 ? `${escolhido / 1000} km` : `${escolhido} m`;
+    if (larguraPx !== this.ultimaEscalaPx) {
+      this.ultimaEscalaPx = larguraPx;
+      this.scaleEl.style.width = `${larguraPx}px`;
+    }
+    if (texto !== this.ultimaEscalaTxt) {
+      this.ultimaEscalaTxt = texto;
+      this.scaleEl.textContent = texto;
+    }
   }
 
   public atualizarMarcadores(
@@ -864,15 +1226,78 @@ export class Mapa2DFallback {
       this.rotaSuaveCache = [];
     }
 
-    const compactoGlobal = this.zoom < ZOOM_COMPACTO_LIMITE && !roteiroAtivo;
+    // Limpa clusters anteriores
+    for (const cl of this.clusters) cl.root.remove();
+    this.clusters = [];
+
+    const usarCluster = this.zoom < ZOOM_CLUSTER_LIMITE && !roteiroAtivo && atrativosVisiveis.length > 35;
     this.ultimoEstadoCompacto = this.zoom < ZOOM_COMPACTO_LIMITE;
+    this.ultimoZoomBucket = usarCluster ? Math.floor(this.zoom * 2) : -1;
+
+    let individuais = atrativosVisiveis;
+    if (usarCluster) {
+      const cellPx = window.innerWidth < 960 ? 54 : 58;
+      const zoomGrade = Math.floor(this.zoom * 2) / 2;
+      const buckets = new Map<string, Atrativo[]>();
+      const avulsos: Atrativo[] = [];
+
+      for (const a of atrativosVisiveis) {
+        if (a.id === selecionadoId) {
+          avulsos.push(a);
+          continue;
+        }
+        const [wx, wy] = lngLatToWorld(a.coords[0], a.coords[1], zoomGrade);
+        const key = `${Math.floor(wx / cellPx)}:${Math.floor(wy / cellPx)}`;
+        const grupo = buckets.get(key);
+        if (grupo) grupo.push(a);
+        else buckets.set(key, [a]);
+      }
+
+      for (const grupo of buckets.values()) {
+        if (grupo.length === 1) {
+          avulsos.push(grupo[0]);
+        } else {
+          let sumLng = 0;
+          let sumLat = 0;
+          for (const g of grupo) {
+            sumLng += g.coords[0];
+            sumLat += g.coords[1];
+          }
+          const centro: [number, number] = [sumLng / grupo.length, sumLat / grupo.length];
+          const root = document.createElement('div');
+          root.className = 'mapa-marker-root mapa2d-marker mapa-cluster-root';
+          root.style.zIndex = '15';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `mapa-cluster-btn${grupo.length >= 10 ? ' is-large' : ''}`;
+          btn.setAttribute('aria-label', `Agrupamento com ${grupo.length} lugares — clique para aproximar`);
+          btn.title = `${grupo.length} lugares nesta área — clique para aproximar`;
+          btn.innerHTML = `<span class="mono-inline">${grupo.length}</span>`;
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const destinoZoom = Math.min(15.6, Math.max(this.zoom + 2.0, ZOOM_CLUSTER_LIMITE + 0.35));
+            const centroAjustado = this.aplicarPaddingCentro(centro, destinoZoom, Boolean(this.selecionadoId));
+            this.animarCamera(centroAjustado, destinoZoom, 460);
+          });
+
+          root.appendChild(btn);
+          this.markersLayer.appendChild(root);
+          const [cmx0, cmy0] = lngLatToWorld(centro[0], centro[1], 0);
+          this.clusters.push({ root, coords: centro, mx0: cmx0, my0: cmy0 });
+        }
+      }
+      individuais = avulsos;
+    }
+
+    const compactoGlobal = this.zoom < ZOOM_COMPACTO_LIMITE && !roteiroAtivo && atrativosVisiveis.length > 26;
 
     const ordemRoteiro = new Map<string, number>();
     if (roteiroAtivo) {
       roteiroAtivo.paradas.forEach((id, idx) => ordemRoteiro.set(id, idx + 1));
     }
 
-    const visiveisIds = new Set(atrativosVisiveis.map((a) => a.id));
+    const visiveisIds = new Set(individuais.map((a) => a.id));
     for (const [id, reg] of this.markers.entries()) {
       if (!visiveisIds.has(id)) {
         reg.root.remove();
@@ -880,7 +1305,7 @@ export class Mapa2DFallback {
       }
     }
 
-    for (const atrativo of atrativosVisiveis) {
+    for (const atrativo of individuais) {
       const cat = CATEGORIAS_POR_ID.get(atrativo.categoria);
       const numeroRoteiro = ordemRoteiro.get(atrativo.id);
       const emRoteiro = typeof numeroRoteiro === 'number';
@@ -939,9 +1364,11 @@ export class Mapa2DFallback {
       root.appendChild(offsetEl);
       this.markersLayer.appendChild(root);
 
-      this.markers.set(atrativo.id, { root, offsetEl, btn, assinatura, atrativo, prioridade });
+      const [mx0, my0] = lngLatToWorld(atrativo.coords[0], atrativo.coords[1], 0);
+      this.markers.set(atrativo.id, { root, offsetEl, btn, assinatura, atrativo, prioridade, mx0, my0 });
     }
 
+    this.declutterSuja = true;
     this.agendarRender();
   }
 
@@ -1047,14 +1474,24 @@ export class Mapa2DFallback {
     this.animarCamera(centroAjustado, ZOOM_PADRAO, 520);
   }
 
+  public alternarSatelite(ativo: boolean): void {
+    this.modoSatelite = ativo;
+    this.erroSateliteNotificado = false;
+    this.atualizarTextoAtribuicao();
+    this.agendarRender();
+  }
+
   public alternarDistritos(visivel: boolean): void {
     this.mostrarDistritos = visivel;
+    if (visivel && !this.geoDistritosProj) {
+      void this.carregarDistritos();
+    }
     this.agendarRender();
   }
 
   public alternarFerrovia(visivel: boolean): void {
     this.mostrarFerrovia = visivel;
-    if (visivel && !this.geoFerrovia) {
+    if (visivel && !this.geoFerroviaHistoricaProj) {
       void this.carregarFerrovia();
     }
     this.agendarRender();
@@ -1113,8 +1550,14 @@ export class Mapa2DFallback {
     window.removeEventListener('pointercancel', this.onPointerUp);
     this.rootEl.removeEventListener('wheel', this.onWheel);
     this.rootEl.removeEventListener('dblclick', this.onDblClick);
-    this.markers.clear();
+    this.rootEl.removeEventListener('keydown', this.onKeyDown);
+    for (const entry of this.tiles.values()) {
+      this.limparTileEntry(entry);
+    }
     this.tiles.clear();
+    for (const cl of this.clusters) cl.root.remove();
+    this.clusters = [];
+    this.markers.clear();
     this.rootEl.remove();
   }
 }

@@ -9,7 +9,10 @@
     "perfil": "Caminhada matinal · ter a sáb",
     "modo": "A pé",
     "descricao": "Sete paradas essenciais para fazer sem carro numa manhã: começa nos trilhos do Museu Histórico, cruza o prédio tombado pelo IPHAN, o Calçadão, o Cine Ouro Verde, a Catedral e termina com café e exposições no Sesc Cadeião / Museu do Café.",
-    "ods": ["ODS11", "ODS8"],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "paradas": [
       "museu-historico",
       "museu-de-arte",
@@ -30,7 +33,10 @@
     "perfil": "Primeira visita, eventos e congressos · ter a sáb (museus fecham seg)",
     "modo": "Carro / app",
     "descricao": "Manhã no eixo histórico do Centro, almoço raiz no Mercado Shangri-Lá, tarde entre os lagos do Jardim Botânico, pôr do sol no Lago Igapó II e jantar na Gleba Palhano ou na Rua Paranaguá.",
-    "ods": ["ODS8", "ODS11"],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "paradas": [
       "museu-historico",
       "museu-de-arte",
@@ -51,7 +57,10 @@
     "perfil": "Famílias, corredores e ciclistas",
     "modo": "A pé ou de bicicleta",
     "descricao": "Todo o trajeto segue por pistas planas e arborizadas, sem enfrentar avenidas rápidas: saia do Zerão, contorne o Lago Igapó I e II e feche o fim de tarde no gramado do Aterro.",
-    "ods": ["ODS11", "ODS15"],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "paradas": [
       "zerao",
       "lago-igapo-1",
@@ -69,7 +78,10 @@
     "perfil": "Natureza, trilhas leves e fotografia · qua a dom (parques fecham seg/ter)",
     "modo": "Carro / app",
     "descricao": "Do bosque no meio do Centro até a mata primária preservada: cachoeira de 20 metros no Parque Arthur Thomas, 97 hectares de jardins no Botânico e as perobas centenárias da Mata dos Godoy.",
-    "ods": ["ODS15", "ODS12"],
+    "ods": [
+      "ODS15",
+      "ODS12"
+    ],
     "paradas": [
       "bosque-central",
       "parque-arthur-thomas",
@@ -87,7 +99,10 @@
     "perfil": "Cultura, história plural e espiritualidade",
     "modo": "Carro / app",
     "descricao": "A Pequena Londres nasceu do encontro de muitos povos: começa na homenagem ao povo Kaingang, passa pela memória negra da Vila Nova e da Vila Cultural Alma Brasil, pela Praça Tomi Nakagawa, pelo Templo Hongwanji, pela 1ª IPI e pela Mesquita Rei Faiçal.",
-    "ods": ["ODS10", "ODS11"],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ],
     "paradas": [
       "memorial-do-pioneiro",
       "arol-memoria-negra",
@@ -109,7 +124,10 @@
     "perfil": "Gastronomia, cafés e compras locais",
     "modo": "Carro / app",
     "descricao": "Comece entendendo o ciclo cafeeiro no Museu do Café do Sesc PR e no Museu Histórico, prove o pastel com caldo de cana no Mercado Shangri-Lá, compre queijos no Mercadão da Prochet e feche à noite na Rua Paranaguá ou na Gleba Palhano.",
-    "ods": ["ODS8", "ODS12"],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
     "paradas": [
       "sesc-cadeiao",
       "museu-historico",
@@ -129,7 +147,10 @@
     "perfil": "Passeio leve de fim de semana ou pedal",
     "modo": "Carro ou cicloturismo",
     "descricao": "Trajeto curto e tranquilo pela saída norte: começa no Santuário N. Sra. Aparecida na Vila Nova, segue para a Capela São Miguel Arcanjo no Heimtal (1931) e fecha na praça e igreja do distrito de Warta.",
-    "ods": ["ODS8", "ODS11"],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "paradas": [
       "santuario-aparecida",
       "heimtal",
@@ -146,7 +167,11 @@
     "perfil": "Estrada panorâmica, natureza e história rural",
     "modo": "Carro (PR-538 e PR-445)",
     "descricao": "Um dia inteiro pelo sul profundo de Londrina: Espírito Santo (memória da Venda do Alto), Mata dos Godoy e São Luiz pela PR-538, depois ligação por estrada rural (ou retorno à PR-445) passando por Irerê, Guaravera e Lerroville até a divisa com Tamarana no Salto do Apucaraninha.",
-    "ods": ["ODS8", "ODS10", "ODS15"],
+    "ods": [
+      "ODS8",
+      "ODS10",
+      "ODS15"
+    ],
     "paradas": [
       "espirito-santo",
       "mata-dos-godoy",
@@ -155,6 +180,127 @@
       "guaravera",
       "lerroville",
       "salto-apucaraninha"
+    ]
+  },
+  {
+    "id": "rota-cafes-especiais",
+    "nome": "Rota dos Cafés Especiais & Padarias",
+    "subtitulo": "Pães de levain pela manhã na Zona Sul e extrações filtradas à tarde no Centro",
+    "cor": "#8F4F14",
+    "duracao": "3h30 a 4h (2 turnos)",
+    "distanciaAprox": "9,5 km (carro até o Centro + a pé)",
+    "perfil": "Manhã nas padarias (8h–11h) + tarde nos cafés (12h–18h) · ter a sáb",
+    "modo": "Carro / app + a pé",
+    "descricao": "Sequência alinhada aos horários reais: abra a manhã com folhados e pães de fermentação natural na Panetteria Palhano e na Nelson Boulangerie; depois siga ao Centro para conhecer o Museu do Café no Sesc Cadeião, provar filtrados no Armazém Café e no The Oak (abre 12h) e encerrar o fim de tarde no Kofi (abre 15h).",
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "paradas": [
+      "panetteria-palhano",
+      "nelson-boulangerie",
+      "sesc-cadeiao",
+      "armazem-cafe",
+      "the-oak-cafes",
+      "kofi-cafe-chocolate"
+    ]
+  },
+  {
+    "id": "noite-botecos-musica",
+    "nome": "Noite Pé-Vermelho: Botecos, Chope & Música",
+    "subtitulo": "Do boteco raiz de 1941 no Centro à música ao vivo no Bar Valentino",
+    "cor": "#6E2440",
+    "duracao": "4h a 5h",
+    "distanciaAprox": "5,4 km (linear, sem zigue-zague)",
+    "perfil": "Happy hour, chope artesanal e música ao vivo · qua a sáb (18h em diante)",
+    "modo": "A pé no eixo Paranaguá / app até o Valentino",
+    "descricao": "Trajeto contínuo de leste para oeste: aqueça no histórico Bar Brasil 1941, passe pelo The Saint Pub, caminhe pela Rua Paranaguá entre as mesas do Maximo Villa e os chopes da Amadeus Bierhaus e feche a noite com música ao vivo e Espaguete Bolopanna no Bar Valentino (aberto até 0h–3h).",
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "paradas": [
+      "bar-brasil-1941",
+      "the-saint-pub",
+      "maximo-villa",
+      "amadeus-bierhaus",
+      "bar-valentino"
+    ]
+  },
+  {
+    "id": "sabores-imigrantes-autoral",
+    "nome": "Sabores Imigrantes & Cozinha Autoral",
+    "subtitulo": "Do pastel da Sergipe ao izakaya, cozinha tailandesa, italiana e autoral",
+    "cor": "#983622",
+    "duracao": "Dia ou 2 turnos",
+    "distanciaAprox": "12 km (linear Centro → Palhano)",
+    "perfil": "Roteiro gastronômico completo · almoço ter–sex (Momotaro) + jantar ter–sáb",
+    "modo": "Carro / app",
+    "descricao": "Sequência geográfica sem ida e volta refletindo todas as cozinhas de Londrina: vitamina e pastel na Rua Sergipe, tradição árabe no Kiberama (1965), boteco japonês no Momotaro Izakaya, cozinha tailandesa certificada no Bangkok Garden (jantar), massas no Barolo, gelato de matchá na Matchaice e cozinha autoral no Ermetto.",
+    "ods": [
+      "ODS8",
+      "ODS11",
+      "ODS12"
+    ],
+    "paradas": [
+      "vitamina-da-sergipe",
+      "kiberama",
+      "momotaro-izakaya",
+      "bangkok-garden",
+      "barolo-trattoria",
+      "matchaice-sorveteria",
+      "ermetto-cozinha"
+    ]
+  },
+  {
+    "id": "por-do-sol-cervejarias-palhano",
+    "nome": "Pôr do Sol no Igapó, Cervejarias & Rooftop",
+    "subtitulo": "Autosserviço de chopes na Prochet, fim de tarde no lago e drinks no alto",
+    "cor": "#185A73",
+    "duracao": "3h30 a 4h30",
+    "distanciaAprox": "8,5 km (linear Prochet → Igapó → Palhano)",
+    "perfil": "Tarde e jantar contemporâneo · ter a sáb",
+    "modo": "Carro / app",
+    "descricao": "Percurso contínuo sem zigue-zague: abra a tarde testando as torneiras do Growlers Club no Mercadão da Prochet, siga para a luz dourada do Lago Igapó II, passe pelo Aurora Shopping, prove um burger clássico na Maneco e feche a noite com drinks na varanda do Boussolé Rooftop.",
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "paradas": [
+      "growlers-club",
+      "lago-igapo-2",
+      "aurora-shopping",
+      "maneco-sanduicheria",
+      "boussole-rooftop"
+    ]
+  },
+  {
+    "id": "rota-negra-e-indigena",
+    "nome": "Caminhos da Memória: Rota Negra e Indígena",
+    "subtitulo": "Ancestralidade Kaingang, protagonismo negro e território rural no Espírito Santo",
+    "cor": "#7A2E1D",
+    "duracao": "Mód. 1: 2h30 · Mód. 2: +2h",
+    "distanciaAprox": "2,3 km a pé + 16 km rural (só ida)",
+    "perfil": "Curadoria Prof.ª Eliane Candoti · Mód. 1 interno: ter a sex (sáb área externa na Biblioteca) · Mód. 2: fim de semana/agendamento",
+    "modo": "A pé (Centro) + carro (Espírito Santo)",
+    "descricao": "Roteiro testado em campo por dois anos pela historiadora Prof.ª Eliane Candoti: desmonta o mito do vazio demográfico. O Módulo 1 percorre 9 marcos a pé no Centro (Salas Ubuntu e Nhanderekô na Biblioteca, Bosque, Memorial/Concha, Calçadão, Ouro Verde, Totem de Letícia Faria, Cadeião, Praça Rocha Pombo e Museu Histórico); o Módulo 2 segue 16 km (só ida) ao Distrito do Espírito Santo (Capela de São Benedito e a histórica Venda dos Pretos de Dona Izolina).",
+    "ods": [
+      "ODS10",
+      "ODS11",
+      "ODS8"
+    ],
+    "paradas": [
+      "biblioteca-publica",
+      "bosque-central",
+      "memorial-do-pioneiro",
+      "calcadao-centro",
+      "cine-ouro-verde",
+      "totem-ouro-verde",
+      "sesc-cadeiao",
+      "praca-rocha-pombo",
+      "museu-historico",
+      "capela-divino-espirito-santo",
+      "venda-dos-pretos"
     ]
   }
 ]

@@ -3,8 +3,13 @@ export type CategoriaId =
   | 'natureza'
   | 'cultura'
   | 'sabores'
+  | 'boemia'
   | 'lazer'
   | 'rural';
+
+export type FaixaPreco = 'Gratuito' | '$' | '$$' | '$$$';
+
+export type TipoCuradoria = 'patrimonio-publico' | 'curadoria-editorial' | 'anfitriao-parceiro';
 
 export type RegiaoId =
   | 'centro-historico'
@@ -106,6 +111,10 @@ export interface Atrativo {
   linkLondrina2D?: string;
   linkConhecerLondrina?: string;
   seloEspecial?: string;
+  subtipo?: string;
+  faixaPreco?: FaixaPreco;
+  imperdivel?: string;
+  curadoria?: TipoCuradoria;
 }
 
 export interface Roteiro {
@@ -124,7 +133,7 @@ export interface Roteiro {
 
 export interface FonteReferencia {
   id: string;
-  categoria: 'material-parceria' | 'referencia-cartografica' | 'base-aberta' | 'bibliografia';
+  categoria: 'material-parceria' | 'referencia-cartografica' | 'base-aberta' | 'camada-satelite' | 'bibliografia';
   titulo: string;
   autoria: string;
   descricao: string;

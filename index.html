@@ -6,12 +6,12 @@
     <title>Visite Londrina — Guia &amp; Mapa Turístico Interativo</title>
     <meta
       name="description"
-      content="O que fazer em Londrina hoje: mapa turístico interativo aberto com atrativos verificados nas 7 regiões e 9 distritos, 8 roteiros prontos, horários reais, Passaporte Pé-Vermelho e Cartão-Postal digital."
+      content="O que fazer em Londrina hoje: mapa turístico interativo aberto com modo Satélite Híbrido (ruas e nomes sobre imagem aérea), 121 lugares verificados nas 7 regiões e 9 distritos, 13 roteiros prontos (incluindo Rota Negra e Indígena, patrimônio, cafés especiais, botecos e natureza), 93 fotos públicas auditadas e Passaporte Pé-Vermelho."
     />
     <meta property="og:title" content="Visite Londrina — Guia &amp; Mapa Turístico Interativo" />
     <meta
       property="og:description"
-      content="Lago Igapó, obras de Vilanova Artigas e Niemeyer, Museu do Café, parques de Mata Atlântica, mercados raiz e os 9 distritos em um só mapa aberto."
+      content="Lago Igapó, obras de Vilanova Artigas e Niemeyer, cafés especiais, botecos raiz, culinária imigrante, parques de Mata Atlântica e os 9 distritos em um só mapa aberto."
     />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://teamolondrina.com.br/" />
@@ -23,6 +23,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#983622" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <noscript>
@@ -73,13 +74,17 @@
 
           <!-- Barra compacta de controles do mapa -->
           <div class="mapa-controles-stack" id="mapa-controles-stack">
-            <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Onde estou">
+            <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Perto de mim — localizar minha posição">
               <span id="ico-gps" aria-hidden="true"></span>
               <span class="ctrl-label">Perto de mim</span>
             </button>
             <button type="button" class="mapa-ctrl-btn" id="btn-ver-tudo" title="Centralizar em Londrina" aria-label="Centralizar em Londrina">
               <span id="ico-compass" aria-hidden="true"></span>
               <span class="ctrl-label">Centralizar</span>
+            </button>
+            <button type="button" class="mapa-ctrl-btn" id="btn-satelite" aria-pressed="false" title="Alternar entre Mapa Atlas e Satélite Híbrido com nomes de ruas" aria-label="Alternar modo Satélite">
+              <span id="ico-satelite" aria-hidden="true"></span>
+              <span class="ctrl-label">Satélite</span>
             </button>
             <div class="camadas-wrap">
               <button type="button" class="mapa-ctrl-btn" id="btn-camadas" aria-expanded="false" aria-controls="popover-camadas" title="Alternar camadas históricas e territoriais">
@@ -106,7 +111,7 @@
             <span class="boas-vindas-kicker">Guia de bolso · Londrina, PR</span>
             <h2>O que fazer em Londrina hoje</h2>
             <p id="boas-vindas-texto">
-              Escolha um roteiro pronto ou filtre pelo seu momento: pôr do sol no Igapó, passeio de domingo, bares à noite, obras de Artigas e Niemeyer ou os 9 distritos.
+              121 lugares nas 7 regiões e 9 distritos, 13 roteiros prontos — do Centro Modernista à Rota Negra e Indígena, cafés especiais e botecos — e mapa com modo Satélite Híbrido.
             </p>
             <div class="boas-vindas-acoes">
               <button type="button" class="btn-primario" id="btn-comecar-roteiro">Ver roteiro de 1 dia</button>

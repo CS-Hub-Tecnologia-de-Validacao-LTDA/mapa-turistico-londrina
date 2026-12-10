@@ -7,7 +7,7 @@ import { escapeHtml } from './html';
  * - Marca: 3 arcos parabólicos perfeitamente simétricos (Vilanova Artigas) sobre o espelho d'água do Lago Igapó
  * - Ícones de categoria: grid 24x24, stroke 1.65 uniforme, legíveis em 13px
  * - Ícones de UI: 100% SVG (zero Unicode slop ✦ ★ ◎ ⌖ ✕ → ↗)
- * - Carimbos de passaporte: 6 geometrias distintas, margens ajustadas e anel curvo <textPath>
+ * - Carimbos de passaporte: 7 geometrias distintas, margens ajustadas e anel curvo <textPath>
  * - Vinhetas litográficas: topografia única por local e quebra segura de títulos longos
  */
 
@@ -50,7 +50,10 @@ export type UiIconNome =
   | 'sun'
   | 'qr'
   | 'list'
-  | 'pin';
+  | 'pin'
+  | 'camera'
+  | 'utensils'
+  | 'satellite';
 
 const UI_PATHS: Record<UiIconNome, string> = {
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -78,6 +81,9 @@ const UI_PATHS: Record<UiIconNome, string> = {
   qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5H14zM18.5 14H20v6h-6v-1.5"/>',
   list: '<path d="M4.5 7h15M4.5 12h15M4.5 17h10"/>',
   pin: '<path d="M12 20.5s6-5.6 6-10.5a6 6 0 1 0-12 0c0 4.9 6 10.5 6 10.5z"/><circle cx="12" cy="10" r="2.2"/>',
+  camera: '<path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.3-2h5l1.3 2H18a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8.5z"/><circle cx="12" cy="12.8" r="3.2"/>',
+  utensils: '<path d="M6.5 4v6.5a2.5 2.5 0 0 0 5 0V4M9 4v16M16 4v7.5a2 2 0 0 0 2 2h.5V20M18.5 4v9.5"/>',
+  satellite: '<path d="M9.5 11.5L12.5 8.5L15.5 11.5L12.5 14.5Z"/><path d="M4.5 6.5L7.5 3.5L10.5 6.5L7.5 9.5Z"/><path d="M14.5 16.5L17.5 13.5L20.5 16.5L17.5 19.5Z"/><path d="M9 8L11 10M14 13L16 15"/><path d="M4.5 15.5a4 4 0 0 1 4 4M4.5 18.5a1 1 0 0 1 1 1"/>',
 };
 
 export function uiIconSvg(nome: UiIconNome, size = 16): string {
@@ -85,11 +91,12 @@ export function uiIconSvg(nome: UiIconNome, size = 16): string {
 }
 
 /**
- * 6 ícones autorais de Londrina (grid 24x24, stroke 1.65 uniforme):
+ * 7 ícones autorais de Londrina (grid 24x24, stroke 1.65 uniforme):
  * - patrimonio: 3 arcos parabólicos idênticos de 5px (Museu de Arte / Vilanova Artigas)
  * - natureza: copa de araucária/peroba refletida sobre o Lago Igapó
  * - cultura: arcos sonoros da Concha Acústica
  * - sabores: xícara geométrica + vapor do café do Norte do Paraná
+ * - boemia: taça tulipa de chope artesanal e vida noturna
  * - lazer: bicicleta minimalista limpa (ciclovias da orla do Igapó e Zerão)
  * - rural: capela de madeira pioneira (Heimtal) sobre colina
  */
@@ -102,6 +109,8 @@ const PATHS_CATEGORIA: Record<CategoriaId, string> = {
     '<path d="M5 17.5h14M6.5 17.5a5.5 5.5 0 0 1 11 0M9 17.5a3 3 0 0 1 6 0M12 5.2v2.2M7.2 7.2l1.4 1.6M16.8 7.2l-1.4 1.6"/>',
   sabores:
     '<path d="M5.5 11h9v4.2a4.3 4.3 0 0 1-4.3 4.3h-.4a4.3 4.3 0 0 1-4.3-4.3V11zM14.5 12h1.9a2.1 2.1 0 0 1 0 4.2h-1.9M8.5 8c0-1.1.9-1.6.9-2.8M11.7 8c0-1.1.9-1.6.9-2.8"/>',
+  boemia:
+    '<path d="M7 5.5h10l-1.4 6.2a3.7 3.7 0 0 1-3.6 2.9 3.7 3.7 0 0 1-3.6-2.9L7 5.5zM12 14.6V19.5M8.8 19.5h6.4M7.7 8.8h8.6"/>',
   lazer:
     '<circle cx="6" cy="16" r="3.2"/><circle cx="18" cy="16" r="3.2"/><path d="M6 16l4-6.5h5l3 6.5M10 9.5l2 6.5H6M12 16l3-6.5M10 9.5L9.2 7.2M7.8 7.2h2.8M15 9.5l-.6-2.3h2.4"/>',
   rural:
@@ -113,7 +122,7 @@ export function iconeCategoriaSvg(cat: CategoriaId, size = 17): string {
 }
 
 /**
- * Pino Medalhão Cartográfico (enxuto 32x37 e compacto 20x20 para manter o Centro Histórico respirável).
+ * Pino Medalhão Cartográfico (enxuto 32x37 e compacto 14x14 para manter o Centro Histórico respirável).
  */
 export function pinMedalhaoSvg(
   cat: CategoriaId,
@@ -124,9 +133,9 @@ export function pinMedalhaoSvg(
 
   if (compacto && typeof numeroRoteiro !== 'number') {
     const borda = visitado ? '#D89620' : '#FFFDF8';
-    return `<svg class="pin-svg pin-svg-compact" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="7.5" fill="${cor}" stroke="${borda}" stroke-width="2.2"/>
-      ${visitado ? '<path d="M6.8 10.2l2 2 4.2-4.3" fill="none" stroke="#FFFDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' : '<circle cx="10" cy="10" r="2.3" fill="#FFFDF8" fill-opacity="0.92"/>'}
+    return `<svg class="pin-svg pin-svg-compact" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <circle cx="7" cy="7" r="4.8" fill="${cor}" stroke="${borda}" stroke-width="1.6"/>
+      ${visitado ? '<path d="M4.8 7.1l1.5 1.5 3-3.1" fill="none" stroke="#FFFDF8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' : ''}
     </svg>`;
   }
 
@@ -184,7 +193,7 @@ function formatarDataCarimbo(dataIso: string): string {
 }
 
 /**
- * 6 geometrias distintas de carimbo de tinta por categoria, com margens calibradas e anel curvo.
+ * 7 geometrias distintas de carimbo de tinta por categoria, com margens calibradas e anel curvo.
  */
 export function seloCarimboSvg(
   id: string,
@@ -220,6 +229,11 @@ export function seloCarimboSvg(
     moldura = `
       <rect x="10" y="12" width="100" height="96" rx="4" fill="${cor}0E" stroke="${cor}" stroke-width="2.4" stroke-dasharray="4 3"/>
       <rect x="16" y="18" width="88" height="84" rx="2" fill="none" stroke="${cor}" stroke-width="1.2"/>
+    `;
+  } else if (cat === 'boemia') {
+    moldura = `
+      <polygon points="60,8 110,36 102,94 60,112 18,94 10,36" fill="${cor}0E" stroke="${cor}" stroke-width="2.4"/>
+      <polygon points="60,15 103,40 96,89 60,105 24,89 17,40" fill="none" stroke="${cor}" stroke-width="1" stroke-dasharray="3 2"/>
     `;
   } else if (cat === 'lazer') {
     moldura = `

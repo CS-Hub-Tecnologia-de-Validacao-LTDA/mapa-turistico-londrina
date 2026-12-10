@@ -1,4 +1,4 @@
-import 'maplibre-gl/dist/maplibre-gl.css';
+import './maplibre-minimal.css';
 import './style.css';
 import { FichaAtrativo } from './components/FichaAtrativo';
 import { MapaInterativo } from './components/MapaInterativo';
@@ -46,6 +46,7 @@ interface EstadoApp {
   passaporte: EstadoPassaporte;
   sheetExpandidoMobile: boolean;
   painelRecolhidoDesktop: boolean;
+  modoSatelite: boolean;
 }
 
 const MOMENTOS_OPCOES: Array<{ id: MomentoTag; label: string; icone: UiIconNome }> = [
@@ -73,6 +74,7 @@ const estado: EstadoApp = {
   passaporte: carregarPassaporte(ATRATIVOS_IDS),
   sheetExpandidoMobile: false,
   painelRecolhidoDesktop: false,
+  modoSatelite: false,
 };
 
 // Elementos do DOM
@@ -100,6 +102,7 @@ document.getElementById('brand-mark-slot')!.innerHTML = marcaLondrinaSvg(32);
 document.getElementById('pass-icone-slot')!.innerHTML = uiIconSvg('passport', 16);
 document.getElementById('ico-gps')!.innerHTML = uiIconSvg('gps', 15);
 document.getElementById('ico-compass')!.innerHTML = uiIconSvg('compass', 15);
+document.getElementById('ico-satelite')!.innerHTML = uiIconSvg('satellite', 15);
 document.getElementById('ico-layers')!.innerHTML = uiIconSvg('layers', 15);
 document.getElementById('ico-recolher')!.innerHTML = uiIconSvg('back', 15);
 document.getElementById('ico-reabrir')!.innerHTML = uiIconSvg('list', 15);
@@ -200,10 +203,28 @@ async function abrirGaleria(fotoInicial: FotoRegistro | null = null): Promise<vo
   galeriaModalInst.abrir(fotoInicial);
 }
 
+function sincronizarControlesSatelite(ativo: boolean): void {
+  estado.modoSatelite = ativo;
+  elMapaPalco.classList.toggle('is-satelite', ativo);
+  const btnSat = document.getElementById('btn-satelite') as HTMLButtonElement | null;
+  if (btnSat) {
+    btnSat.classList.toggle('is-active', ativo);
+    btnSat.setAttribute('aria-pressed', String(ativo));
+    btnSat.title = ativo
+      ? 'Voltar ao Mapa Atlas Terra Roxa'
+      : 'Alternar para Satélite Híbrido (com ruas e nomes por cima)';
+  }
+}
+
 const mapa = new MapaInterativo({
   container: elMapaContainer,
   onSelecionarAtrativo: (atrativo) => selecionarAtrativo(atrativo, true),
   isSidebarVisivelDesktop,
+  onAviso: mostrarToast,
+  onSateliteAlterado: (ativo) => {
+    sincronizarControlesSatelite(ativo);
+    atualizarUrl(false);
+  },
 });
 
 function fecharFichaLimpa(atualizarHistorico = true): void {
@@ -227,7 +248,7 @@ const ficha = new FichaAtrativo(elFichaDrawer, {
     ficha.atualizarEstadoCarimbo(res.carimbado, estado.passaporte.visitados[atrativoId]);
     atualizarContadorPassaporte();
     sincronizarMapa();
-    atualizarListaExplorarSeAtiva();
+    atualizarCarimboCardInPlace(atrativoId, res.carimbado);
     if (estado.abaPainel === 'roteiros') renderizarAbaRoteiros();
     mostrarToast(
       res.carimbado
@@ -259,6 +280,15 @@ function normalizarTexto(s: string): string {
     .toLowerCase();
 }
 
+const INDICE_BUSCA = new Map<string, string>(
+  ATRATIVOS.map((a) => [
+    a.id,
+    normalizarTexto(
+      `${a.nome} ${a.nomeCurto} ${a.subtipo || ''} ${a.imperdivel || ''} ${a.resumo} ${a.endereco} ${a.seloEspecial || ''} ${a.faixaPreco || ''}`,
+    ),
+  ]),
+);
+
 function filtrarAtrativos(): Atrativo[] {
   const termo = normalizarTexto(estado.busca.trim());
   const lista = ATRATIVOS.filter((a) => {
@@ -266,9 +296,7 @@ function filtrarAtrativos(): Atrativo[] {
     if (estado.regiaoAtiva !== 'todas' && a.regiao !== estado.regiaoAtiva) return false;
     if (estado.momentoAtivo !== 'todos' && !a.momentos.includes(estado.momentoAtivo)) return false;
     if (termo) {
-      const alvo = normalizarTexto(
-        `${a.nome} ${a.nomeCurto} ${a.resumo} ${a.endereco} ${a.seloEspecial || ''}`,
-      );
+      const alvo = INDICE_BUSCA.get(a.id) || '';
       if (!alvo.includes(termo)) return false;
     }
     return true;
@@ -359,6 +387,23 @@ function atualizarSelecaoCards(): void {
   });
 }
 
+function atualizarCarimboCardInPlace(atrativoId: string, carimbado: boolean): void {
+  if (estado.abaPainel !== 'explorar') return;
+  const card = elPainelConteudo.querySelector<HTMLButtonElement>(`[data-card-id="${CSS.escape(atrativoId)}"]`);
+  if (!card) return;
+  const thumb = card.querySelector<HTMLElement>('.atrativo-thumb');
+  if (!thumb) return;
+  const existente = thumb.querySelector('.thumb-carimbo');
+  if (carimbado && !existente) {
+    thumb.insertAdjacentHTML(
+      'beforeend',
+      `<span class="thumb-carimbo" title="Carimbado no Passaporte">${uiIconSvg('check', 12)}</span>`,
+    );
+  } else if (!carimbado && existente) {
+    existente.remove();
+  }
+}
+
 function definirSheetMobile(expandido: boolean): void {
   estado.sheetExpandidoMobile = expandido;
   elPainelLateral.classList.toggle('is-expanded', expandido);
@@ -422,7 +467,7 @@ function renderizarBannerRoteiro(roteiro: Roteiro | null): void {
   elRoteiroBanner.style.setProperty('--rot-cor', roteiro.cor);
   elRoteiroBanner.innerHTML = `
     <div class="roteiro-banner-info">
-      <span class="roteiro-banner-kicker">Roteiro · ${roteiro.paradas.length} paradas · ${escapeHtml(roteiro.duracao)} · ${escapeHtml(roteiro.distanciaAprox)}</span>
+      <span class="roteiro-banner-kicker">${roteiro.paradas.length} paradas · ${escapeHtml(roteiro.duracao)} · ${escapeHtml(roteiro.distanciaAprox)}</span>
       <strong>${escapeHtml(roteiro.nome)}</strong>
     </div>
     <button type="button" class="roteiro-banner-sair" id="btn-limpar-roteiro" aria-label="Sair do roteiro ativo">
@@ -453,7 +498,7 @@ function montarAbaExplorar(): void {
       <label class="busca-wrap">
         <span class="sr-only">Buscar lugares em Londrina</span>
         <span class="busca-icone" aria-hidden="true">${uiIconSvg('search', 15)}</span>
-        <input type="search" id="input-busca" autocomplete="off" placeholder="Buscar: Igapó, café, museu, parque..." />
+        <input type="search" id="input-busca" autocomplete="off" placeholder="Buscar: café, pastel, bar, Igapó, museu..." />
       </label>
 
       <div class="filtros-cat" id="filtros-cat" role="group" aria-label="Filtrar por categoria"></div>
@@ -468,6 +513,7 @@ function montarAbaExplorar(): void {
   const inputBusca = elPainelConteudo.querySelector<HTMLInputElement>('#input-busca')!;
   inputBusca.value = estado.busca;
 
+  let debounceLista: number | undefined;
   let debounceMapa: number | undefined;
   inputBusca.addEventListener('input', () => {
     estado.busca = inputBusca.value;
@@ -475,10 +521,35 @@ function montarAbaExplorar(): void {
       estado.roteiroAtivoId = null;
       atualizarUrl(false);
     }
-    atualizarListaExplorarSeAtiva();
+    window.clearTimeout(debounceLista);
+    debounceLista = window.setTimeout(() => atualizarListaExplorarSeAtiva(), 85);
     window.clearTimeout(debounceMapa);
     debounceMapa = window.setTimeout(() => sincronizarMapa(), 150);
   });
+
+  const elLista = elPainelConteudo.querySelector<HTMLElement>('#atrativos-lista')!;
+  elLista.addEventListener('click', (ev) => {
+    const btnCard = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>('[data-card-id]');
+    if (!btnCard) return;
+    const a = ATRATIVOS_POR_ID.get(btnCard.dataset.cardId || '');
+    if (a) selecionarAtrativo(a, true);
+  });
+
+  // Único listener delegando fallback de erro de thumbnails (substitui ~80 listeners por render)
+  elLista.addEventListener(
+    'error',
+    (ev) => {
+      const alvo = ev.target;
+      if (!(alvo instanceof HTMLImageElement)) return;
+      const box = alvo.closest<HTMLElement>('.atrativo-thumb');
+      if (!box) return;
+      const cat = (box.dataset.thumbCat as CategoriaId) || 'patrimonio';
+      box.classList.add('is-monograma');
+      alvo.remove();
+      box.insertAdjacentHTML('afterbegin', `<span class="atrativo-thumb-icone">${iconeCategoriaSvg(cat, 24)}</span>`);
+    },
+    true,
+  );
 
   atualizarChipsExplorar();
   atualizarListaExplorarSeAtiva();
@@ -628,8 +699,8 @@ function atualizarListaExplorarSeAtiva(): void {
                   <h3>${escapeHtml(a.nomeCurto)}</h3>
                   <p>${escapeHtml(a.resumo)}</p>
                   <div class="atrativo-card-foot">
-                    <span>${escapeHtml(a.acesso)}</span>
-                    <span>· ${escapeHtml(a.tempoVisita)}</span>
+                    <span>${escapeHtml(a.subtipo || a.acesso)}</span>
+                    ${a.faixaPreco ? `<span class="card-preco-badge mono-inline">· ${escapeHtml(a.faixaPreco)}</span>` : `<span>· ${escapeHtml(a.tempoVisita)}</span>`}
                   </div>
                 </div>
               </button>
@@ -640,18 +711,6 @@ function atualizarListaExplorarSeAtiva(): void {
           <p>Nenhum lugar combina com esses filtros agora.</p>
           <button type="button" class="btn-secundario" id="btn-reset-vazio">Mostrar todos os ${ATRATIVOS.length} lugares</button>
         </div>`;
-
-  // Fallback seguro para thumbnails caso uma imagem falhe
-  elLista.querySelectorAll<HTMLImageElement>('.atrativo-thumb img').forEach((imgEl) => {
-    imgEl.addEventListener('error', () => {
-      const box = imgEl.closest<HTMLElement>('.atrativo-thumb');
-      if (!box) return;
-      const cat = (box.dataset.thumbCat as CategoriaId) || 'patrimonio';
-      box.classList.add('is-monograma');
-      imgEl.remove();
-      box.insertAdjacentHTML('afterbegin', `<span class="atrativo-thumb-icone">${iconeCategoriaSvg(cat, 24)}</span>`);
-    });
-  });
 
   const limparTodosFiltros = () => {
     estado.busca = '';
@@ -670,13 +729,6 @@ function atualizarListaExplorarSeAtiva(): void {
   elLista.querySelector('#btn-reset-vazio')?.addEventListener('click', limparTodosFiltros);
   elMeta.querySelector('#btn-sugerir-lugar')?.addEventListener('click', () => {
     void abrirSobre('colaborar', 'Sugestão de novo lugar em Londrina');
-  });
-
-  elLista.querySelectorAll<HTMLButtonElement>('[data-card-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const a = ATRATIVOS_POR_ID.get(btn.dataset.cardId || '');
-      if (a) selecionarAtrativo(a, true);
-    });
   });
 }
 
@@ -801,6 +853,9 @@ function atualizarUrl(empurrarHistorico: boolean): void {
   if (estado.roteiroAtivoId) url.searchParams.set('roteiro', estado.roteiroAtivoId);
   else url.searchParams.delete('roteiro');
 
+  if (estado.modoSatelite) url.searchParams.set('satelite', '1');
+  else url.searchParams.delete('satelite');
+
   const destino = url.toString();
   if (destino === window.location.href) return;
   const payload = { lugar: estado.atrativoSelecionadoId, roteiro: estado.roteiroAtivoId };
@@ -859,10 +914,15 @@ function inicializarEventosGlobais(): void {
     elBtnReabrirPainel.hidden = true;
   });
 
-  // Sincronização limpa no resize da janela (nunca deixa sidebar presa oculta!)
+  // Sincronização limpa no resize da janela throttled via requestAnimationFrame
+  let resizeRaf: number | null = null;
   window.addEventListener('resize', () => {
-    sincronizarEstadoSidebar();
-    ficha.sincronizarViewport();
+    if (resizeRaf !== null) return;
+    resizeRaf = window.requestAnimationFrame(() => {
+      resizeRaf = null;
+      sincronizarEstadoSidebar();
+      ficha.sincronizarViewport();
+    });
   });
 
   // Mobile sheet toggle (clique + swipe vertical sem duplo-toggle!)
@@ -930,6 +990,29 @@ function inicializarEventosGlobais(): void {
     mapa.resetarVisao(ficha.estaAberta());
   });
 
+  // Alternador responsável Atlas Terra Roxa <-> Satélite Híbrido (ruas + nomes visíveis por cima!)
+  const btnSatelite = document.getElementById('btn-satelite') as HTMLButtonElement | null;
+  const aplicarEstadoSateliteUI = (ativo: boolean, notificar = false) => {
+    const aplicou = mapa.alternarSatelite(ativo);
+    if (!aplicou) return;
+    sincronizarControlesSatelite(ativo);
+    if (notificar) {
+      mostrarToast(
+        ativo
+          ? 'Satélite Híbrido ativado — ruas e nomes sobre imagens Esri.'
+          : 'Mapa Atlas Terra Roxa ativado.',
+      );
+    }
+  };
+  btnSatelite?.addEventListener('click', () => {
+    aplicarEstadoSateliteUI(!estado.modoSatelite, true);
+    atualizarUrl(false);
+  });
+
+  if (new URLSearchParams(window.location.search).get('satelite') === '1') {
+    aplicarEstadoSateliteUI(true, false);
+  }
+
   // Popover de Camadas (Distritos + Ferrovia 1935)
   const btnCamadas = document.getElementById('btn-camadas') as HTMLButtonElement;
   const popoverCamadas = document.getElementById('popover-camadas') as HTMLElement;
@@ -980,6 +1063,11 @@ function inicializarEventosGlobais(): void {
     const p = new URLSearchParams(window.location.search);
     const lugarId = p.get('lugar');
     const roteiroId = p.get('roteiro');
+    const sateliteParam = p.get('satelite') === '1';
+
+    if (sateliteParam !== estado.modoSatelite) {
+      aplicarEstadoSateliteUI(sateliteParam, false);
+    }
 
     if (roteiroId !== estado.roteiroAtivoId) {
       if (roteiroId && ROTEIROS.some((r) => r.id === roteiroId)) {

@@ -5,23 +5,39 @@
     "nomeCurto": "Museu Histórico",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.159607, -23.308316],
+    "coords": [
+      -51.159607,
+      -23.308316
+    ],
     "endereco": "Rua Benjamin Constant, 900 · Centro",
     "anoMarco": "1935 / 1950 / 1986",
     "destaque": true,
     "seloEspecial": "Ponto de partida",
     "resumo": "Instalado na antiga estação ferroviária de 1950, reúne a Maria Fumaça no pátio e acervos sobre os povos indígenas, o ciclo do café e o crescimento urbano.",
     "porQueVisitar": "É o melhor começo para entender Londrina em menos de uma hora. Do lado de fora, a locomotiva a vapor rende fotos ótimas com crianças; lá dentro, objetos de época e fotografias mostram como a mata fechada virou cidade.",
-    "voceSabia": "O primeiro trem chegou em 28 de julho de 1935. Quem descia na estação enfrentava ruas de terra vermelha e encontrava na porta de quase toda casa o 'chora-paulista', um raspador de ferro usado para tirar o barro colado nas botas.",
+    "voceSabia": "O primeiro trem chegou em 28 de julho de 1935 — quem descia enfrentava terra vermelha e raspava as botas nos 'chora-paulistas'. O acervo arqueológico e etnográfico dos povos Kaingang, Guarani e Xetá na bacia do Tibagi desmonta o mito do 'vazio demográfico', enquanto a plataforma lembra os trabalhadores negros e ferroviários.",
     "dicaPratica": "Comece o roteiro a pé por aqui pela manhã, antes do sol esquentar. Na saída, atravesse direto para a Praça Rocha Pombo e o Museu de Arte.",
     "horarios": "Ter a sex, 9h–17h30; sáb, 9h–17h; dom, 13h–17h (fecha seg — não abre domingo de manhã)",
     "tempoVisita": "45–60 min",
     "acesso": "Gratuito",
     "acessibilidade": "Acesso térreo pela Rua Benjamin Constant; salas no piso superior por escada.",
-    "momentos": ["gratuito", "domingo", "criancas", "chuva", "acessivel"],
-    "ods": ["ODS11", "ODS10"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
     "fotoPrincipal": "museu-historico-2026-prado",
-    "fotosExtras": ["museu-historico-interior-2026-aragao"],
+    "fotosExtras": [
+      "museu-historico-interior-2026-aragao",
+      "museu-historico-noturno-2026-minowa",
+      "museu-historico-fachada-2026-guerra"
+    ],
     "linkOficial": "https://sites.uel.br/museu/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=museu-historico"
   },
@@ -31,7 +47,10 @@
     "nomeCurto": "Museu de Arte",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.159602, -23.309606],
+    "coords": [
+      -51.159602,
+      -23.309606
+    ],
     "endereco": "Rua Sergipe, 640 · Centro",
     "anoMarco": "1952 · IPHAN 2021",
     "destaque": true,
@@ -44,10 +63,22 @@
     "tempoVisita": "30–45 min",
     "acesso": "Gratuito",
     "acessibilidade": "Entrada nivelada no térreo em frente à Praça Rocha Pombo.",
-    "momentos": ["gratuito", "chuva", "acessivel"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "fotoPrincipal": "museu-de-arte-2026-nakai",
-    "fotosExtras": ["museu-de-arte-interior-2026-nakai", "museu-de-arte-piso-superior-2026-nakai"],
+    "fotosExtras": [
+      "museu-de-arte-interior-2026-nakai",
+      "museu-de-arte-piso-superior-2026-nakai",
+      "museu-de-arte-jardim-2026-nakai",
+      "museu-de-arte-portao-2026-nakai",
+      "museu-de-arte-noturno-2026-minowa"
+    ],
     "linkOficial": "https://portal.londrina.pr.gov.br/museu-de-arte",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=museu-de-arte"
   },
@@ -57,21 +88,33 @@
     "nomeCurto": "Praça Rocha Pombo",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.159611, -23.30913],
+    "coords": [
+      -51.159611,
+      -23.30913
+    ],
     "endereco": "Av. São Paulo (entre Rua Benjamin Constant e Rua Sergipe) · Centro",
     "anoMarco": "1935",
     "resumo": "Praça arborizada que liga a antiga estação ferroviária à antiga rodoviária, ponto clássico de pausa no miolo do Centro.",
     "porQueVisitar": "Fica exatamente entre o Museu Histórico e o Museu de Arte e rende o melhor ângulo frontal para fotografar os sete arcos do projeto de Vilanova Artigas.",
-    "voceSabia": "Nos anos 1950, muitas famílias iam até a antiga rodoviária sem viagem marcada, só para passear pelos canteiros e ver o chafariz da praça nos fins de domingo.",
+    "voceSabia": "Nos anos 1950, famílias iam até a antiga rodoviária passear pelos canteiros da praça nos fins de domingo. Na Rota Negra e Indígena, o ponto contrasta o desenho geométrico da CTNP na prancheta com a força de trabalho de negros, migrantes brasileiros e imigrantes que assentaram os paralelepípedos e ergueram o centro.",
     "dicaPratica": "Use a praça como ponto de encontro para grupos ou parada de sombra no trajeto a pé pelo Centro.",
     "horarios": "Acesso livre 24h (melhor movimento entre 8h e 18h)",
     "tempoVisita": "15 min",
     "acesso": "Gratuito",
     "acessibilidade": "Passeios amplos e planos ao nível da rua.",
-    "momentos": ["gratuito", "domingo", "acessivel"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "fotoPrincipal": "praca-rocha-pombo-2026-leoinn",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=museu-historico"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=museu-historico",
+    "fotosExtras": [
+      "praca-rocha-pombo-vista-2026-nakai"
+    ]
   },
   {
     "id": "rua-sergipe",
@@ -79,7 +122,10 @@
     "nomeCurto": "Rua Sergipe",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.1612, -23.30975],
+    "coords": [
+      -51.1612,
+      -23.30975
+    ],
     "endereco": "Rua Sergipe (trecho central entre Av. São Paulo e Rua João Cândido) · Centro",
     "anoMarco": "1936–Hoje",
     "resumo": "Corredor comercial tradicional que concentrou armazéns, pensões e letreiros de famílias japonesas nas primeiras décadas da cidade.",
@@ -90,8 +136,15 @@
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Calçadas comerciais planas com travessias semaforizadas.",
-    "momentos": ["gratuito", "acessivel"],
-    "ods": ["ODS8", "ODS10", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS10",
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=rua-sergipe"
   },
   {
@@ -100,22 +153,37 @@
     "nomeCurto": "Calçadão",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.15855, -23.31115],
+    "coords": [
+      -51.15855,
+      -23.31115
+    ],
     "endereco": "Avenida Paraná (entre Rua Minas Gerais e Rua Pref. Hugo Cabral) · Centro",
     "anoMarco": "1977 / 2011",
     "destaque": true,
     "resumo": "Primeiro calçadão do interior do Brasil (1977), corredor de lojas populares, cafés antigos, artistas de rua e a cabine telefônica inglesa vermelha.",
     "porQueVisitar": "Em cinco quadras planas você liga o Cine Ouro Verde, a Catedral, o Bosque Central e o comércio de rua. É o jeito mais direto de sentir o ritmo cotidiano da cidade sem depender de carro.",
-    "voceSabia": "O piso já mudou três vezes: nasceu com placas desenhadas com flores, virou petit-pavê de basalto preto e calcário branco e, em 2011, recebeu paver drenante em tons de terra roxa para absorver a chuva e evitar poças.",
+    "voceSabia": "O piso já mudou três vezes: nasceu com placas desenhadas com flores, virou petit-pavê de basalto preto e calcário branco e, em 2011, recebeu paver drenante em tons de terra roxa. Na mediação da Rota Negra e Indígena, os padrões geométricos do calçadão convidam a ler a cestaria tradicional Kaingang (marcas clânicas Kamé e Kanhrú) e a presença viva dos povos originários no centro.",
     "dicaPratica": "Vá de segunda a sábado entre 9h e 17h (no domingo o comércio fecha). Pare na cabine vermelha próxima à Praça Gabriel Martins e entre na esquina do Cine Ouro Verde.",
     "horarios": "Acesso livre; lojas abrem seg a sex 9h–18h e sáb 9h–13h",
     "tempoVisita": "30–40 min",
     "acesso": "Gratuito",
     "acessibilidade": "Via exclusiva de pedestres, plana e equipada com piso tátil.",
-    "momentos": ["gratuito", "acessivel"],
-    "ods": ["ODS8", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "fotoPrincipal": "calcadao-centro-2026-mariordo",
-    "fotosExtras": ["calcadao-gabriel-martins-2026-mariordo"],
+    "fotosExtras": [
+      "calcadao-gabriel-martins-2026-mariordo",
+      "calcadao-cabine-2026-mariordo",
+      "calcadao-reforma-2026-lhamas",
+      "calcadao-correios-2026-hansen",
+      "calcadao-noturno-2026-minowa"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=calcadao-centro",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-1/quinta-parada"
   },
@@ -125,22 +193,37 @@
     "nomeCurto": "Cine Ouro Verde",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.158163, -23.310463],
+    "coords": [
+      -51.158163,
+      -23.310463
+    ],
     "endereco": "Rua Maranhão, 85 (braço do Calçadão) · Centro",
     "anoMarco": "1952 / 2017",
     "destaque": true,
     "resumo": "Cinema e teatro modernista de Vilanova Artigas e Carlos Cascaldi mantido pela UEL, casa da Orquestra Sinfônica da UEL e dos festivais da cidade.",
     "porQueVisitar": "A fachada com brises, o foyer amplo e a sala de espetáculos carregam mais de 70 anos de história cultural. Assistir a um concerto ou sessão de cinema ali custa pouco e vale muito.",
-    "voceSabia": "Inaugurado em 1952 no auge do café, sofreu um grande incêndio em 2012 e foi reconstruído fielmente ao projeto original graças à pressão popular, reabrindo em 2017.",
+    "voceSabia": "Inaugurado em 1952 no auge do café, sofreu um grande incêndio em 2012 e foi reconstruído fielmente ao projeto original de Artigas e Cascaldi, reabrindo em 2017. Na Rota Negra e Indígena, sua arquitetura monumental provoca a refletir sobre quem produzia a riqueza cafeeira e quem era barrado nos espaços sociais centrais nos anos 1950.",
     "dicaPratica": "Confira a agenda semanal de filmes e concertos no portal da Casa de Cultura da UEL; bilheteria costuma abrir 1h antes das sessões.",
     "horarios": "Conforme programação de sessões, concertos e espetáculos",
     "tempoVisita": "15 min (fachada) ou 2h (sessão)",
     "acesso": "Ingressos / agendamento",
     "acessibilidade": "Rampa de acesso, elevador interno e lugares reservados na plateia.",
-    "momentos": ["noite", "chuva", "acessivel"],
-    "ods": ["ODS11", "ODS8"],
+    "momentos": [
+      "noite",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "fotoPrincipal": "cine-ouro-verde-2026-nakai",
-    "fotosExtras": ["cine-ouro-verde-foyer-2026-nakai", "cine-ouro-verde-plateia-2026-nakai"],
+    "fotosExtras": [
+      "cine-ouro-verde-foyer-2026-nakai",
+      "cine-ouro-verde-plateia-2026-nakai",
+      "cine-ouro-verde-palco-2026-nakai",
+      "cine-ouro-verde-corredor-2026-nakai"
+    ],
     "linkOficial": "https://sites.uel.br/casadecultura/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=calcadao-centro"
   },
@@ -150,7 +233,10 @@
     "nomeCurto": "Catedral Metropolitana",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.1596, -23.3122],
+    "coords": [
+      -51.1596,
+      -23.3122
+    ],
     "endereco": "Travessa Pe. Eugênio Herter, 33 · Centro",
     "anoMarco": "1934 / 1951 / 1972",
     "destaque": true,
@@ -162,10 +248,23 @@
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Acesso facilitado pela esplanada central e rampas laterais.",
-    "momentos": ["gratuito", "domingo", "chuva", "acessivel"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "fotoPrincipal": "catedral-fachada-2026-hansen",
-    "fotosExtras": ["catedral-vitral-2026-ngra", "catedral-nave-2026-hansen"],
+    "fotosExtras": [
+      "catedral-vitral-2026-ngra",
+      "catedral-nave-2026-hansen",
+      "catedral-tarde-2026-glandovsky",
+      "catedral-praca-2026-prado",
+      "catedral-detalhe-2026-hansen"
+    ],
     "linkOficial": "https://catedraldelondrina.com.br/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=catedral-metropolitana"
   },
@@ -175,19 +274,30 @@
     "nomeCurto": "Bosque Central",
     "regiao": "centro-historico",
     "categoria": "natureza",
-    "coords": [-51.1596, -23.3138],
+    "coords": [
+      -51.1596,
+      -23.3138
+    ],
     "endereco": "Entre a Av. Rio de Janeiro e a Av. São Paulo (atrás da Catedral) · Centro",
     "anoMarco": "1934 / 1958",
     "resumo": "Remanescente de mata nativa preservado desde o traçado inicial da cidade, com perobas, figueiras, pista de caminhada e sombra a uma quadra do Calçadão.",
     "porQueVisitar": "Nos dias de 33°C em Londrina, a temperatura cai vários graus sob as copas do Bosque. Ótima travessia a pé ligando a Catedral à Concha Acústica e ao Santuário de Schoenstatt.",
-    "voceSabia": "No plano urbano original da década de 1930, a quadra foi reservada para manter um trecho da floresta estacional original bem no topo do espigão central.",
+    "voceSabia": "No plano urbano original da década de 1930, a quadra foi reservada para manter um trecho da Mata Atlântica original no topo do espigão central. Na Rota Negra e Indígena, as árvores nativas conectam a memória territorial Kaingang à sacralidade das matas e ervas nas tradições de matriz africana.",
     "dicaPratica": "Circule durante o dia; há bancos sombreados, quadras e boa passagem pelo miolo central.",
     "horarios": "Acesso livre diurno (recomenda-se visitar entre 7h e 18h)",
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Alamedas principais pavimentadas com leves aclives.",
-    "momentos": ["gratuito", "domingo", "criancas", "acessivel"],
-    "ods": ["ODS15", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS15",
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=bosque-central",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-1/terceira-parada"
   },
@@ -197,20 +307,32 @@
     "nomeCurto": "Biblioteca Pública",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.158745, -23.312499],
+    "coords": [
+      -51.158745,
+      -23.312499
+    ],
     "endereco": "Av. Rio de Janeiro, 413 · Centro",
     "anoMarco": "1950 / 1951 / 1984",
-    "resumo": "Funciona no prédio histórico do antigo Fórum de 1950 e guarda a Sala Londrina-Paraná, acervo dedicado à história e à literatura da região.",
+    "resumo": "Funciona no antigo Fórum (1950) e reúne a Sala Londrina-Paraná, a Sala Ubuntu (saberes afro-brasileiros) e a Sala Nhanderekô Eg Kaanhró (culturas indígenas).",
     "porQueVisitar": "Arquitetura clássica preservada bem ao lado da Concha Acústica, com salas amplas de leitura, mesas silenciosas e livros raros sobre o Norte do Paraná.",
-    "voceSabia": "A biblioteca foi inaugurada em 1951 na Rua Santa Catarina e transferida nos anos 1980 para este edifício construído em 1947–1950 para ser o Fórum. Desde 2016, a Biblioteca Infantil funciona logo em frente, na Antiga Casa da Criança (Praça 1º de Maio, 110).",
+    "voceSabia": "Inaugurada em 1951 e transferida nos anos 1980 para o antigo Fórum (1947–1950), a biblioteca abriu em março de 2023 as salas temáticas Ubuntu e Nhanderekô Eg Kaanhró — ponto de partida da Rota Negra e Indígena em homenagem ao associativismo negro de Manoel Cypriano (1935) e lideranças como Yá Mukumby.",
     "dicaPratica": "Peça para conhecer a Sala Londrina-Paraná. Fica no mesmo quarteirão do Teatro Zaqueu de Melo.",
     "horarios": "Seg a sex, 7h30–18h (fecha sáb e dom)",
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "chuva"],
-    "ods": ["ODS11", "ODS10"],
+    "momentos": [
+      "gratuito",
+      "chuva"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
     "fotoPrincipal": "biblioteca-publica-2026-santos",
-    "fotosExtras": ["biblioteca-sala-londrina-2026-santos", "biblioteca-acervo-2026-santos"],
+    "fotosExtras": [
+      "biblioteca-sala-londrina-2026-santos",
+      "biblioteca-acervo-2026-santos"
+    ],
     "linkOficial": "https://portal.londrina.pr.gov.br/bibliotecas",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=biblioteca-publica"
   },
@@ -220,7 +342,10 @@
     "nomeCurto": "Teatro Zaqueu de Melo",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.15896, -23.31274],
+    "coords": [
+      -51.15896,
+      -23.31274
+    ],
     "endereco": "Av. Rio de Janeiro, 413 (anexo à Biblioteca Pública) · Centro",
     "anoMarco": "1985",
     "resumo": "Sala cênica intimista instalada no antigo Tribunal do Júri do Fórum, palco frequente do FILO, do Festival de Música e de peças locais.",
@@ -230,8 +355,14 @@
     "horarios": "Aberto em dias de espetáculos e apresentações",
     "tempoVisita": "1h30 (espetáculo)",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["noite", "chuva"],
-    "ods": ["ODS11", "ODS8"],
+    "momentos": [
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "linkOficial": "https://portal.londrina.pr.gov.br/cultura",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=biblioteca-publica"
   },
@@ -241,7 +372,10 @@
     "nomeCurto": "Concha Acústica",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.1581, -23.3131],
+    "coords": [
+      -51.1581,
+      -23.3131
+    ],
     "endereco": "Praça 1º de Maio · Centro",
     "anoMarco": "1957",
     "destaque": true,
@@ -253,8 +387,16 @@
     "tempoVisita": "15–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Praça aberta e plana no nível da rua.",
-    "momentos": ["gratuito", "domingo", "criancas", "acessivel"],
-    "ods": ["ODS11", "ODS10"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
     "fotoPrincipal": "concha-acustica-2026-guerra",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=concha-acustica",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-1/quarta-parada"
@@ -265,20 +407,30 @@
     "nomeCurto": "Memorial do Pioneiro",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.15765, -23.31288],
+    "coords": [
+      -51.15765,
+      -23.31288
+    ],
     "endereco": "Praça 1º de Maio (junto à Concha Acústica) · Centro",
     "anoMarco": "2007",
     "seloEspecial": "Memória Kaingang",
     "resumo": "Conjunto de colunas gravadas que abre sua primeira placa em homenagem ao povo indígena Kaingang, antes dos nomes de migrantes e colonos.",
     "porQueVisitar": "Rompe o mito de que a região era vazia antes de 1929, lembrando quem já vivia nestas matas e homenageando trabalhadores cujos nomes ficaram fora dos registros oficiais.",
-    "voceSabia": "Inaugurado em 2007, o monumento dedica sua primeira coluna ao povo Kaingang — que segue presente na região, especialmente na Terra Indígena Apucaraninha — e reserva placa própria aos pioneiros anônimos.",
+    "voceSabia": "Inaugurado em 2007 na Praça 1º de Maio (Marco Zero de 1934), dedica seu primeiro totem ao povo Kaingang e reserva o Totem ao Desbravador Desconhecido aos trabalhadores negros e migrantes anônimos — em diálogo direto com a Concha Acústica ao lado, palco de samba, capoeira e hip-hop.",
     "dicaPratica": "Leia as placas da primeira coluna logo atrás da Concha Acústica; leva 10 minutos e enriquece todo o resto do passeio.",
     "horarios": "Acesso livre 24h",
     "tempoVisita": "15 min",
     "acesso": "Gratuito",
     "acessibilidade": "Calçamento plano na Praça 1º de Maio.",
-    "momentos": ["gratuito", "domingo", "acessivel"],
-    "ods": ["ODS10", "ODS11"]
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
   },
   {
     "id": "sesc-cadeiao",
@@ -286,23 +438,39 @@
     "nomeCurto": "Sesc Cadeião & Museu do Café",
     "regiao": "centro-historico",
     "categoria": "sabores",
-    "coords": [-51.153679, -23.309595],
+    "coords": [
+      -51.153679,
+      -23.309595
+    ],
     "endereco": "Rua Sergipe, 52 · Centro",
     "anoMarco": "Anos 1940–50 / 2014 / 2023",
     "destaque": true,
     "seloEspecial": "Museu do Café (2023)",
     "resumo": "A antiga cadeia pública virou centro cultural com cinema gratuito, cafeteria excelente e o Museu do Café do Sesc PR, aberto em 2023.",
     "porQueVisitar": "Grades e trechos das celas originais convivem com exposições contemporâneas, ar-condicionado, livraria e dois andares interativos contando como o café e a Geada Negra moldaram Londrina.",
-    "voceSabia": "O prédio abrigou a antiga Cadeia Pública / 10ª SDP (com construção registrada entre 1939 e 1953) antes de virar centro cultural em 2014. Em agosto de 2023, ganhou o Museu do Café do Sesc PR, entrada franca.",
+    "voceSabia": "Construído entre 1939 e 1953 para ser a Cadeia Pública / 10ª SDP, virou centro cultural em 2014 e ganhou o Museu do Café do Sesc PR em agosto de 2023 (entrada franca). Na Rota Negra e Indígena, as grades preservadas ao lado do acervo cafeeiro provocam uma dupla leitura sobre trabalho negro no campo e criminalização urbana.",
     "dicaPratica": "Melhor pausa com ar-condicionado e café especial no meio da caminhada pelo Centro. Ideal em dias de chuva ou calor forte.",
     "horarios": "Ter a sex, 9h–21h; sáb e dom, 9h–18h (fecha seg e feriados)",
     "tempoVisita": "45–75 min",
     "acesso": "Gratuito",
     "acessibilidade": "Prédio totalmente restaurado com rampas, elevador e banheiros acessíveis.",
-    "momentos": ["gratuito", "domingo", "noite", "criancas", "chuva", "acessivel"],
-    "ods": ["ODS11", "ODS8", "ODS12"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS8",
+      "ODS12"
+    ],
     "linkOficial": "https://www.sescpr.com.br/unidades/sesc-cadeiao-cultural/",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=sesc-cadeiao"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=sesc-cadeiao",
+    "subtipo": "Museu & Café",
+    "faixaPreco": "$"
   },
   {
     "id": "praca-tomi-nakagawa",
@@ -310,7 +478,10 @@
     "nomeCurto": "Praça Tomi Nakagawa",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.157083, -23.308304],
+    "coords": [
+      -51.157083,
+      -23.308304
+    ],
     "endereco": "Av. Leste-Oeste × Rua Benjamin Constant · Centro",
     "anoMarco": "2008",
     "resumo": "Marco do Centenário da Imigração Japonesa no Brasil, com jardins de inspiração oriental e monumento em homenagem à passageira pioneira do Kasato Maru.",
@@ -321,11 +492,22 @@
     "tempoVisita": "15–20 min",
     "acesso": "Gratuito",
     "acessibilidade": "Praça plana com rampas nas esquinas.",
-    "momentos": ["gratuito", "domingo", "acessivel"],
-    "ods": ["ODS10", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ],
     "fotoPrincipal": "praca-tomi-nakagawa-2026-coelho",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=praca-tomi-nakagawa",
-    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-6/segunda-parada"
+    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-6/segunda-parada",
+    "fotosExtras": [
+      "praca-tomi-nakagawa-2026-martins",
+      "praca-tomi-japao-2026-coelho"
+    ]
   },
   {
     "id": "planetario-uel",
@@ -333,7 +515,10 @@
     "nomeCurto": "Planetário",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.158704, -23.308117],
+    "coords": [
+      -51.158704,
+      -23.308117
+    ],
     "endereco": "Rua Benjamin Constant, 800 · Centro",
     "anoMarco": "2007",
     "resumo": "Cúpula de projeção astronômica da UEL instalada bem ao lado do Museu Histórico, com sessões comentadas sobre o céu do Hemisfério Sul.",
@@ -344,9 +529,20 @@
     "tempoVisita": "45–60 min",
     "acesso": "Ingressos / agendamento",
     "acessibilidade": "Acesso térreo na Rua Benjamin Constant.",
-    "momentos": ["criancas", "chuva", "acessivel"],
-    "ods": ["ODS11", "ODS10"],
-    "linkOficial": "https://sites.uel.br/planetario/"
+    "momentos": [
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
+    "linkOficial": "https://sites.uel.br/planetario/",
+    "fotoPrincipal": "planetario-uel-vista-2026-lastorina",
+    "fotosExtras": [
+      "planetario-uel-cupula-2026-lastorina"
+    ]
   },
   {
     "id": "secretaria-cultura",
@@ -354,7 +550,10 @@
     "nomeCurto": "Casa da Criança",
     "regiao": "centro-historico",
     "categoria": "patrimonio",
-    "coords": [-51.158132, -23.312696],
+    "coords": [
+      -51.158132,
+      -23.312696
+    ],
     "endereco": "Praça 1º de Maio, 110 · Centro",
     "anoMarco": "1950–1955",
     "resumo": "Edifício modernista de Vilanova Artigas e Carlos Cascaldi em frente à Concha Acústica, hoje sede da Secretaria de Cultura e da Biblioteca Pública Infantil.",
@@ -364,8 +563,14 @@
     "horarios": "Secretaria de Cultura: seg a sex, 12h–18h; Biblioteca Infantil: seg a sex, 7h30–16h (fachada livre 24h)",
     "tempoVisita": "15–25 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "criancas", "chuva"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "fotoPrincipal": "secretaria-cultura-2026-ngra",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=secretaria-cultura"
   },
@@ -375,7 +580,10 @@
     "nomeCurto": "Santuário Schoenstatt",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.159571, -23.315415],
+    "coords": [
+      -51.159571,
+      -23.315415
+    ],
     "endereco": "Rua Goiás, 830 (jardins do Colégio Mãe de Deus) · Centro",
     "anoMarco": "1950",
     "resumo": "Pequena capela de arquitetura alemã inaugurada em 1950 nos jardins arborizados do histórico Colégio Mãe de Deus, logo ao sul do Bosque Central.",
@@ -386,8 +594,14 @@
     "tempoVisita": "20 min",
     "acesso": "Gratuito",
     "acessibilidade": "Acesso plano pelo portão da Rua Goiás.",
-    "momentos": ["gratuito", "domingo", "acessivel"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=santuario-schoenstatt"
   },
   {
@@ -396,7 +610,10 @@
     "nomeCurto": "1ª IPI (Templo Histórico)",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.156403, -23.31643],
+    "coords": [
+      -51.156403,
+      -23.31643
+    ],
     "endereco": "Rua Mato Grosso, 806 · Centro",
     "anoMarco": "1938 / 1952",
     "seloEspecial": "Diversidade de fé",
@@ -407,8 +624,13 @@
     "horarios": "Fachada livre 24h; interior aberto em cultos e eventos",
     "tempoVisita": "15–20 min",
     "acesso": "Fachada / área externa",
-    "momentos": ["gratuito"],
-    "ods": ["ODS10", "ODS11"],
+    "momentos": [
+      "gratuito"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ],
     "linkOficial": "https://ipilon.org.br/"
   },
   {
@@ -417,7 +639,10 @@
     "nomeCurto": "Espaço AML Cultural",
     "regiao": "centro-historico",
     "categoria": "cultura",
-    "coords": [-51.1577, -23.3124],
+    "coords": [
+      -51.1577,
+      -23.3124
+    ],
     "endereco": "Rua Maestro Egídio Camargo do Amaral, 130 · Centro",
     "anoMarco": "1941 / 2022",
     "resumo": "Casa cultural em frente à Concha Acústica com programação de música de câmara, lançamentos de livros, cinema e exposições.",
@@ -427,8 +652,14 @@
     "horarios": "Conforme programação cultural (geralmente ter a sáb, à tarde e à noite)",
     "tempoVisita": "30–60 min",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["noite", "chuva"],
-    "ods": ["ODS11", "ODS8"],
+    "momentos": [
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "linkOficial": "https://amlcultural.com.br/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=concha-acustica"
   },
@@ -438,7 +669,10 @@
     "nomeCurto": "Lago Igapó II",
     "regiao": "lagos-zerao",
     "categoria": "natureza",
-    "coords": [-51.17235, -23.327881],
+    "coords": [
+      -51.17235,
+      -23.327881
+    ],
     "endereco": "Av. Higienópolis × Rua Joaquim de Matos Barreto",
     "anoMarco": "Década de 1960–Hoje",
     "destaque": true,
@@ -451,11 +685,24 @@
     "tempoVisita": "1h a 2h",
     "acesso": "Gratuito",
     "acessibilidade": "Orla toda asfaltada, plana e iluminada à noite.",
-    "momentos": ["gratuito", "domingo", "noite", "criancas", "por-do-sol", "acessivel"],
-    "ods": ["ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "fotoPrincipal": "lago-igapo-2-2026-prado",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=lago-igapo-2",
-    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-7/terceira-parada"
+    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-7/terceira-parada",
+    "fotosExtras": [
+      "lago-igapo-biguas-2026-prado"
+    ]
   },
   {
     "id": "lago-igapo-1",
@@ -463,7 +710,10 @@
     "nomeCurto": "Lago Igapó I",
     "regiao": "lagos-zerao",
     "categoria": "natureza",
-    "coords": [-51.1538, -23.3372],
+    "coords": [
+      -51.1538,
+      -23.3372
+    ],
     "endereco": "Rua da Canoagem / Av. Duque de Caxias (Barragem do Igapó)",
     "anoMarco": "1959",
     "resumo": "O trecho inaugural da cadeia dos quatro lagos (1959), ponto tradicional de remo, canoagem, stand-up paddle e vista aberta sobre a barragem.",
@@ -474,10 +724,22 @@
     "tempoVisita": "40–60 min",
     "acesso": "Gratuito",
     "acessibilidade": "Calçadão lateral asfaltado junto à margem.",
-    "momentos": ["gratuito", "domingo", "por-do-sol", "acessivel"],
-    "ods": ["ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "fotoPrincipal": "lago-igapo-1-2026-prado",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=lago-igapo-2"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=lago-igapo-2",
+    "fotosExtras": [
+      "lago-igapo-reflexos-2026-prado",
+      "lago-igapo-queroquero-2026-prado"
+    ]
   },
   {
     "id": "aterro-igapo",
@@ -485,7 +747,10 @@
     "nomeCurto": "Aterro do Igapó",
     "regiao": "lagos-zerao",
     "categoria": "lazer",
-    "coords": [-51.179336, -23.323583],
+    "coords": [
+      -51.179336,
+      -23.323583
+    ],
     "endereco": "Rua Prof. Joaquim de Matos Barreto · Lago Igapó",
     "anoMarco": "Parque Linear",
     "resumo": "Grande gramado público à beira do lago onde famílias fazem piquenique, soltam pipa, jogam futevôlei e encerram o domingo ao ar livre.",
@@ -496,10 +761,22 @@
     "tempoVisita": "1h",
     "acesso": "Gratuito",
     "acessibilidade": "Calçadas largas no perímetro e gramado amplo e plano.",
-    "momentos": ["gratuito", "domingo", "criancas", "por-do-sol", "acessivel"],
-    "ods": ["ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "fotoPrincipal": "aterro-igapo-2026-prado",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=aterro-igapo"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=aterro-igapo",
+    "fotosExtras": [
+      "lago-igapo-entardecer-2026-prado"
+    ]
   },
   {
     "id": "zerao",
@@ -507,7 +784,10 @@
     "nomeCurto": "Zerão",
     "regiao": "lagos-zerao",
     "categoria": "lazer",
-    "coords": [-51.164027, -23.325032],
+    "coords": [
+      -51.164027,
+      -23.325032
+    ],
     "endereco": "Rua Gomes Carneiro / Rua Júlio Estrela Moreira · Higienópolis / Boa Vista / Canaã",
     "anoMarco": "Anos 1970–Hoje",
     "destaque": true,
@@ -519,10 +799,22 @@
     "tempoVisita": "45–90 min",
     "acesso": "Gratuito",
     "acessibilidade": "Pista asfaltada contínua de 1.050 m sem degraus.",
-    "momentos": ["gratuito", "domingo", "noite", "criancas", "por-do-sol", "acessivel"],
-    "ods": ["ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "fotoPrincipal": "zerao-2026-guerra",
-    "fotosExtras": ["zerao-gramado-2026-guerra"],
+    "fotosExtras": [
+      "zerao-gramado-2026-guerra"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=zerao"
   },
   {
@@ -531,7 +823,10 @@
     "nomeCurto": "Moringão",
     "regiao": "lagos-zerao",
     "categoria": "lazer",
-    "coords": [-51.163885, -23.321461],
+    "coords": [
+      -51.163885,
+      -23.321461
+    ],
     "endereco": "Rua Gomes Carneiro, 315 · Boa Vista",
     "anoMarco": "1972",
     "resumo": "Principal ginásio poliesportivo de Londrina, ao lado do Zerão, conhecido pela grande cobertura metálica quadrada de 84 × 84 metros.",
@@ -541,8 +836,13 @@
     "horarios": "Aberto ao público em dias de jogos e eventos",
     "tempoVisita": "15 min (externa) ou 2h (evento)",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["chuva"],
-    "ods": ["ODS11", "ODS8"],
+    "momentos": [
+      "chuva"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=moringao"
   },
   {
@@ -551,7 +851,10 @@
     "nomeCurto": "Av. Higienópolis",
     "regiao": "lagos-zerao",
     "categoria": "patrimonio",
-    "coords": [-51.16578, -23.31851],
+    "coords": [
+      -51.16578,
+      -23.31851
+    ],
     "endereco": "Avenida Higienópolis (do Centro ao Lago Igapó)",
     "anoMarco": "1940–1960",
     "resumo": "Corredor arborizado que liga o Centro ao Lago Igapó, misturando cafeterias especiais, restaurantes e casarões dos anos de ouro do café.",
@@ -562,18 +865,32 @@
     "tempoVisita": "30–60 min",
     "acesso": "Consumo local",
     "acessibilidade": "Calçadas largas com comércio térreo.",
-    "momentos": ["gratuito", "domingo", "noite", "acessivel"],
-    "ods": ["ODS8", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "fotoPrincipal": "av-higienopolis-2026-paulohpfernandes",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=av-higienopolis"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=av-higienopolis",
+    "fotosExtras": [
+      "av-higienopolis-aerea-2026-bochio"
+    ]
   },
   {
     "id": "rua-paranagua",
     "nome": "Rua Paranaguá & Boemia Central",
     "nomeCurto": "Rua Paranaguá",
     "regiao": "lagos-zerao",
-    "categoria": "sabores",
-    "coords": [-51.1691, -23.3158],
+    "categoria": "boemia",
+    "coords": [
+      -51.1691,
+      -23.3158
+    ],
     "endereco": "Rua Paranaguá (altura dos nº 900–1100, entre Rua Pio XII, Rua Goiás e Av. Higienópolis) · Centro",
     "anoMarco": "Cena Gastronômica",
     "seloEspecial": "Cafés & Noite",
@@ -584,8 +901,17 @@
     "horarios": "Cafés: 14h–19h; bares e restaurantes: qua a dom, 18h–23h30",
     "tempoVisita": "1h30 a 3h",
     "acesso": "Consumo local",
-    "momentos": ["domingo", "noite", "chuva"],
-    "ods": ["ODS8", "ODS12"]
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "subtipo": "Corredor Boêmio",
+    "faixaPreco": "$$"
   },
   {
     "id": "gleba-palhano",
@@ -593,7 +919,10 @@
     "nomeCurto": "Gleba Palhano",
     "regiao": "zona-sul",
     "categoria": "sabores",
-    "coords": [-51.177929, -23.332826],
+    "coords": [
+      -51.177929,
+      -23.332826
+    ],
     "endereco": "Av. Ayrton Senna da Silva e entorno do Lago Igapó II · Gleba Palhano",
     "anoMarco": "1995–Hoje",
     "resumo": "Bairro moderno colado ao Lago Igapó que concentra cafés especiais, restaurantes, padarias artesanais, shoppings e o skyline mais alto da cidade.",
@@ -604,10 +933,25 @@
     "tempoVisita": "1h30 a 2h30",
     "acesso": "Consumo local",
     "acessibilidade": "Calçadas novas, estacionamentos e estabelecimentos acessíveis.",
-    "momentos": ["domingo", "noite", "chuva", "por-do-sol", "acessivel"],
-    "ods": ["ODS8", "ODS11"],
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "fotoPrincipal": "gleba-palhano-2026-dehjtt",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=gleba-higienopolis"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=gleba-higienopolis",
+    "subtipo": "Polo Gastronômico",
+    "faixaPreco": "$$",
+    "fotosExtras": [
+      "gleba-palhano-skyline-2026-ricieri",
+      "gleba-palhano-dia-2026-dehjtt"
+    ]
   },
   {
     "id": "santuario-madre-leonia",
@@ -615,7 +959,10 @@
     "nomeCurto": "Santuário Madre Leônia",
     "regiao": "zona-sul",
     "categoria": "cultura",
-    "coords": [-51.16743, -23.33505],
+    "coords": [
+      -51.16743,
+      -23.33505
+    ],
     "endereco": "Av. Madre Leônia Milito, 575 · Bela Suíça / Guanabara",
     "anoMarco": "1958 / 1998",
     "seloEspecial": "Turismo Religioso",
@@ -627,8 +974,16 @@
     "tempoVisita": "30–40 min",
     "acesso": "Gratuito",
     "acessibilidade": "Acesso plano e amplo.",
-    "momentos": ["gratuito", "domingo", "chuva", "acessivel"],
-    "ods": ["ODS11", "ODS10"]
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ]
   },
   {
     "id": "parque-arthur-thomas",
@@ -636,7 +991,10 @@
     "nomeCurto": "Parque Arthur Thomas",
     "regiao": "zona-sul",
     "categoria": "natureza",
-    "coords": [-51.1398, -23.3463],
+    "coords": [
+      -51.1398,
+      -23.3463
+    ],
     "endereco": "Rua da Natureza, 155 · Jardim Piza",
     "anoMarco": "1939 / 1975",
     "destaque": true,
@@ -648,10 +1006,22 @@
     "horarios": "Ter a dom, 8h–17h (fecha seg)",
     "tempoVisita": "1h30 a 2h",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo", "criancas"],
-    "ods": ["ODS15", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas"
+    ],
+    "ods": [
+      "ODS15",
+      "ODS11"
+    ],
     "fotoPrincipal": "parque-arthur-thomas-2026-guerra",
-    "fotosExtras": ["arthur-thomas-cachoeira-2026-guerra", "arthur-thomas-mirante-2026-prado"],
+    "fotosExtras": [
+      "arthur-thomas-cachoeira-2026-guerra",
+      "arthur-thomas-mirante-2026-prado",
+      "arthur-thomas-macaco-2026-correa",
+      "arthur-thomas-lago-2026-karenc"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=parque-arthur-thomas"
   },
   {
@@ -660,7 +1030,10 @@
     "nomeCurto": "Jardim Botânico",
     "regiao": "zona-sul",
     "categoria": "natureza",
-    "coords": [-51.175632, -23.364976],
+    "coords": [
+      -51.175632,
+      -23.364976
+    ],
     "endereco": "Av. dos Expedicionários, 1999 · Zona Sul",
     "anoMarco": "2006 / 2013",
     "destaque": true,
@@ -672,10 +1045,25 @@
     "tempoVisita": "1h a 1h30",
     "acesso": "Gratuito",
     "acessibilidade": "Trilhas principais pavimentadas e planas ao redor dos lagos.",
-    "momentos": ["gratuito", "domingo", "criancas", "por-do-sol", "acessivel"],
-    "ods": ["ODS15", "ODS11", "ODS12"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS15",
+      "ODS11",
+      "ODS12"
+    ],
     "fotoPrincipal": "jardim-botanico-2026-ricieri",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=jardim-botanico"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=jardim-botanico",
+    "fotosExtras": [
+      "jardim-botanico-estufa-2026-ricieri",
+      "jardim-botanico-lago-2026-davidalves",
+      "jardim-botanico-trilha-2026-coelho"
+    ]
   },
   {
     "id": "mata-dos-godoy",
@@ -683,7 +1071,10 @@
     "nomeCurto": "Mata dos Godoy",
     "regiao": "zona-sul",
     "categoria": "natureza",
-    "coords": [-51.242807, -23.442578],
+    "coords": [
+      -51.242807,
+      -23.442578
+    ],
     "endereco": "Rodovia PR-538, km 18 / Rod. Álvaro Lázaro de Godoy, km 4 · Distrito de Espírito Santo",
     "anoMarco": "1989",
     "destaque": true,
@@ -695,8 +1086,15 @@
     "horarios": "Qua a seg, 8h–17h (fecha terças para manutenção; consulte o IAT-PR)",
     "tempoVisita": "2h",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo", "criancas"],
-    "ods": ["ODS15", "ODS12"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas"
+    ],
+    "ods": [
+      "ODS15",
+      "ODS12"
+    ],
     "fotoPrincipal": "mata-dos-godoy-2026-guerra",
     "linkOficial": "https://www.iat.pr.gov.br/Pagina/Parque-Estadual-Mata-dos-Godoy",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=mata-dos-godoy"
@@ -707,7 +1105,10 @@
     "nomeCurto": "Mercadão da Prochet",
     "regiao": "zona-sul",
     "categoria": "sabores",
-    "coords": [-51.15772, -23.341],
+    "coords": [
+      -51.15772,
+      -23.341
+    ],
     "endereco": "Av. Harry Prochet, 305 · Jardim São Jorge",
     "anoMarco": "2010",
     "resumo": "Mercado gastronômico com bancas de queijos, cafés torrados do Norte do Paraná, geleias, temperos, flores e restaurantes para almoçar bem.",
@@ -718,9 +1119,20 @@
     "tempoVisita": "45–90 min",
     "acesso": "Consumo local",
     "acessibilidade": "Corredores amplos, piso nivelado e vagas reservadas.",
-    "momentos": ["domingo", "noite", "criancas", "chuva", "acessivel"],
-    "ods": ["ODS8", "ODS12"],
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=mercadao-prochet"
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=mercadao-prochet",
+    "subtipo": "Mercado Gastronômico",
+    "faixaPreco": "$$"
   },
   {
     "id": "mercado-shangrila",
@@ -728,7 +1140,10 @@
     "nomeCurto": "Mercado Shangri-Lá",
     "regiao": "oeste-uel",
     "categoria": "sabores",
-    "coords": [-51.175472, -23.300694],
+    "coords": [
+      -51.175472,
+      -23.300694
+    ],
     "endereco": "Rua Visconde de Mauá, 168 · Jardim Shangri-Lá",
     "anoMarco": "Anos 1950 / 1968",
     "destaque": true,
@@ -741,10 +1156,21 @@
     "tempoVisita": "45–60 min",
     "acesso": "Consumo local",
     "acessibilidade": "Galpão térreo com circulação plana.",
-    "momentos": ["domingo", "criancas", "chuva", "acessivel"],
-    "ods": ["ODS8", "ODS12", "ODS10"],
+    "momentos": [
+      "domingo",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12",
+      "ODS10"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=mercado-shangrila",
-    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-6/quinta-parada"
+    "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-6/quinta-parada",
+    "subtipo": "Mercado Tradicional",
+    "faixaPreco": "$"
   },
   {
     "id": "templo-budista-hongwanji",
@@ -752,7 +1178,10 @@
     "nomeCurto": "Templo Budista Hongwanji",
     "regiao": "oeste-uel",
     "categoria": "cultura",
-    "coords": [-51.170347, -23.302373],
+    "coords": [
+      -51.170347,
+      -23.302373
+    ],
     "endereco": "Rua Porto Alegre, 600 · Jardim Agari",
     "anoMarco": "1950",
     "seloEspecial": "Diversidade de fé",
@@ -763,8 +1192,13 @@
     "horarios": "Fachada visível diariamente; interior aberto em cerimônias e eventos",
     "tempoVisita": "20 min",
     "acesso": "Fachada / área externa",
-    "momentos": ["gratuito"],
-    "ods": ["ODS10", "ODS11"]
+    "momentos": [
+      "gratuito"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
   },
   {
     "id": "campus-uel",
@@ -772,7 +1206,10 @@
     "nomeCurto": "Campus da UEL",
     "regiao": "oeste-uel",
     "categoria": "cultura",
-    "coords": [-51.200494, -23.326557],
+    "coords": [
+      -51.200494,
+      -23.326557
+    ],
     "endereco": "Rodovia Celso Garcia Cid (PR-445), km 380 · Campus Universitário",
     "anoMarco": "1970 / 1971",
     "resumo": "Grande parque universitário arborizado com o Calçadão da UEL, bosque, bibliotecas e a réplica em peroba-rosa da primeira igreja de madeira de 1934.",
@@ -783,10 +1220,23 @@
     "tempoVisita": "1h",
     "acesso": "Gratuito",
     "acessibilidade": "Calçadão universitário plano e largo.",
-    "momentos": ["gratuito", "domingo", "criancas", "acessivel"],
-    "ods": ["ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS15"
+    ],
     "fotoPrincipal": "campus-uel-replica-catedral-2026-prado",
-    "fotosExtras": ["campus-uel-2026-pereira", "uel-calcadao-2026-nakai", "campus-uel-ctu-2026-lastorina"],
+    "fotosExtras": [
+      "campus-uel-2026-pereira",
+      "uel-calcadao-2026-nakai",
+      "campus-uel-ctu-2026-lastorina",
+      "campus-uel-capela-2026-truss"
+    ],
     "linkOficial": "https://portal.uel.br/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=campus-uel",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-6/terceira-parada"
@@ -797,7 +1247,10 @@
     "nomeCurto": "Museu de Ciência (UEL)",
     "regiao": "oeste-uel",
     "categoria": "cultura",
-    "coords": [-51.2048, -23.3204],
+    "coords": [
+      -51.2048,
+      -23.3204
+    ],
     "endereco": "Campus Universitário da UEL (próximo ao CCE) · PR-445, km 380",
     "anoMarco": "2005",
     "resumo": "Espaço interativo de física, química, biologia e astronomia da UEL voltado à curiosidade científica de crianças, jovens e famílias.",
@@ -807,8 +1260,14 @@
     "horarios": "Seg a sex sob agendamento; sábados especiais abertos ao público (ver site)",
     "tempoVisita": "1h",
     "acesso": "Ingressos / agendamento",
-    "momentos": ["criancas", "chuva"],
-    "ods": ["ODS11", "ODS10"],
+    "momentos": [
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
     "linkOficial": "https://sites.uel.br/mct/"
   },
   {
@@ -817,7 +1276,10 @@
     "nomeCurto": "Parque Ney Braga",
     "regiao": "oeste-uel",
     "categoria": "lazer",
-    "coords": [-51.224, -23.2896],
+    "coords": [
+      -51.224,
+      -23.2896
+    ],
     "endereco": "Av. Tiradentes, 6275 · Região Oeste",
     "anoMarco": "1955 / 1964",
     "resumo": "Sede da ExpoLondrina (abril) — uma das maiores feiras agropecuárias e de inovação do Brasil — e casa de congressos, shows e leilões o ano todo.",
@@ -827,10 +1289,19 @@
     "horarios": "Aberto ao público durante a ExpoLondrina (abril) e eventos programados",
     "tempoVisita": "2h a 4h (em eventos)",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["criancas"],
-    "ods": ["ODS8", "ODS12"],
+    "momentos": [
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
     "linkOficial": "https://srp.com.br/",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=parque-ney-braga"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=parque-ney-braga",
+    "fotoPrincipal": "parque-ney-braga-2026-menegati",
+    "fotosExtras": [
+      "parque-ney-braga-show-2026-menegati"
+    ]
   },
   {
     "id": "estadio-do-cafe",
@@ -838,7 +1309,10 @@
     "nomeCurto": "Estádio do Café",
     "regiao": "zona-norte",
     "categoria": "lazer",
-    "coords": [-51.16465, -23.28335],
+    "coords": [
+      -51.16465,
+      -23.28335
+    ],
     "endereco": "Av. Henrique Mansano, 889 · Jardim dos Alpes",
     "anoMarco": "1976",
     "resumo": "Estádio municipal em formato de ferradura na Zona Norte, palco de grandes públicos do futebol paranaense e da Seleção Brasileira.",
@@ -849,7 +1323,10 @@
     "tempoVisita": "20 min (externa) ou 2h30 (jogo)",
     "acesso": "Somente em eventos/jogos",
     "momentos": [],
-    "ods": ["ODS11", "ODS8"],
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
     "fotoPrincipal": "estadio-do-cafe-2026-luxxem",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=estadio-do-cafe"
   },
@@ -859,7 +1336,10 @@
     "nomeCurto": "Autódromo Ayrton Senna",
     "regiao": "zona-norte",
     "categoria": "lazer",
-    "coords": [-51.1678, -23.28345],
+    "coords": [
+      -51.1678,
+      -23.28345
+    ],
     "endereco": "Av. Henrique Mansano, 777 · Jardim dos Alpes",
     "anoMarco": "1992",
     "resumo": "Circuito de 3.145 metros na Zona Norte que recebe Stock Car, Fórmula Truck, motovelocidade, provas de endurance e corridas de rua.",
@@ -869,9 +1349,15 @@
     "horarios": "Aberto ao público em etapas automobilísticas e eventos esportivos",
     "tempoVisita": "1h a 4h (em eventos)",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["criancas"],
-    "ods": ["ODS8", "ODS11"],
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=autodromo-ayrton-senna"
+    "momentos": [
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=autodromo-ayrton-senna",
+    "fotoPrincipal": "autodromo-vista-2026-charliesnake"
   },
   {
     "id": "lago-norte",
@@ -879,7 +1365,10 @@
     "nomeCurto": "Lago Norte",
     "regiao": "zona-norte",
     "categoria": "natureza",
-    "coords": [-51.15385, -23.27095],
+    "coords": [
+      -51.15385,
+      -23.27095
+    ],
     "endereco": "Av. Curitiba, s/n · Conjunto Milton Gavetti (Zona Norte)",
     "anoMarco": "1979 / 2004",
     "resumo": "Principal parque de caminhada, pesca recreativa e convivência da Zona Norte, cercado pelos bairros dos Cinco Conjuntos.",
@@ -890,8 +1379,18 @@
     "tempoVisita": "45 min",
     "acesso": "Gratuito",
     "acessibilidade": "Pista asfaltada plana ao redor do lago.",
-    "momentos": ["gratuito", "domingo", "criancas", "por-do-sol", "acessivel"],
-    "ods": ["ODS10", "ODS11", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "por-do-sol",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11",
+      "ODS15"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=cinco-conjuntos-lago-norte"
   },
   {
@@ -900,7 +1399,10 @@
     "nomeCurto": "Av. Saul Elkind",
     "regiao": "zona-norte",
     "categoria": "sabores",
-    "coords": [-51.1523, -23.25755],
+    "coords": [
+      -51.1523,
+      -23.25755
+    ],
     "endereco": "Av. Saul Elkind · Cinco Conjuntos (Zona Norte)",
     "anoMarco": "1981 / 1983",
     "resumo": "Grande corredor comercial e de comida de rua da Zona Norte, famoso pelos carrinhos de lanches, pastelarias, sorveterias e movimento noturno popular.",
@@ -910,9 +1412,18 @@
     "horarios": "Comércio: seg–sáb 9h–18h; lanches e comida de rua: diariamente, 18h30–23h30",
     "tempoVisita": "1h",
     "acesso": "Consumo local",
-    "momentos": ["domingo", "noite", "criancas"],
-    "ods": ["ODS8", "ODS10"],
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=av-saul-elkind"
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS10"
+    ],
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=av-saul-elkind",
+    "subtipo": "Corredor Popular",
+    "faixaPreco": "$"
   },
   {
     "id": "santuario-aparecida",
@@ -920,7 +1431,10 @@
     "nomeCurto": "Santuário N. Sra. Aparecida",
     "regiao": "zona-norte",
     "categoria": "cultura",
-    "coords": [-51.165314, -23.297246],
+    "coords": [
+      -51.165314,
+      -23.297246
+    ],
     "endereco": "Rua Grajaú, 257 (Praça N. Sra. Aparecida) · Vila Nova",
     "anoMarco": "1940 / 1952 / 1997",
     "seloEspecial": "Turismo Religioso",
@@ -932,8 +1446,16 @@
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Acesso por rampas junto à Praça Nossa Senhora Aparecida.",
-    "momentos": ["gratuito", "domingo", "chuva", "acessivel"],
-    "ods": ["ODS10", "ODS11"]
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
   },
   {
     "id": "arol-memoria-negra",
@@ -941,7 +1463,10 @@
     "nomeCurto": "Memória Negra · AROL",
     "regiao": "zona-norte",
     "categoria": "cultura",
-    "coords": [-51.168076, -23.299055],
+    "coords": [
+      -51.168076,
+      -23.299055
+    ],
     "endereco": "Região da Rua Araguaia · Vila Nova",
     "anoMarco": "1938 / 1957",
     "seloEspecial": "Africanidades Londrinenses",
@@ -952,8 +1477,13 @@
     "horarios": "Percurso urbano aberto 24h",
     "tempoVisita": "20 min",
     "acesso": "Fachada / área externa",
-    "momentos": ["gratuito"],
-    "ods": ["ODS10", "ODS11"]
+    "momentos": [
+      "gratuito"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
   },
   {
     "id": "terminal-rodoviario",
@@ -961,7 +1491,10 @@
     "nomeCurto": "Rodoviária (Niemeyer)",
     "regiao": "zona-leste",
     "categoria": "patrimonio",
-    "coords": [-51.15008, -23.309394],
+    "coords": [
+      -51.15008,
+      -23.309394
+    ],
     "endereco": "Av. Dez de Dezembro, 1830 · Vila Casoni",
     "anoMarco": "1988",
     "destaque": true,
@@ -974,10 +1507,19 @@
     "tempoVisita": "20–30 min",
     "acesso": "Gratuito",
     "acessibilidade": "Rampas de acesso, plataformas amplas e circulação plana.",
-    "momentos": ["gratuito", "domingo", "acessivel"],
-    "ods": ["ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
     "fotoPrincipal": "terminal-rodoviario-2026-hansen",
-    "fotosExtras": ["rodoviaria-cobertura-2026-hansen"],
+    "fotosExtras": [
+      "rodoviaria-cobertura-2026-hansen",
+      "rodoviaria-av-2026-carlirioneto"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=terminal-rodoviario",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-1/segunda-parada"
   },
@@ -987,7 +1529,10 @@
     "nomeCurto": "Praça dos Viajantes",
     "regiao": "zona-leste",
     "categoria": "lazer",
-    "coords": [-51.14942, -23.30992],
+    "coords": [
+      -51.14942,
+      -23.30992
+    ],
     "endereco": "Rua Jacob Bartolomeu Minatti (entre Av. Jorge Casoni e Av. Dez de Dezembro) · Vila Casoni",
     "anoMarco": "1988",
     "resumo": "Praça inaugurada em novembro de 1988 junto à Rodoviária de Niemeyer, abrigando em seus jardins um grande Relógio de Sol.",
@@ -997,8 +1542,14 @@
     "horarios": "Acesso livre 24h (melhor sob sol diurno)",
     "tempoVisita": "15 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo", "criancas"],
-    "ods": ["ODS11"]
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas"
+    ],
+    "ods": [
+      "ODS11"
+    ]
   },
   {
     "id": "estadio-vgd",
@@ -1006,7 +1557,10 @@
     "nomeCurto": "Estádio VGD",
     "regiao": "zona-leste",
     "categoria": "lazer",
-    "coords": [-51.152484, -23.308602],
+    "coords": [
+      -51.152484,
+      -23.308602
+    ],
     "endereco": "Av. Jorge Casoni, 1900 · Vila Casoni",
     "anoMarco": "1956 / 2025",
     "resumo": "Casa histórica e caldeirão reaberto do Londrina Esporte Clube (LEC) após grande modernização, a poucos passos da Rodoviária e do Sesc Cadeião.",
@@ -1017,7 +1571,14 @@
     "tempoVisita": "2h30 (em dia de jogo)",
     "acesso": "Somente em eventos/jogos",
     "momentos": [],
-    "ods": ["ODS11", "ODS8"]
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
+    "fotoPrincipal": "estadio-vgd-2026-ofalangero",
+    "fotosExtras": [
+      "estadio-vgd-fachada-2026-ofalangero"
+    ]
   },
   {
     "id": "marco-zero",
@@ -1025,7 +1586,10 @@
     "nomeCurto": "Marco Zero (1929)",
     "regiao": "zona-leste",
     "categoria": "patrimonio",
-    "coords": [-51.142623, -23.31202],
+    "coords": [
+      -51.142623,
+      -23.31202
+    ],
     "endereco": "Av. Theodoro Victorelli, 599 · Zona Leste",
     "anoMarco": "21 de agosto de 1929",
     "seloEspecial": "Onde Londrina nasceu",
@@ -1036,8 +1600,13 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "15–20 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS11"]
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS11"
+    ]
   },
   {
     "id": "mesquita-rei-faical",
@@ -1045,7 +1614,10 @@
     "nomeCurto": "Mesquita Rei Faiçal",
     "regiao": "zona-leste",
     "categoria": "cultura",
-    "coords": [-51.145823, -23.318119],
+    "coords": [
+      -51.145823,
+      -23.318119
+    ],
     "endereco": "Rua São Marcos, 125 · Vila Siam (Zona Leste)",
     "anoMarco": "1968 / 1975",
     "seloEspecial": "Diversidade de fé",
@@ -1056,8 +1628,13 @@
     "horarios": "Fachada livre diariamente; visitas internas sob agendamento",
     "tempoVisita": "20–30 min",
     "acesso": "Fachada / área externa",
-    "momentos": ["gratuito"],
-    "ods": ["ODS10", "ODS11"]
+    "momentos": [
+      "gratuito"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
   },
   {
     "id": "alma-brasil",
@@ -1065,7 +1642,10 @@
     "nomeCurto": "Vila Cultural Alma Brasil",
     "regiao": "zona-leste",
     "categoria": "cultura",
-    "coords": [-51.15005, -23.32388],
+    "coords": [
+      -51.15005,
+      -23.32388
+    ],
     "endereco": "Rua Argentina, 693 · Vila Brasil (Vila Rodrigues)",
     "anoMarco": "Cultura Popular & Matrizes Africanas",
     "seloEspecial": "Africanidades Londrinenses",
@@ -1076,8 +1656,14 @@
     "horarios": "Conforme programação de oficinas, rodas e eventos",
     "tempoVisita": "1h a 2h (em eventos)",
     "acesso": "Somente em eventos/jogos",
-    "momentos": ["chuva"],
-    "ods": ["ODS10", "ODS11", "ODS8"]
+    "momentos": [
+      "chuva"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11",
+      "ODS8"
+    ]
   },
   {
     "id": "praca-nishinomiya",
@@ -1085,7 +1671,10 @@
     "nomeCurto": "Praça Nishinomiya",
     "regiao": "zona-leste",
     "categoria": "cultura",
-    "coords": [-51.137315, -23.327136],
+    "coords": [
+      -51.137315,
+      -23.327136
+    ],
     "endereco": "Av. Santos Dumont (em frente ao Aeroporto) · Aeroporto",
     "anoMarco": "1977 / 1988",
     "resumo": "Praça paisagística de Humberto Yamaki inspirada nos jardins secos Zen de Kyoto (Karesansui), celebrando a irmandade entre Londrina e Nishinomiya (Japão).",
@@ -1096,8 +1685,16 @@
     "tempoVisita": "20 min",
     "acesso": "Gratuito",
     "acessibilidade": "Caminhos pavimentados e planos por toda a praça.",
-    "momentos": ["gratuito", "domingo", "criancas", "acessivel"],
-    "ods": ["ODS10", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=praca-nishinomiya"
   },
   {
@@ -1106,7 +1703,10 @@
     "nomeCurto": "Heimtal",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.157986, -23.251213],
+    "coords": [
+      -51.157986,
+      -23.251213
+    ],
     "endereco": "Região Norte · Antiga Colônia Alemã de Heimtal",
     "anoMarco": "1931",
     "destaque": true,
@@ -1117,8 +1717,14 @@
     "horarios": "Área externa livre 24h; capela abre em missas e horários paroquiais",
     "tempoVisita": "30 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS11", "ODS10"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
     "fotoPrincipal": "heimtal-2026-menegati",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=heimtal"
   },
@@ -1128,7 +1734,10 @@
     "nomeCurto": "Warta",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.201974, -23.19635],
+    "coords": [
+      -51.201974,
+      -23.19635
+    ],
     "endereco": "PR-445 Norte · Distrito de Warta (~18 km do Centro)",
     "anoMarco": "Anos 1930 / 1964",
     "resumo": "Distrito ao norte fundado por imigrantes poloneses e alemães, com igreja histórica na praça central, padarias de interior e estradas queridas por ciclistas.",
@@ -1138,31 +1747,50 @@
     "horarios": "Acesso livre; comércio local abre principalmente de manhã",
     "tempoVisita": "45 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo", "criancas"],
-    "ods": ["ODS8", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "fotoPrincipal": "warta-2026-coelho",
-    "fotosExtras": ["warta-igreja-2026-coelho"],
+    "fotosExtras": [
+      "warta-igreja-2026-coelho"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=warta"
   },
   {
     "id": "espirito-santo",
-    "nome": "Distrito de Espírito Santo & Memória da Venda do Alto",
-    "nomeCurto": "Espírito Santo",
+    "nome": "Distrito de Espírito Santo (Núcleo Rural)",
+    "nomeCurto": "Distrito Espírito Santo",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.21242, -23.374964],
+    "coords": [
+      -51.21242,
+      -23.374964
+    ],
     "endereco": "PR-538 (saída sul-oeste) · Distrito de Espírito Santo",
     "anoMarco": "Anos 1930 / 1994",
     "seloEspecial": "Memória Rural & Negra",
-    "resumo": "Distrito rural no caminho da Mata dos Godoy que guarda a memória da histórica 'Venda do Alto' (família de Dona Izolina) e da agricultura familiar.",
+    "resumo": "Distrito rural no eixo da PR-538, porta da Mata dos Godoy e sede do patrimônio histórico onde ficam a Capela de São Benedito e a tradicional Venda dos Pretos.",
     "porQueVisitar": "Porta de entrada da estrada cênica PR-538 que leva à Mata dos Godoy e a São Luiz, unindo paisagem rural de araucárias e história comunitária.",
-    "voceSabia": "A tradicional 'Venda do Alto' — ponto de encontro de famílias negras e trabalhadores rurais conhecido na memória oral como 'Venda dos Preto' — é marco de sociabilidade e resistência no distrito.",
+    "voceSabia": "A tradicional 'Venda do Alto' — ponto de encontro de famílias negras e trabalhadores rurais conhecido como 'Venda dos Pretos' (e também chamado localmente de 'Venda dos Preto') — é marco de sociabilidade e resistência no distrito.",
     "dicaPratica": "Excelente parada rápida no início da manhã a caminho da Mata dos Godoy e de São Luiz.",
     "horarios": "Acesso livre diurno",
     "tempoVisita": "30 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS10", "ODS8", "ODS12"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS8",
+      "ODS12"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=espirito-santo"
   },
   {
@@ -1171,7 +1799,10 @@
     "nomeCurto": "São Luiz",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.235701, -23.512042],
+    "coords": [
+      -51.235701,
+      -23.512042
+    ],
     "endereco": "PR-538 (Rodovia Álvaro Lázaro de Godoy) · Sudoeste Rural",
     "anoMarco": "1955",
     "resumo": "Distrito rural do sudoeste londrinense, logo após a Mata dos Godoy, conhecido pela hospitalidade camponesa e pela tradicional Festa do Café com Frango.",
@@ -1181,8 +1812,14 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "40 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS15"
+    ],
     "fotoPrincipal": "sao-luiz-2026-willianito",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=sao-luiz"
   },
@@ -1192,7 +1829,10 @@
     "nomeCurto": "Irerê",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.126145, -23.505325],
+    "coords": [
+      -51.126145,
+      -23.505325
+    ],
     "endereco": "PR-445 Sul · Distrito de Irerê (~22 km do Centro)",
     "anoMarco": "1941 / 1951",
     "resumo": "Distrito rural à margem da PR-445 Sul, porta de entrada para os vales e fazendas do sul londrinense, com praça central, padarias e acesso a Paiquerê.",
@@ -1202,8 +1842,14 @@
     "horarios": "Acesso livre; comércio local abre em horário comercial",
     "tempoVisita": "25 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS12"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=irere"
   },
   {
@@ -1212,7 +1858,10 @@
     "nomeCurto": "Paiquerê",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.08295, -23.52768],
+    "coords": [
+      -51.08295,
+      -23.52768
+    ],
     "endereco": "Acesso pela PR-445 via Irerê · Distrito de Paiquerê",
     "anoMarco": "1934 / 1964",
     "resumo": "Distrito histórico de colinas verdes, capela comunitária e pequenas propriedades rurais a poucos quilômetros a leste de Irerê.",
@@ -1222,8 +1871,14 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "30 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS10"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS10"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=paiquere"
   },
   {
@@ -1232,7 +1887,10 @@
     "nomeCurto": "Guaravera",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.186673, -23.609913],
+    "coords": [
+      -51.186673,
+      -23.609913
+    ],
     "endereco": "PR-445 Sul · Distrito de Guaravera (~40 km do Centro)",
     "anoMarco": "1955",
     "resumo": "Distrito agrícola à beira da PR-445 entre Irerê e Lerroville, com traçado pacato, igreja central e vistas amplas do Terceiro Planalto Paranaense.",
@@ -1242,8 +1900,14 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "25 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=guaravera"
   },
   {
@@ -1252,7 +1916,10 @@
     "nomeCurto": "Maravilha",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.0005, -23.4635],
+    "coords": [
+      -51.0005,
+      -23.4635
+    ],
     "endereco": "Estrada Rural de Maravilha · Sudeste de Londrina (Vale do Rio Tibagi)",
     "anoMarco": "1977",
     "resumo": "Distrito rural a sudeste voltado ao vale do Rio Tibagi, combinando agricultura familiar, pecuária leiteira e algumas das vistas mais abertas das colinas londrinenses.",
@@ -1262,8 +1929,14 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "30–40 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS15"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS15"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=maravilha"
   },
   {
@@ -1272,7 +1945,10 @@
     "nomeCurto": "Lerroville",
     "regiao": "distritos-rurais",
     "categoria": "rural",
-    "coords": [-51.088492, -23.691761],
+    "coords": [
+      -51.088492,
+      -23.691761
+    ],
     "endereco": "PR-445 Sul · Distrito de Lerroville (~52 km do Centro)",
     "anoMarco": "1963",
     "seloEspecial": "Maior distrito rural",
@@ -1283,10 +1959,20 @@
     "horarios": "Acesso livre; comércio local abre em horário comercial",
     "tempoVisita": "40 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS8", "ODS10", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS10",
+      "ODS11"
+    ],
     "fotoPrincipal": "lerroville-capela-2026-coelho",
-    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=lerroville"
+    "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=lerroville",
+    "fotosExtras": [
+      "lerroville-estrada-2026-coelho"
+    ]
   },
   {
     "id": "salto-apucaraninha",
@@ -1294,7 +1980,10 @@
     "nomeCurto": "Salto do Apucaraninha",
     "regiao": "distritos-rurais",
     "categoria": "natureza",
-    "coords": [-50.90625, -23.75015],
+    "coords": [
+      -50.90625,
+      -23.75015
+    ],
     "endereco": "Divisa Londrina (Lerroville) / Tamarana · Terra Indígena Apucaraninha (~80 km do Centro)",
     "anoMarco": "Ancestral / 1949",
     "destaque": true,
@@ -1307,9 +1996,16 @@
     "tempoVisita": "1h30 a 2h (mais deslocamento)",
     "acesso": "Ingressos / agendamento",
     "momentos": [],
-    "ods": ["ODS15", "ODS10", "ODS12"],
+    "ods": [
+      "ODS15",
+      "ODS10",
+      "ODS12"
+    ],
     "fotoPrincipal": "salto-apucaraninha-2026-palabeve",
-    "fotosExtras": ["apucaraninha-canion-2026-palabeve"],
+    "fotosExtras": [
+      "apucaraninha-canion-2026-palabeve",
+      "salto-apucaraninha-vertical-2026-guerra"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=salto-apucaraninha",
     "linkConhecerLondrina": "https://sites.google.com/edu.londrina.pr.gov.br/conhecerlondrina/roteiro-7/segunda-parada"
   },
@@ -1319,7 +2015,10 @@
     "nomeCurto": "Saltinho Três Bocas",
     "regiao": "distritos-rurais",
     "categoria": "natureza",
-    "coords": [-51.13875, -23.38925],
+    "coords": [
+      -51.13875,
+      -23.38925
+    ],
     "endereco": "Estrada da Usina Três Bocas · Zona Sul Rural",
     "anoMarco": "1943",
     "resumo": "Trecho rural de mata ciliar, pequenas quedas d'água e estradas de terra vermelha no vale do Ribeirão Três Bocas, a poucos minutos da saída sul.",
@@ -1329,8 +2028,2005 @@
     "horarios": "Acesso livre diurno",
     "tempoVisita": "45 min",
     "acesso": "Gratuito",
-    "momentos": ["gratuito", "domingo"],
-    "ods": ["ODS15", "ODS11"],
+    "momentos": [
+      "gratuito",
+      "domingo"
+    ],
+    "ods": [
+      "ODS15",
+      "ODS11"
+    ],
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=tres-bocas-saltinho"
+  },
+  {
+    "id": "vitamina-da-sergipe",
+    "nome": "Vitamina e Pastelaria da Sergipe",
+    "nomeCurto": "Vitamina da Sergipe",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Clássico de Rua",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15673,
+      -23.31005
+    ],
+    "endereco": "Rua Sergipe, 381 · Centro",
+    "anoMarco": "Mais de 50 anos",
+    "destaque": true,
+    "resumo": "Balcão histórico do Centro famoso pela vitamina espessa de abacate servida com pastel frito na hora e vinagrete apimentado.",
+    "imperdivel": "Vitamina cremosa de abacate acompanhada de pastel de carne ou queijo com o vinagrete picante da casa.",
+    "porQueVisitar": "É um dos endereços mais afetivos da gastronomia popular londrinense: sem firula, atendimento ágil no balcão e receita preservada há décadas.",
+    "voceSabia": "Passa por gerações de comerciantes, estudantes e trabalhadores do Centro — muitos clientes têm o próprio ritual de horário na Rua Sergipe.",
+    "dicaPratica": "Nos horários de pico do almoço e meio da tarde o balcão lota rápido; chegue antes das 11h30 ou depois das 14h30.",
+    "horarios": "Seg a sáb, 8h30–18h (fecha domingo)",
+    "tempoVisita": "20–30 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "seloEspecial": "Clássico Pé-Vermelho"
+  },
+  {
+    "id": "renato-casa-de-sucos",
+    "nome": "Renato Casa de Sucos (Suco da Rodoviária)",
+    "nomeCurto": "Renato Casa de Sucos",
+    "regiao": "zona-leste",
+    "categoria": "sabores",
+    "subtipo": "Casa de Sucos",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.14925,
+      -23.30877
+    ],
+    "endereco": "Av. Dez de Dezembro, 1830 (Box 22, Rodoviária) · Vila Casoni",
+    "anoMarco": "Tradição na Rodoviária",
+    "resumo": "Casa de sucos e vitaminas sob medida dentro do Terminal Rodoviário de Oscar Niemeyer, famosa pela mistura de morango com framboesa.",
+    "imperdivel": "Suco ou vitamina de morango com framboesa batido na hora — parada clássica de quem chega ou passa pela Rodoviária.",
+    "porQueVisitar": "Transforma uma parada no prédio de Oscar Niemeyer em ritual gastronômico local, funcionando até tarde inclusive aos domingos.",
+    "voceSabia": "A fama do box da Rodoviária cresceu tanto entre moradores que a marca abriu também unidade na Bela Suíça.",
+    "dicaPratica": "Combine com a visita arquitetônica à cobertura curva do Terminal Rodoviário logo ao lado.",
+    "horarios": "Seg a sáb, 11h–23h; dom, 16h–23h",
+    "tempoVisita": "15–25 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "arnaldos-lanches",
+    "nome": "Arnaldo's Lanches",
+    "nomeCurto": "Arnaldo's Lanches",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Lanchonete Clássica",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17875,
+      -23.30518
+    ],
+    "endereco": "Av. Maringá, 430 · Jardim Quebec",
+    "anoMarco": "Clássico da Av. Maringá",
+    "resumo": "Referência dos lanches de chapa em Londrina, conhecido pelo X-Salada bem montado, maionese caseira e memória universitária.",
+    "imperdivel": "X-Salada ou X-Bacon clássico na chapa com a maionese temperada da casa.",
+    "porQueVisitar": "Para entender o gosto popular londrinense fora da bolha gourmet: lanche honesto, rápido e parte da memória estudantil da cidade.",
+    "voceSabia": "Além da unidade da Avenida Maringá, mantém casa tradicional na Avenida Bandeirantes atendendo gerações de universitários.",
+    "dicaPratica": "No salão atende até 22h (delivery segue até 23h45) — encaixe antes das 22h se quiser comer no balcão da Av. Maringá.",
+    "horarios": "Seg a sáb, 17h–22h no salão (delivery até 23h45; fecha dom)",
+    "tempoVisita": "30–45 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "mister-cuca",
+    "nome": "Mister Cuca",
+    "nomeCurto": "Mister Cuca",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Confeitaria Alemã",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16776,
+      -23.30986
+    ],
+    "endereco": "Rua Sergipe, 1524 (esq. Rua Santos) · Centro",
+    "anoMarco": "Tradição em cucas",
+    "resumo": "Confeitaria londrinense especializada em cucas artesanais de inspiração alemã com farofa crocante e recheios generosos.",
+    "imperdivel": "Cuca quentinha de banana com canela, doce de leite ou goiabada para acompanhar café coado.",
+    "porQueVisitar": "Traduz em receita de balcão a herança dos imigrantes alemães no Norte do Paraná e rende excelente lembrança comestível de viagem.",
+    "voceSabia": "A marca nascida no Centro também possui loja no Boulevard Londrina Shopping para quem prefere comprar aos domingos.",
+    "dicaPratica": "Peça uma cuca inteira para levar ao piquenique no Aterro do Lago Igapó ou no Zerão.",
+    "horarios": "Seg a sáb, 9h30–19h (fecha domingo na loja Centro)",
+    "tempoVisita": "20–30 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ]
+  },
+  {
+    "id": "feira-da-lua",
+    "nome": "Feira da Lua (Circuito Noturno)",
+    "nomeCurto": "Feira da Lua",
+    "regiao": "lagos-zerao",
+    "categoria": "sabores",
+    "subtipo": "Feira Gastronômica",
+    "faixaPreco": "$",
+    "curadoria": "patrimonio-publico",
+    "coords": [
+      -51.16382,
+      -23.3219
+    ],
+    "endereco": "Rotatória do Moringão (qua) e bairros da cidade (ter a sáb)",
+    "anoMarco": "Feira tradicional",
+    "destaque": true,
+    "resumo": "Praça de alimentação itinerante a céu aberto que percorre cinco bairros de terça a sábado com pastéis, espetinhos, culinária oriental e doces.",
+    "imperdivel": "Pastel frito na hora com caldo de cana, yakisoba de barraca ou espetinho na brasa em clima de bairro.",
+    "porQueVisitar": "É o programa noturno mais democrático da cidade: reúne famílias, estudantes e feirantes em ambiente descontraído e barato.",
+    "voceSabia": "Cada dia da semana tem endereço fixo: terça no Jd. Quebec e Vila Recreio, quarta no Moringão, quinta na Praça da Rua Grécia, sexta no Armazém da Moda e sábado no Lar Anália Franco.",
+    "dicaPratica": "Leve dinheiro trocado ou Pix e chegue por volta das 18h30 para pegar as mesas antes do pico das 20h.",
+    "horarios": "Ter a sáb, 18h–22h (cada dia em um bairro; qua no Moringão)",
+    "tempoVisita": "1h–1h30",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "noite",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11",
+      "ODS12"
+    ],
+    "seloEspecial": "Rolê Popular"
+  },
+  {
+    "id": "feira-benjamin-constant",
+    "nome": "Feira de Domingo da Benjamin Constant",
+    "nomeCurto": "Feira da Benjamin",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Feira Livre",
+    "faixaPreco": "$",
+    "curadoria": "patrimonio-publico",
+    "coords": [
+      -51.15953,
+      -23.30868
+    ],
+    "endereco": "Rua Benjamin Constant (entre Av. Rio de Janeiro e São Paulo) · Centro",
+    "anoMarco": "Feira tradicional de domingo",
+    "resumo": "Feira livre dominical montada em frente ao Museu Histórico com hortifrúti dos produtores locais, queijos, flores e barracas de pastel.",
+    "imperdivel": "Café da manhã de domingo na rua: pastel de feira gigante, caldo de cana gelado e frutas frescas da região.",
+    "porQueVisitar": "Ocupa o quarteirão histórico da antiga estação ferroviária com movimento autêntico de moradores comprando direto de sitiantes.",
+    "voceSabia": "Londrina mantém dezenas de feiras livres semanais coordenadas pela CMTU, fortalecendo a agricultura familiar dos distritos e cinturão verde.",
+    "dicaPratica": "Chegue entre 8h e 10h para encontrar a maior variedade e aproveitar a sombra antes do calor do meio-dia.",
+    "horarios": "Domingos, 7h–12h",
+    "tempoVisita": "45 min–1h",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ]
+  },
+  {
+    "id": "feira-organica-zerao",
+    "nome": "Feira de Produtos Orgânicos do Zerão",
+    "nomeCurto": "Feira Orgânica Zerão",
+    "regiao": "lagos-zerao",
+    "categoria": "sabores",
+    "subtipo": "Feira Orgânica",
+    "faixaPreco": "$",
+    "curadoria": "patrimonio-publico",
+    "coords": [
+      -51.16465,
+      -23.32396
+    ],
+    "endereco": "Rua Capitão Almir Moreira (junto ao Zerão) · Higienópolis",
+    "anoMarco": "Agricultura orgânica",
+    "resumo": "Feira de sábado dedicada a hortaliças orgânicas certificadas, pães de fermentação natural, mel e produtos da agricultura familiar.",
+    "imperdivel": "Sucos prensados, pães artesanais e hortaliças colhidas na madrugada pelos produtores da região metropolitana.",
+    "porQueVisitar": "Combina perfeitamente com uma caminhada matinal na pista do Zerão e conecta o visitante diretamente aos pequenos produtores.",
+    "voceSabia": "Parte dos expositores integra redes de agroecologia da região de Londrina, promovendo cadeias curtas de consumo sustentável.",
+    "dicaPratica": "Leve ecobag e chegue antes das 10h30, pois os pães e folhas orgânicas costumam esgotar cedo.",
+    "horarios": "Sábados, 8h–12h",
+    "tempoVisita": "30–45 min",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "criancas",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS12",
+      "ODS15"
+    ]
+  },
+  {
+    "id": "the-oak-cafes",
+    "nome": "The Oak — Cafés Especiais",
+    "nomeCurto": "The Oak Cafés",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Café Especial",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16438,
+      -23.31542
+    ],
+    "endereco": "Rua Goiás, 1328 (Loja 2) · Centro",
+    "anoMarco": "Cafeteria autoral",
+    "destaque": true,
+    "resumo": "Cafeteria focada em grãos especiais de alta pontuação, extrações filtradas (V60, Aeropress, Chemex) e espressos calibrados no Centro.",
+    "imperdivel": "Café coado no método V60 com grãos do Norte Pioneiro do Paraná ou espresso acompanhado de bolo caseiro.",
+    "porQueVisitar": "Na antiga Capital Mundial do Café, é um dos endereços mais rigorosos para provar a nova geração de cafés especiais paranaenses.",
+    "voceSabia": "A região do Norte Pioneiro do Paraná, vizinha a Londrina, possui Indicação Geográfica reconhecida nacionalmente para cafés especiais.",
+    "dicaPratica": "Converse com os baristas sobre o perfil sensorial do dia (mais frutado ou achocolatado) — eles indicam o melhor método.",
+    "horarios": "Ter a sáb, 12h–19h20 (fecha seg e dom)",
+    "tempoVisita": "40–60 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "seloEspecial": "Capital do Café"
+  },
+  {
+    "id": "kofi-cafe-chocolate",
+    "nome": "Kofi — Café e Chocolate",
+    "nomeCurto": "Kofi Café",
+    "regiao": "lagos-zerao",
+    "categoria": "sabores",
+    "subtipo": "Café & Chocolate",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.1693,
+      -23.31635
+    ],
+    "endereco": "Rua Paranaguá, 1200 · Centro",
+    "anoMarco": "Cafeteria na Paranaguá",
+    "resumo": "Ponto tranquilo na Rua Paranaguá que combina cafés especiais filtrados, espressos e receitas autorais com chocolate fino.",
+    "imperdivel": "Chocolate quente cremoso ou café coado harmonizado com sobremesas de chocolate da vitrine.",
+    "porQueVisitar": "Excelente pausa de fim de tarde no corredor mais arborizado do Centro antes de a Rua Paranaguá virar circuito noturno.",
+    "voceSabia": "Funciona no turno da tarde e início da noite, atendendo tanto quem sai do trabalho quanto quem busca um encontro tranquilo sem barulho.",
+    "dicaPratica": "Ótima opção para dias chuvosos ou frios em Londrina; fica a poucos metros da Av. Higienópolis.",
+    "horarios": "Seg a sáb, 15h–21h (fecha domingo)",
+    "tempoVisita": "45–60 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "armazem-cafe",
+    "nome": "O Armazém Café",
+    "nomeCurto": "O Armazém Café",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Café Especial",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16659,
+      -23.31056
+    ],
+    "endereco": "Rua Belo Horizonte, 701 · Centro",
+    "anoMarco": "Rota do Café",
+    "resumo": "Cafeteria de casa antiga no Centro ligada à cultura cafeeira local, servindo grãos selecionados, quitutes mineiros e paranaenses.",
+    "imperdivel": "Espresso ou coado de grãos regionais servido com pão de queijo na chapa e bolo do dia.",
+    "porQueVisitar": "Une clima de casa de café tradicional com cuidado de barista, a poucos quarteirões do Calçadão e da Catedral.",
+    "voceSabia": "Frequentemente citado em roteiros da Rota do Café como parada urbana para conhecer grãos torrados na região.",
+    "dicaPratica": "Abre desde as 10h — boa parada no meio da manhã depois de visitar o Museu Histórico e o Museu de Arte.",
+    "horarios": "Seg a sáb, 10h–19h (fecha domingo)",
+    "tempoVisita": "40–60 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ]
+  },
+  {
+    "id": "oh-my-coffee",
+    "nome": "Oh My Coffee",
+    "nomeCurto": "Oh My Coffee",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Cafeteria Urbana",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16239,
+      -23.31221
+    ],
+    "endereco": "Rua Pio XII, 89 · Centro",
+    "anoMarco": "Cafeteria matinal",
+    "resumo": "Cafeteria descolada na Rua Pio XII focada em cafés matinais, bebidas geladas de café e opções rápidas para quem circula pelo Centro.",
+    "imperdivel": "Iced latte ou cappuccino cremoso com cookies e salgados assados na hora.",
+    "porQueVisitar": "Abre cedo (7h30) nos dias úteis — rara cafeteria de café especial pronta para quem começa o roteiro logo pela manhã.",
+    "voceSabia": "Fica bem próxima ao eixo do Calçadão e da Catedral, facilitando encaixar um café antes da abertura dos museus às 9h.",
+    "dicaPratica": "Verifique os horários de fim de semana antes de ir; seu forte é o movimento de segunda a sexta.",
+    "horarios": "Seg a sex, 7h30–17h30 (fechado sáb/dom — confirmar agenda)",
+    "tempoVisita": "25–40 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "nelson-boulangerie",
+    "nome": "Nelson Boulangerie",
+    "nomeCurto": "Nelson Boulangerie",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Padaria Artesanal",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16717,
+      -23.33497
+    ],
+    "endereco": "Av. Madre Leônia Milito, 446 · Bela Suíça",
+    "anoMarco": "Fermentação natural",
+    "destaque": true,
+    "resumo": "Padaria e confeitaria de escola francesa na Bela Suíça, referência em pães de fermentação natural, folhados e viennoiserie.",
+    "imperdivel": "Croissant amanteigado de folhagem crocante, pain au chocolat ou pão rústico de levain.",
+    "porQueVisitar": "Trouxe panificação francesa de fermentação longa para perto do Igapó — vale passar cedo pelo café da manhã enquanto saem os folhados quentes.",
+    "voceSabia": "As fornadas de fermentação longa respeitam horas de maturação controlada, resultando em miolo leve e casca caramelizada.",
+    "dicaPratica": "Os folhados mais procurados saem cedo — chegue pela manhã se quiser escolher a vitrine completa.",
+    "horarios": "Ter, 8h–18h; seg e qua a sáb, 9h–18h (fecha domingo)",
+    "tempoVisita": "40–60 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "chuva",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ]
+  },
+  {
+    "id": "panetteria-palhano",
+    "nome": "Panetteria Palhano",
+    "nomeCurto": "Panetteria Palhano",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Padaria & Café",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17762,
+      -23.33282
+    ],
+    "endereco": "Av. Ayrton Senna da Silva, 740 · Gleba Palhano",
+    "anoMarco": "Ponto da Gleba Palhano",
+    "resumo": "Uma das maiores e mais movimentadas padarias da Zona Sul, com buffet de café da manhã, confeitaria ampla e fácil acesso ao Lago Igapó II.",
+    "imperdivel": "Café da manhã completo após a caminhada no Igapó ou fatia de torta confeitada no fim da tarde.",
+    "porQueVisitar": "Abre às 6h30 de segunda a sábado e também aos domingos de manhã — salva quem acorda cedo para correr na orla do lago.",
+    "voceSabia": "Serve como ponto de encontro matinal de ciclistas e grupos de corrida que treinam na Gleba Palhano.",
+    "dicaPratica": "Aos sábados e domingos de manhã o salão enche entre 8h30 e 10h30; vá um pouco antes para sentar sem espera.",
+    "horarios": "Seg a sáb, 6h30–20h; dom, 7h–13h",
+    "tempoVisita": "40–60 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "pane-puro",
+    "nome": "Pane Puro Padaria Artesanal",
+    "nomeCurto": "Pane Puro",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Padaria Artesanal",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17949,
+      -23.30443
+    ],
+    "endereco": "Rua Foz do Iguaçu, 90 (Loja 2) · Jardim Bancários",
+    "anoMarco": "Padaria de bairro",
+    "resumo": "Padaria artesanal intimista na região Oeste com foco em pães de fermentação natural, sanduíches no pão da casa e café da manhã aos domingos.",
+    "imperdivel": "Pão de fermentação natural na chapa com manteiga ou sanduíche artesanal no ciabatta.",
+    "porQueVisitar": "Uma das poucas padarias artesanais autorais abertas o domingo quase inteiro, perto da região da UEL e Av. Maringá.",
+    "voceSabia": "Instalada na região da Av. Maringá com o Jardim Bancários, atende moradores, corredores do Zerão e quem sobe rumo ao Campus da UEL aos domingos cedo.",
+    "dicaPratica": "Aproveite o domingo de manhã (abre às 8h30) antes de seguir para o Campus da UEL ou Lago Igapó.",
+    "horarios": "Ter a sex, 9h–18h30; sáb, 8h–18h; dom, 8h30–17h (fecha seg)",
+    "tempoVisita": "35–50 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "chuva",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ]
+  },
+  {
+    "id": "matchaice-sorveteria",
+    "nome": "Matchaice Sorveteria Artesanal",
+    "nomeCurto": "Matchaice",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Sorveteria Nipo-Brasileira",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17054,
+      -23.31533
+    ],
+    "endereco": "Av. Juscelino Kubitschek, 1500 (Loja 3) · Quebec / Centro",
+    "anoMarco": "Gelato autoral nikkei",
+    "destaque": true,
+    "resumo": "Sorveteria artesanal com assinatura nipo-brasileira que combina ingredientes como matchá japonês, caramelo de missô e sabores veganos.",
+    "imperdivel": "Bola de sorvete de matchá autêntico combinada com caramelo de missô ou gergelim preto.",
+    "porQueVisitar": "Traduz a herança da colônia japonesa de Londrina em sobremesa contemporânea criativa — impossível confundir com franquia genérica.",
+    "voceSabia": "Mantém sempre opções 100% vegetais e ingredientes sazonais sem aromatizantes artificiais.",
+    "dicaPratica": "Parada perfeita no calor da tarde londrinense; fica no eixo entre o Centro e a região do Lago Igapó.",
+    "horarios": "Ter a sex, 12h–19h; sáb, 12h–20h; dom, 12h–19h30 (fecha seg)",
+    "tempoVisita": "20–35 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "seloEspecial": "Sabor Nikkei"
+  },
+  {
+    "id": "troppo-gelato",
+    "nome": "Troppo Gelato",
+    "nomeCurto": "Troppo Gelato",
+    "regiao": "zona-leste",
+    "categoria": "sabores",
+    "subtipo": "Gelateria Italiana",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.12105,
+      -23.31793
+    ],
+    "endereco": "Rua Leonardo Gomes de Castro, 670 · Jardim Santa Alice",
+    "anoMarco": "Gelato artesanal",
+    "resumo": "Gelateria artesanal da Zona Leste elogiada pela cremosidade de receita italiana, sabores clássicos de castanhas e frutas frescas.",
+    "imperdivel": "Gelato de pistache ou chocolate intenso combinado com sorbet de fruta da estação.",
+    "porQueVisitar": "Expande o mapa doce da cidade para a Zona Leste com produção própria e funcionamento diário até as 22h.",
+    "voceSabia": "Instalada no corredor comercial da Zona Leste, ampliou o roteiro de sobremesas artesanais para fora do eixo tradicional Palhano–Higienópolis.",
+    "dicaPratica": "Nos fins de semana abre já às 11h — ótima sobremesa após o almoço de domingo.",
+    "horarios": "Seg e qua a sex, 14h–22h; ter, 14h–19h; sáb e dom, 11h–22h",
+    "tempoVisita": "25–40 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "kiberama",
+    "nome": "Kiberama",
+    "nomeCurto": "Kiberama",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Culinária Árabe",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15639,
+      -23.31064
+    ],
+    "endereco": "Rua Mato Grosso, 206 · Centro",
+    "anoMarco": "Desde 1965",
+    "destaque": true,
+    "resumo": "Patrimônio afetivo da culinária árabe em Londrina desde 1965, famoso pelas esfihas abertas, quibes, coalhada seca e pratos tradicionais.",
+    "imperdivel": "Quibe cru ou frito, esfiha aberta quentinha, homus, babaganoush e charuto de folha de uva.",
+    "porQueVisitar": "Seis décadas de cozinha sírio-libanesa no mesmo ponto da Rua Mato Grosso — um dos restaurantes mais longevos de Londrina.",
+    "voceSabia": "A comunidade árabe teve papel decisivo no comércio pioneiro do Centro Histórico, e o Kiberama preserva essa memória à mesa desde 1965.",
+    "dicaPratica": "Funciona direto das 9h30 às 22h de segunda a sábado — perfeito tanto para um lanche rápido de esfiha quanto para almoço completo.",
+    "horarios": "Seg a sáb, 9h30–22h (domingo sob consulta)",
+    "tempoVisita": "45 min–1h15",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "seloEspecial": "Desde 1965"
+  },
+  {
+    "id": "momotaro-izakaya",
+    "nome": "Momotaro Izakaya",
+    "nomeCurto": "Momotaro Izakaya",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Izakaya Japonês",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16146,
+      -23.31174
+    ],
+    "endereco": "Rua Professor João Cândido, 324 (rampa superior) · Centro",
+    "anoMarco": "Boteco japonês",
+    "destaque": true,
+    "resumo": "Izakaya autêntico no Centro voltado à cozinha quente e petiscos de boteco japonês para compartilhar, muito além do rodízio padrão.",
+    "imperdivel": "Guioza na chapa, karaage crocante, espetinhos yakitori, lámens e saquês selecionados.",
+    "porQueVisitar": "Mostra o lado mais verdadeiro da herança nipônica de Londrina, em ambiente intimista que remete às tavernas de Tóquio.",
+    "voceSabia": "Londrina abriga uma das maiores comunidades nipo-brasileiras do Brasil, permitindo acesso a insumos e receitas pouco comuns fora de São Paulo.",
+    "dicaPratica": "No almoço de terça a sexta serve executivos japoneses ótimos; à noite, vá em dupla ou grupo para dividir vários pratinhos.",
+    "horarios": "Ter a sex, 11h30–14h30 e 18h–23h; sáb e dom, a partir das 18h (fecha seg)",
+    "tempoVisita": "1h–1h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "seloEspecial": "Izakaya Autêntico"
+  },
+  {
+    "id": "kyodai-japonesa",
+    "nome": "Kyodai Cozinha Japonesa",
+    "nomeCurto": "Kyodai Japonesa",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Culinária Japonesa",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17849,
+      -23.30055
+    ],
+    "endereco": "Rua Gustavo Barroso, 168 · Jardim Shangri-Lá",
+    "anoMarco": "Tradição no Shangri-Lá",
+    "resumo": "Casa japonesa tradicional no bairro Shangri-Lá — reduto histórico nikkei — com foco em receitas clássicas e preparo cuidadoso.",
+    "imperdivel": "Combinados de sashimis frescos e pratos quentes clássicos da cozinha japonesa familiar.",
+    "porQueVisitar": "Jantar ali mostra a cozinha japonesa familiar do Jardim Shangri-Lá fora dos modismos de rodízio.",
+    "voceSabia": "Fica a poucos metros do Mercado Municipal do Shangri-Lá, outro símbolo da história agrícola e nipônica da cidade.",
+    "dicaPratica": "Atende no jantar a partir das 18h30; vale ligar ou reservar em sextas e sábados.",
+    "horarios": "Ter a dom, a partir das 18h30 (confirmar feriados; fecha seg)",
+    "tempoVisita": "1h–1h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "kozan-sushi",
+    "nome": "Kozan Sushi",
+    "nomeCurto": "Kozan Sushi",
+    "regiao": "lagos-zerao",
+    "categoria": "sabores",
+    "subtipo": "Culinária Japonesa",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16759,
+      -23.33229
+    ],
+    "endereco": "Av. Higienópolis, 2529 · Higienópolis",
+    "anoMarco": "Sushi em Higienópolis",
+    "resumo": "Restaurante japonês consolidado no alto da Avenida Higienópolis, conhecido pela sequência completa de sushis, sashimis e pratos contemporâneos.",
+    "imperdivel": "Sequência japonesa completa com cortes frescos de salmão, atum e entradas quentes.",
+    "porQueVisitar": "Fica em ponto nobre a poucos minutos do Lago Igapó, unindo salão confortável e execução regular para jantares especiais.",
+    "voceSabia": "A Avenida Higienópolis concentra alguns dos endereços gastronômicos mais tradicionais da cidade desde a década de 1980.",
+    "dicaPratica": "Chegue cedo às sextas e sábados ou faça reserva antecipada.",
+    "horarios": "Seg a dom, 18h30–23h (confirmar almoço de fim de semana)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "koi-premium",
+    "nome": "Koi Premium — Cozinha Japonesa",
+    "nomeCurto": "Koi Premium",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Japonês Contemporâneo",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.19182,
+      -23.34554
+    ],
+    "endereco": "Rua Rubens Carlos de Jesus, 300 · Gleba Palhano (Palhano 2)",
+    "anoMarco": "Japonês na Palhano",
+    "resumo": "Endereço refinado de cozinha japonesa contemporânea na Gleba Palhano, focado em cortes selecionados e apresentação cuidadosa.",
+    "imperdivel": "Combinados autorais do sushiman, carpaccios de peixe branco e pratos quentes japoneses.",
+    "porQueVisitar": "Boa escolha para quem está hospedado na Zona Sul ou jantando na Gleba Palhano e quer padrão mais sofisticado.",
+    "voceSabia": "A Rua Rubens Carlos de Jesus, no Palhano 2, concentra alguns dos endereços de cozinha contemporânea mais procurados da Zona Sul de Londrina.",
+    "dicaPratica": "Fecha aos domingos — encaixe de segunda a sábado no turno da noite.",
+    "horarios": "Seg a qui, 18h–22h30; sex e sáb, 18h–23h (fecha domingo)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "barolo-trattoria",
+    "nome": "Barolo Trattoria",
+    "nomeCurto": "Barolo Trattoria",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Trattoria Italiana",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16626,
+      -23.31647
+    ],
+    "endereco": "Rua Espírito Santo, 1450 · Centro / Higienópolis",
+    "anoMarco": "Referência italiana",
+    "destaque": true,
+    "resumo": "Uma das trattorias mais bem avaliadas de Londrina, celebrada pelas massas artesanais em porções generosas, carnes e carta de vinhos.",
+    "imperdivel": "Massas artesanais recheadas com molho de nata ou funghi e mignon à parmegiana para compartilhar.",
+    "porQueVisitar": "Clássico para almoços de domingo em família e jantares românticos, com serviço atento e salão elegante.",
+    "voceSabia": "Os pratos principais costumam servir muito bem duas pessoas — ótima relação entre fartura e padrão de cozinha.",
+    "dicaPratica": "Abre todos os dias no jantar e de terça a domingo no almoço; reserve para almoço de domingo.",
+    "horarios": "Seg, 18h40–0h; ter a sáb, 11h40–14h40/15h30 e 18h40–0h; dom, 11h40–15h30 e 18h40–22h",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "seloEspecial": "Clássico Italiano"
+  },
+  {
+    "id": "la-gondola",
+    "nome": "La Gondola Trattoria",
+    "nomeCurto": "La Gondola",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Trattoria Italiana",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17288,
+      -23.33258
+    ],
+    "endereco": "Rua Caracas, 322 · Santa Rosa",
+    "anoMarco": "Trattoria premiada",
+    "resumo": "Trattoria familiar comandada por irmãos com vivência na Itália, frequentemente premiada pela consistência de suas massas frescas e molhos clássicos.",
+    "imperdivel": "Fettuccine ou nhoque artesanal de receita italiana clássica acompanhado de vinho tinto.",
+    "porQueVisitar": "Clima intimista de cantina verdadeira no bairro Santa Rosa, longe do agito de shopping e muito querido pelos moradores.",
+    "voceSabia": "Costuma figurar entre os destaques londrinenses de premiações gastronômicas do Paraná como o Bom Gourmet.",
+    "dicaPratica": "Funciona no jantar de terça a sábado e abre exclusivamente para o almoço aos domingos (11h30–15h30).",
+    "horarios": "Ter a sáb, 18h30–23h/23h30; dom, 11h30–15h30 (fecha seg)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "ermetto-cozinha",
+    "nome": "Ermetto — Cozinha de Ingredientes",
+    "nomeCurto": "Ermetto Cozinha",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Cozinha Autoral",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.19198,
+      -23.34562
+    ],
+    "endereco": "Rua Rubens Carlos de Jesus, 300 (Sala 22) · Palhano 2",
+    "anoMarco": "Alta gastronomia autoral",
+    "destaque": true,
+    "resumo": "Restaurante autoral premiado cujo nome homenageia o multi-instrumentista Hermeto Pascoal, unindo ingredientes brasileiros a técnicas europeias.",
+    "imperdivel": "Menu sazonal de ingredientes frescos — entradas autorais, massas artesanais e cortes preparados no ponto exato.",
+    "porQueVisitar": "Representa a vanguarda da nova gastronomia paranaense fora de Curitiba, reconhecido em prêmios como o Bom Gourmet.",
+    "voceSabia": "O cardápio muda conforme a safra e a disponibilidade de pequenos produtores, priorizando frescor e criatividade.",
+    "dicaPratica": "Faça reserva para o jantar de sexta ou sábado; também oferece almoço excelente de terça a sábado.",
+    "horarios": "Ter a sex, 12h–14h30 e 18h–23h; sáb, 12h–15h30 e 18h–23h (fecha dom e seg)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "seloEspecial": "Destaque Bom Gourmet"
+  },
+  {
+    "id": "bangkok-garden",
+    "nome": "Bangkok Garden",
+    "nomeCurto": "Bangkok Garden",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Culinária Tailandesa",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15746,
+      -23.32006
+    ],
+    "endereco": "Rua Senador Souza Naves, 861 · Centro / Jd. Londrilar",
+    "anoMarco": "Certificado Thai Select",
+    "destaque": true,
+    "resumo": "Restaurante tailandês certificado pelo Governo da Tailândia em Londrina, famoso pelo Pad Thai, curries aromáticos e coquetelaria autoral.",
+    "imperdivel": "Pad Thai tradicional, curry verde ou vermelho com arroz jasmim e drinks com especiarias asiáticas.",
+    "porQueVisitar": "Cozinha tailandesa certificada pelo selo Thai Select em casa com jardim interno e mesas de madeira no Jardim Londrilar, perto da Av. JK.",
+    "voceSabia": "Recebeu o selo oficial Thai Select, concedido pelo Ministério do Comércio da Tailândia a restaurantes que preservam técnicas e insumos originais.",
+    "dicaPratica": "Você pode escolher o nível de picância de cada prato; abre apenas no jantar de terça a domingo.",
+    "horarios": "Ter a qui, 18h–0h30; sex e sáb, 18h–1h; dom, 18h–0h (fecha seg)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "seloEspecial": "Selo Thai Select"
+  },
+  {
+    "id": "galpao-nelore",
+    "nome": "Galpão Nelore Churrascaria",
+    "nomeCurto": "Galpão Nelore",
+    "regiao": "lagos-zerao",
+    "categoria": "sabores",
+    "subtipo": "Churrascaria Clássica",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.1653,
+      -23.31787
+    ],
+    "endereco": "Av. Higienópolis, 891 · Centro",
+    "anoMarco": "Desde 1988",
+    "resumo": "Churrascaria tradicionalíssima na Av. Higienópolis desde 1988, unindo rodízio de cortes nobres na brasa, buffet variado e sushibar.",
+    "imperdivel": "Picanha, costela fogo de chão e cortes selecionados acompanhados do buffet completo.",
+    "porQueVisitar": "Símbolo da cultura pecuária e da hospitalidade de negócios de Londrina há quase quatro décadas.",
+    "voceSabia": "O nome homenageia a raça Nelore, peça central na história da pecuária do Norte do Paraná e da ExpoLondrina.",
+    "dicaPratica": "No domingo e na segunda abre apenas para o almoço; de terça a sábado funciona no almoço e jantar.",
+    "horarios": "Seg e dom, 11h30–14h30/15h; ter a sáb, 11h30–14h30/15h e 18h30–22h30/23h",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "o-casarao",
+    "nome": "Restaurante O Casarão",
+    "nomeCurto": "O Casarão",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Restaurante Tradicional",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17778,
+      -23.30951
+    ],
+    "endereco": "Av. Maringá, 899 · Jardim Quebec / Vitória",
+    "anoMarco": "Mais de 50 anos",
+    "resumo": "Ponto de encontro de famílias londrinenses há mais de meio século na Avenida Maringá, servindo carnes, massas clássicas, peixes e pizzas.",
+    "imperdivel": "Pratos clássicos à la carte de filé, peixe ou massas para compartilhar em família.",
+    "porQueVisitar": "Carrega a memória afetiva dos almoços de domingo em Londrina, com salão amplo e cardápio que agrada todas as idades.",
+    "voceSabia": "Acompanhou o crescimento da Avenida Maringá desde quando a via ligava o Centro aos novos bairros da Zona Oeste.",
+    "dicaPratica": "Ideal para grupos grandes e famílias com crianças; domingo e segunda abre apenas para almoço.",
+    "horarios": "Seg e dom, 11h30–15h; ter a sáb, 11h30–15h e 18h–23h",
+    "tempoVisita": "1h15–1h45",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "churrascaria-limozini",
+    "nome": "Churrascaria Limozini",
+    "nomeCurto": "Churrascaria Limozini",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Churrascaria",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.18371,
+      -23.30065
+    ],
+    "endereco": "Av. Tiradentes, 1100 · Jardim Shangri-Lá",
+    "anoMarco": "Churrasco tradicional",
+    "resumo": "Churrascaria tradicional na Avenida Tiradentes muito recomendada pelos moradores pelo rodízio farto e ótimo custo-benefício.",
+    "imperdivel": "Rodízio de carnes na brasa com buffet de saladas, pratos quentes e sobremesas caseiras.",
+    "porQueVisitar": "Opção certeira e sem afetação para quem chega pela PR-445 / Av. Tiradentes ou visita a região do Parque Ney Braga.",
+    "voceSabia": "A Avenida Tiradentes é historicamente o principal corredor rodoviário de entrada oeste de Londrina.",
+    "dicaPratica": "Fácil estacionamento; excelente parada de almoço em dias de ExpoLondrina.",
+    "horarios": "Todos os dias, almoço (11h30–14h30) e jantar (confirmar domingo à noite)",
+    "tempoVisita": "1h15–1h45",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "emporio-araca",
+    "nome": "Empório Araçá",
+    "nomeCurto": "Empório Araçá",
+    "regiao": "zona-leste",
+    "categoria": "sabores",
+    "subtipo": "Almoço & Cozinha Brasileira",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.14508,
+      -23.32101
+    ],
+    "endereco": "Av. Santos Dumont, 839 · Boa Vista",
+    "anoMarco": "Cozinha brasileira",
+    "resumo": "Restaurante de cozinha brasileira e caipira no bairro Boa Vista (Av. Santos Dumont), com pratos de panela, tempero de fazenda e cardápio sazonal.",
+    "imperdivel": "Almoço caseiro variado com pratos brasileiros bem temperados e sobremesas tradicionais.",
+    "porQueVisitar": "Mostra a culinária interiorana e brasileira preparada em fogo lento, com pratos generosos de almoço no eixo da Av. Santos Dumont, perto do Aeroporto.",
+    "voceSabia": "A Avenida Santos Dumont virou um pequeno corredor gastronômico próprio da Zona Leste, reunindo restaurantes e choperias.",
+    "dicaPratica": "Fica bem perto do Aeroporto de Londrina — ótimo primeiro almoço para quem acabou de desembarcar.",
+    "horarios": "Ter a dom, a partir das 11h (almoço; fecha segunda)",
+    "tempoVisita": "1h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "conde-prime-burger",
+    "nome": "Conde Prime Burger",
+    "nomeCurto": "Conde Prime Burger",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Hamburgueria Artesanal",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16792,
+      -23.30951
+    ],
+    "endereco": "Rua Santos, 411 · Centro",
+    "anoMarco": "Pão assado na hora",
+    "resumo": "Hamburgueria artesanal no Centro conhecida pelos pães assados de hora em hora e pelo cardápio temático inspirado em cozinhas do mundo.",
+    "imperdivel": "Burgers do menu Conde Nações no pão fresco assado no local, acompanhados de batatas rústicas.",
+    "porQueVisitar": "Uma das hamburguerias mais bem avaliadas de Londrina, com localização prática no Centro e atendimento até as 23h.",
+    "voceSabia": "A produção própria de pães ao longo da noite garante textura macia que aguenta bem molhos e carnes suculentas.",
+    "dicaPratica": "Boa opção para jantar informal de terça a domingo; fecha às segundas.",
+    "horarios": "Ter a dom, 18h30–23h (fecha segunda)",
+    "tempoVisita": "1h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "maneco-sanduicheria",
+    "nome": "Maneco Sanduicheria",
+    "nomeCurto": "Maneco Sanduicheria",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Hamburgueria Retrô",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17287,
+      -23.33466
+    ],
+    "endereco": "Av. Madre Leônia Milito, 1046 · Bela Suíça",
+    "anoMarco": "Clima anos 50/60",
+    "resumo": "Hamburgueria com ambientação retrô dos anos 1950/60 na Bela Suíça, famosa pelos sanduíches de carne Angus, milk-shakes e porções.",
+    "imperdivel": "Burger de Angus no pão brioche acompanhado de milk-shake cremoso ou batata frita temperada.",
+    "porQueVisitar": "Ambiente divertido para famílias, casais e grupos de amigos na região do Lago Igapó e Gleba Palhano.",
+    "voceSabia": "Fica no eixo da Bela Suíça / Madre Leônia Milito, virando parada natural de quem encerra o passeio de fim de tarde no Lago Igapó II.",
+    "dicaPratica": "Combine com um pôr do sol no Lago Igapó II e siga direto para o jantar às 18h.",
+    "horarios": "Ter a dom, 18h–23h (fecha segunda)",
+    "tempoVisita": "1h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "gracco-burger",
+    "nome": "Gracco Burger",
+    "nomeCurto": "Gracco Burger",
+    "regiao": "zona-sul",
+    "categoria": "sabores",
+    "subtipo": "Smash & Angus Burger",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17119,
+      -23.33236
+    ],
+    "endereco": "Rua Caracas, 133 · Santa Rosa",
+    "anoMarco": "Estilo industrial",
+    "resumo": "Hamburgueria moderna no bairro Santa Rosa focada em smash burgers crocantes, blends Angus e ambiente industrial descontraído.",
+    "imperdivel": "Smash burger duplo com queijo cheddar derretido, picles da casa e fritas crocantes.",
+    "porQueVisitar": "Referência da cena de smash burgers em Londrina, na arborizada Rua Caracas, no bairro Santa Rosa.",
+    "voceSabia": "A Rua Caracas no Santa Rosa formou um pequeno enclave gastronômico tranquilo próximo à Av. Madre Leônia Milito.",
+    "dicaPratica": "Abre diariamente no início da noite; ótima opção de domingo sem complicação.",
+    "horarios": "Todos os dias, 18h–22h30/23h",
+    "tempoVisita": "50 min–1h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "chopao-pizzaria",
+    "nome": "Restaurante e Pizzaria Choppão",
+    "nomeCurto": "Pizzaria Choppão",
+    "regiao": "centro-historico",
+    "categoria": "sabores",
+    "subtipo": "Pizzaria Tradicional",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16841,
+      -23.3052
+    ],
+    "endereco": "Rua Quintino Bocaiúva, 780 · Centro",
+    "anoMarco": "Pizzaria clássica",
+    "resumo": "Restaurante e pizzaria tradicional do Centro, famoso pelo rodízio variado de pizzas salgadas e doces e pelas mesas grandes de confraternização.",
+    "imperdivel": "Rodízio noturno de pizzas de massa fina ou à la carte com chopp gelado.",
+    "porQueVisitar": "Clássico descomplicado para reunir grupos, famílias ou equipes em viagem a Londrina sem estourar o orçamento.",
+    "voceSabia": "Faz parte da memória boêmia e familiar de décadas na região central de Londrina.",
+    "dicaPratica": "Funciona de terça a domingo no jantar; chegue antes das 20h nos sábados para evitar fila.",
+    "horarios": "Ter a dom, 18h30–22h30 (fecha segunda)",
+    "tempoVisita": "1h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "assados-shangrila",
+    "nome": "Assados Shangri-Lá",
+    "nomeCurto": "Assados Shangri-Lá",
+    "regiao": "oeste-uel",
+    "categoria": "sabores",
+    "subtipo": "Comida di Buteco & Assados",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17895,
+      -23.30076
+    ],
+    "endereco": "Rua Gustavo Barroso, 206 · Jardim Shangri-Lá A",
+    "anoMarco": "Destaque Comida di Buteco",
+    "resumo": "Tradicional casa de carnes assadas e petiscos de fim de semana no Jardim Shangri-Lá A, nome frequente no circuito Comida di Buteco.",
+    "imperdivel": "Costela, frango assado suculento e petiscos de balcão para levar ou beliscar na manhã de fim de semana.",
+    "porQueVisitar": "Fica a poucos metros da Av. Tiradentes e do Mercado Shangri-Lá, mantendo o tempero de assado de sábado e domingo que marca a mesa londrinense.",
+    "voceSabia": "Londrina participa ativamente do festival nacional Comida di Buteco, revelando bares e cozinhas de bairro de toda a cidade.",
+    "dicaPratica": "Abre apenas aos sábados (9h–14h) e domingos (9h–13h) — chegue cedo porque os assados acabam rápido.",
+    "horarios": "Sáb, 9h–14h; dom, 9h–13h (fecha seg a sex)",
+    "tempoVisita": "30–45 min",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "seloEspecial": "Comida di Buteco"
+  },
+  {
+    "id": "bar-valentino",
+    "nome": "Bar Valentino",
+    "nomeCurto": "Bar Valentino",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Bar Cultural & Música ao Vivo",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.18058,
+      -23.32119
+    ],
+    "endereco": "Rua Prefeito Faria Lima, 486 · Jardim Presidente",
+    "anoMarco": "Desde 1979",
+    "destaque": true,
+    "resumo": "O reduto boêmio e cultural mais antigo de Londrina desde 1979: casa de madeira histórica, cartazes de cinema nas paredes, shows ao vivo e massas clássicas.",
+    "imperdivel": "Espaguete Bolopanna, sanduíches batizados com estrelas do cinema clássico e programação de jazz, blues, rock ou MPB.",
+    "porQueVisitar": "Não existe roteiro noturno de Londrina sem o Valentino — palco de gerações de músicos, cineastas, professores e boêmios da cidade.",
+    "voceSabia": "A casa de madeira de peroba-rosa foi preservada e transferida para a Faria Lima, mantendo viva a atmosfera cinéfila que batizou o bar em homenagem ao ator Rodolfo Valentino.",
+    "dicaPratica": "Consulte a agenda de shows da semana; sextas e sábados a pista e o palco seguem até a madrugada.",
+    "horarios": "Ter a qui e dom, 19h–0h; sex e sáb, 19h–3h (fecha segunda)",
+    "tempoVisita": "2h–3h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "linkOficial": "https://www.barvalentino.com.br/",
+    "seloEspecial": "Patrimônio Boêmio (1979)",
+    "fotoPrincipal": "bar-valentino-2026-truss"
+  },
+  {
+    "id": "bar-brasil-1941",
+    "nome": "Bar Brasil 1941",
+    "nomeCurto": "Bar Brasil 1941",
+    "regiao": "centro-historico",
+    "categoria": "boemia",
+    "subtipo": "Boteco Raiz",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.1643,
+      -23.31352
+    ],
+    "endereco": "Rua Prefeito Hugo Cabral, 757 · Centro",
+    "anoMarco": "Boteco tradicional",
+    "destaque": true,
+    "resumo": "Um dos botecos mais autênticos do Centro Histórico, com mesas descontraídas, cerveja de garrafa bem gelada e porções clássicas.",
+    "imperdivel": "Cerveja de garrafa trincando com porções de boteco raiz e samba/MPB no ambiente.",
+    "porQueVisitar": "Ponto certo para começar a noite no Centro em clima genuinamente londrinense, frequentado por moradores de todas as idades.",
+    "voceSabia": "A Rua Prefeito Hugo Cabral guarda alguns dos trechos mais tradicionais da vida comercial e boêmia do quadrilátero central.",
+    "dicaPratica": "Aos domingos abre mais cedo (16h) — excelente pedida para esticar a tarde.",
+    "horarios": "Ter a sáb, 17h20–0h; dom, 16h–22h (fecha segunda)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ]
+  },
+  {
+    "id": "bar-do-tomio",
+    "nome": "Bar do Tomio",
+    "nomeCurto": "Bar do Tomio",
+    "regiao": "zona-leste",
+    "categoria": "boemia",
+    "subtipo": "Boteco de Bairro",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15032,
+      -23.32515
+    ],
+    "endereco": "Rua Venezuela, 490 · Vila Brasil",
+    "anoMarco": "Clássico da Vila Brasil",
+    "resumo": "Boteco raiz da Vila Brasil conhecido pelo atendimento de balcão, petiscos bem servidos e cerveja trincando.",
+    "imperdivel": "Petiscos tradicionais de balcão, cerveja gelada e conversa sem pressa com o público local.",
+    "porQueVisitar": "Mostra a rotina verdadeira dos botecos de bairro da Vila Brasil, fora dos grandes polos comerciais.",
+    "voceSabia": "A Vila Brasil abriga também espaços culturais independentes como a Casa da Vila e a Alma Brasil, formando um bairro cheio de personalidade.",
+    "dicaPratica": "Não abre aos domingos — encaixe no happy hour de segunda a sábado a partir das 17h.",
+    "horarios": "Seg a sáb, 16h30–23h (fecha domingo)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "gelobel-higienopolis",
+    "nome": "Gelobel",
+    "nomeCurto": "Gelobel",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Choperia & Petiscos",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16762,
+      -23.33115
+    ],
+    "endereco": "Av. Higienópolis, 2405 · Higienópolis",
+    "anoMarco": "Clássico de Londrina",
+    "destaque": true,
+    "resumo": "Marca sinônimo de happy hour em Londrina: cerveja sempre no ponto gelado, porções fartas e o célebre frango a passarinho.",
+    "imperdivel": "Frango a passarinho crocante, tilápia ou porção de mignon na chapa com cerveja ou chope gelado.",
+    "porQueVisitar": "Se você perguntar a um morador onde comer petisco clássico com turma grande, o Gelobel quase sempre abre a lista.",
+    "voceSabia": "Nascida em Londrina, a marca se multiplicou pela cidade (incluindo unidades na Duque de Caxias, Boulevard e Catuaí) virando referência pé-vermelha.",
+    "dicaPratica": "Também serve almoço executivo de segunda a domingo; à noite, o salão ferve no happy hour.",
+    "horarios": "Seg a sáb, 11h–15h e 17h–0h; dom, 11h–15h (unidades de shopping abrem domingo à noite)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "linkOficial": "https://www.gelobel.com.br/"
+  },
+  {
+    "id": "maximo-villa",
+    "nome": "Maximo Villa",
+    "nomeCurto": "Maximo Villa",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Bar & Música ao Vivo",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16919,
+      -23.31393
+    ],
+    "endereco": "Rua Paranaguá, 933 · Centro Histórico",
+    "anoMarco": "Clássico da Paranaguá",
+    "resumo": "Um dos bares mais animados da Rua Paranaguá, conhecido pelo happy hour prolongado, mesas movimentadas e música ao vivo.",
+    "imperdivel": "Chope gelado no happy hour, drinks da casa e porções para dividir com música ao vivo.",
+    "porQueVisitar": "Bom ponto para entrar no clima de happy hour e mesas na calçada da Rua Paranaguá com chope gelado e cozinha de bar.",
+    "voceSabia": "O trecho entre os números 900 e 1250 da Rua Paranaguá concentra cafés, bares e choperias a poucos passos uns dos outros.",
+    "dicaPratica": "Chegue entre 18h e 19h30 para garantir mesa na área externa nos dias de clima ameno.",
+    "horarios": "Ter a qui e dom, 17h30–23h; sex e sáb, 17h30–0h (fecha segunda)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "chopp-club-bar",
+    "nome": "Chopp Club Bar",
+    "nomeCurto": "Chopp Club Bar",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Boteco & Chope",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16927,
+      -23.31413
+    ],
+    "endereco": "Rua Paranaguá, 962 · Centro",
+    "anoMarco": "Boemia na Paranaguá",
+    "resumo": "Boteco descontraído na Rua Paranaguá elogiado pelo bolinho de costela, drinks refrescantes e chopp bem tirado.",
+    "imperdivel": "Bolinho de costela desfiada acompanhado de chope pilsen ou caipirinha.",
+    "porQueVisitar": "Fica quase em frente ao Maximo Villa, facilitando fazer um circuito a pé pela Rua Paranaguá numa mesma noite.",
+    "voceSabia": "A Rua Paranaguá ganhou fama boêmia pela mistura de sobrados antigos, árvores altas e público universitário e adulto.",
+    "dicaPratica": "Abre às 19h de segunda a sábado — ótima opção inclusive nas noites de segunda-feira, quando outros bares fecham.",
+    "horarios": "Seg a qui, 19h–23h/0h; sex e sáb, 19h–1h (fecha domingo)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "amadeus-bierhaus",
+    "nome": "Amadeus Bierhaus",
+    "nomeCurto": "Amadeus Bierhaus",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Cervejaria Artesanal",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16924,
+      -23.31673
+    ],
+    "endereco": "Rua Paranaguá, 1238 · Centro",
+    "anoMarco": "Cerveja artesanal local",
+    "destaque": true,
+    "resumo": "Casa da cervejaria artesanal londrinense Amadeus na Rua Paranaguá, com torneiras de chopes premiados e pratos para harmonizar.",
+    "imperdivel": "Régua de degustação dos chopes artesanais da casa (IPA, Weiss, Pilsen ou Stout) com petiscos alemães.",
+    "porQueVisitar": "Apresenta a força da cena cervejeira artesanal de Londrina em sobrado de madeira na parte mais movimentada da Rua Paranaguá.",
+    "voceSabia": "A cervejaria também opera ponto no Mercado Shangri-Lá, levando cervejas artesanais locais para o público diurno de fim de semana.",
+    "dicaPratica": "Peça orientação no balcão para montar uma degustação do estilo mais leve ao mais lupulado.",
+    "horarios": "Ter a qui e dom, 17h–22h30; sex e sáb, 17h–0h30 (fecha segunda)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12"
+    ],
+    "seloEspecial": "Cervejaria Local"
+  },
+  {
+    "id": "the-saint-pub",
+    "nome": "The Saint Pub",
+    "nomeCurto": "The Saint Pub",
+    "regiao": "centro-historico",
+    "categoria": "boemia",
+    "subtipo": "Pub & Rock",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.16156,
+      -23.3167
+    ],
+    "endereco": "Rua Professor João Cândido, 868 · Centro",
+    "anoMarco": "Pub londrinense",
+    "resumo": "Pub aconchegante de tijolos aparentes no Centro com carta de chopes, coquetéis, burgers artesanais e trilha sonora de rock.",
+    "imperdivel": "Chope artesanal ou pint acompanhado de hambúrguer da casa em clima de pub britânico.",
+    "porQueVisitar": "Conversa direto com o apelido de \"Pequena Londres\" e fica aberto até as 2h nas noites de sexta e sábado.",
+    "voceSabia": "Aos sábados abre já às 11h, sendo excelente opção de almoço com chope no Centro.",
+    "dicaPratica": "No domingo funciona das 15h30 à meia-noite — ótimo plano de fim de tarde.",
+    "horarios": "Qua e qui, 17h–1h; sex, 17h–2h; sáb, 11h–2h; dom, 15h30–0h (fecha seg e ter)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "lupulus-choperia",
+    "nome": "Lupulus Choperia",
+    "nomeCurto": "Lupulus Choperia",
+    "regiao": "zona-leste",
+    "categoria": "boemia",
+    "subtipo": "Choperia Artesanal",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.14582,
+      -23.32093
+    ],
+    "endereco": "Av. Santos Dumont, 790 · Boa Vista / Aeroporto",
+    "anoMarco": "Chopes na Zona Leste",
+    "resumo": "Choperia descontraída na Av. Santos Dumont com boa seleção rotativa de chopes artesanais e clima de happy hour de bairro.",
+    "imperdivel": "Chopes artesanais rotativos na torneira acompanhados de porções de boteco.",
+    "porQueVisitar": "Traz uma ótima opção cervejeira para a Zona Leste, pertinho do Aeroporto e da Praça Nishinomiya.",
+    "voceSabia": "A Av. Santos Dumont, no eixo entre o Aeroporto e a Praça Nishinomiya, ganhou nos últimos anos bares e restaurantes de bairro que evitam o trânsito do centro expandido.",
+    "dicaPratica": "Funciona de segunda a sábado a partir do fim da tarde (fecha aos domingos).",
+    "horarios": "Seg a sáb, 17h30–0h (fecha domingo)",
+    "tempoVisita": "1h30–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "growlers-club",
+    "nome": "Growlers Club (Mercadão da Prochet)",
+    "nomeCurto": "Growlers Club",
+    "regiao": "zona-sul",
+    "categoria": "boemia",
+    "subtipo": "Taproom Autosserviço",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15722,
+      -23.34085
+    ],
+    "endereco": "Av. Harry Prochet, 305 (Box 14, Mercadão da Prochet) · São Jorge",
+    "anoMarco": "Autosserviço de chopes",
+    "resumo": "Taproom moderno dentro do Mercadão da Prochet onde você carrega um cartão e se serve diretamente nas torneiras de cervejas artesanais.",
+    "imperdivel": "Experimentar pequenas doses de 3 ou 4 estilos diferentes nas torneiras de autosserviço e harmonizar com os boxes do Mercadão.",
+    "porQueVisitar": "Perfeito para quem gosta de provar vários estilos sem precisar pedir um pint inteiro de cada cerveja.",
+    "voceSabia": "Você paga exatamente pelos mililitros servidos e também pode encher growlers para levar cerveja fresca para casa.",
+    "dicaPratica": "Aos sábados funciona direto das 10h às 22h — ótimo esquenta seguro e coberto em dias de chuva.",
+    "horarios": "Ter a sex, 14h–22h; sáb, 10h–22h; dom, 10h–14h (fecha segunda)",
+    "tempoVisita": "1h–1h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "agrobar-londrina",
+    "nome": "AgroBar",
+    "nomeCurto": "AgroBar",
+    "regiao": "oeste-uel",
+    "categoria": "boemia",
+    "subtipo": "Boteco Moderno",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.1771,
+      -23.31422
+    ],
+    "endereco": "Av. Maringá, 1449 · Vitória",
+    "anoMarco": "Boteco contemporâneo",
+    "resumo": "Boteco animado na Avenida Maringá que mistura raízes do interior com petiscos caprichados, feijoada aos sábados e drinks criativos.",
+    "imperdivel": "Feijoada de sábado a partir das 11h30 ou petiscos de boteco com drinks no happy hour.",
+    "porQueVisitar": "Virou um dos pontos mais disputados da Av. Maringá de sexta a domingo, com mesas externas, petiscos e sertanejo/pagode ao vivo.",
+    "voceSabia": "Destacou-se rapidamente no circuito gastronômico londrinense pela combinação de atmosfera informal e cozinha bem executada.",
+    "dicaPratica": "No sábado chega a lotar no horário da feijoada — garanta mesa cedo ou vá no fim de tarde de domingo.",
+    "horarios": "Ter a qui, 18h–0h; sex, 17h–0h; sáb, 11h30–0h; dom, 16h–0h (fecha seg)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "bar-do-paulista",
+    "nome": "Bar do Paulista",
+    "nomeCurto": "Bar do Paulista",
+    "regiao": "centro-historico",
+    "categoria": "boemia",
+    "subtipo": "Boteco Comida di Buteco",
+    "faixaPreco": "$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.15994,
+      -23.32189
+    ],
+    "endereco": "Rua Jorge Velho, 221 · Vila Larsen 1",
+    "anoMarco": "Circuito Comida di Buteco",
+    "resumo": "Boteco raiz tradicional e nome conhecido do Comida di Buteco em Londrina, servido de petiscos fartos e ambiente familiar de bairro.",
+    "imperdivel": "Petiscos autorais de boteco participantes do Comida di Buteco acompanhados de cerveja gelada.",
+    "porQueVisitar": "Verdadeiro boteco pé-vermelho fora da rota turística óbvia, funcionando desde a manhã até a noite de segunda a sábado.",
+    "voceSabia": "O concurso Comida di Buteco colocou diversos bares de bairro de Londrina no radar nacional da gastronomia popular.",
+    "dicaPratica": "Sábados atende das 10h às 19h — excelente opção para aquele boteco diurno de sábado.",
+    "horarios": "Seg a sex, 10h–22h; sáb, 10h–19h (fecha domingo)",
+    "tempoVisita": "1h–2h",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "seloEspecial": "Comida di Buteco"
+  },
+  {
+    "id": "boussole-rooftop",
+    "nome": "Boussolé Rooftop",
+    "nomeCurto": "Boussolé Rooftop",
+    "regiao": "lagos-zerao",
+    "categoria": "boemia",
+    "subtipo": "Rooftop & Gastronomia",
+    "faixaPreco": "$$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17627,
+      -23.32202
+    ],
+    "endereco": "Av. Maringá, 2247 · Vitória",
+    "anoMarco": "Gastrobar panorâmico",
+    "destaque": true,
+    "resumo": "Gastrobar e rooftop contemporâneo no alto da Avenida Maringá, procurado por drinks autorais, cozinha moderna e vista do pôr do sol.",
+    "imperdivel": "Drinks autorais no fim de tarde acompanhando o pôr do sol e pratos contemporâneos no jantar.",
+    "porQueVisitar": "Combina almoço executivo, varanda alta para ver o pôr do sol e drinks autorais sobre a região do Lago Igapó.",
+    "voceSabia": "A posição elevada na parte alta da Avenida Maringá garante amplo horizonte sobre a região do Lago Igapó.",
+    "dicaPratica": "Reserve mesa próxima à varanda para pegar o pôr do sol; fecha aos domingos e segundas.",
+    "horarios": "Ter a sex, 11h30–14h e 18h–23h30/0h; sáb, 12h–15h e 18h–0h (fecha dom e seg)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "por-do-sol"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "seloEspecial": "Vista & Drinks"
+  },
+  {
+    "id": "bodega-sa",
+    "nome": "Bodega S/A",
+    "nomeCurto": "Bodega S/A",
+    "regiao": "oeste-uel",
+    "categoria": "boemia",
+    "subtipo": "Bar Cultural & Cinema",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.18929,
+      -23.32162
+    ],
+    "endereco": "Rua Prefeito Faria Lima, 1399 · Jardim Maringá",
+    "anoMarco": "Cinema & boemia",
+    "resumo": "Bar descontraído na Rua Prefeito Faria Lima ligado à cena cultural e cinéfila de Londrina, com mesas externas, petiscos e boa carta de bebidas.",
+    "imperdivel": "Chope gelado e petiscos no quintal ao ar livre em noites de discotecagem em vinil, jazz ou encontros da cena cultural de Londrina",
+    "porQueVisitar": "Mantém vivo o encontro entre boemia, música e cinema independente no corredor da Faria Lima, a poucas quadras do Bar Valentino.",
+    "voceSabia": "O endereço funcionou por anos junto à antiga sede da Vila Cultural Kinoarte (hoje instalada na Av. Carlos Gomes, 31 · Jardim Petrópolis), mantendo a proximidade afetiva com o público do Festival Kinoarte.",
+    "dicaPratica": "Aos sábados abre já no almoço (11h30) e funciona também nos fins de tarde de domingo — ótima pedida após o Lago Igapó.",
+    "horarios": "Seg a sex e dom, a partir das 17h30; sáb, a partir das 11h30",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "noite",
+      "domingo"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ]
+  },
+  {
+    "id": "palacete-familia-garcia",
+    "nome": "Palacete da Família Garcia",
+    "nomeCurto": "Palacete Garcia",
+    "regiao": "lagos-zerao",
+    "categoria": "patrimonio",
+    "subtipo": "Patrimônio Tombado",
+    "faixaPreco": "Gratuito",
+    "curadoria": "patrimonio-publico",
+    "coords": [
+      -51.16608,
+      -23.31915
+    ],
+    "endereco": "Av. Higienópolis, 1048 · Centro Histórico",
+    "anoMarco": "Bem tombado · Ciclo do Café",
+    "resumo": "Casarão histórico tombado na Avenida Higienópolis que preserva a arquitetura residencial dos tempos áureos da economia cafeeira em Londrina.",
+    "porQueVisitar": "Raro exemplar de palacete preservado em meio aos arranha-céus da Avenida Higienópolis — contraste arquitetônico marcante para fotografia.",
+    "voceSabia": "A família Garcia teve papel central na história do transporte rodoviário e do desenvolvimento urbano de Londrina — o Terminal Rodoviário leva o nome de José Garcia Villar.",
+    "dicaPratica": "Apreciação pela fachada e jardim frontal ao caminhar pela Avenida Higienópolis; combine com o Galpão Nelore e a Rua Paranaguá.",
+    "horarios": "Apreciação externa livre todos os dias (24h)",
+    "tempoVisita": "15 min",
+    "acesso": "Fachada / área externa",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ],
+    "fotoPrincipal": "palacete-garcia-2026-paulohpfernandes",
+    "fotosExtras": [
+      "palacete-garcia-detalhe-2026-paulohpfernandes",
+      "palacete-garcia-lateral-2026-paulohpfernandes"
+    ]
+  },
+  {
+    "id": "casa-da-vila",
+    "nome": "Vila Cultural Casa da Vila",
+    "nomeCurto": "Casa da Vila",
+    "regiao": "zona-leste",
+    "categoria": "cultura",
+    "subtipo": "Vila Cultural & Música",
+    "faixaPreco": "$",
+    "curadoria": "patrimonio-publico",
+    "coords": [
+      -51.15263,
+      -23.32476
+    ],
+    "endereco": "Rua Uruguai, 1656 · Vila Brasil",
+    "anoMarco": "Choro, forró & MPB",
+    "resumo": "Vila cultural independente da Vila Brasil com programação de choro, jazz, cinema comentado, saraus e oficinas em casa com quintal.",
+    "porQueVisitar": "Reúne músicos, escritores e público de bairro em rodas acústicas e apresentações intimistas fora do circuito comercial.",
+    "voceSabia": "A Casa da Vila tornou-se ponto de resistência da música brasileira acústica e das manifestações populares em Londrina.",
+    "dicaPratica": "Confira as redes da Casa da Vila para pegar uma edição do Forró do Aluguel ou roda de choro no fim de semana.",
+    "horarios": "Seg a sex, 8h–17h (eventos musicais principalmente nos fins de semana)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Ingressos / agendamento",
+    "momentos": [
+      "noite",
+      "domingo"
+    ],
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ]
+  },
+  {
+    "id": "teatro-marista",
+    "nome": "Teatro Marista de Londrina",
+    "nomeCurto": "Teatro Marista",
+    "regiao": "oeste-uel",
+    "categoria": "cultura",
+    "subtipo": "Grande Teatro",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.18094,
+      -23.30282
+    ],
+    "endereco": "Rua Cristiano Machado, 240 · Campo Belo",
+    "anoMarco": "Palco de grandes espetáculos",
+    "resumo": "Um dos maiores auditórios da cidade, palco frequente de turnês nacionais de teatro, stand-up, concertos sinfônicos e festivais como o FILO.",
+    "porQueVisitar": "Se você vem a Londrina num fim de semana, há grande chance de encontrar uma peça nacional ou show musical em cartaz no Teatro Marista.",
+    "voceSabia": "Londrina sedia anualmente o FILO (Festival Internacional de Londrina), um dos mais antigos festivais de teatro do Brasil.",
+    "dicaPratica": "A abertura do teatro acompanha os horários de espetáculos agendados; chegue 30 minutos antes.",
+    "horarios": "Aberto conforme programação de espetáculos e eventos",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Ingressos / agendamento",
+    "momentos": [
+      "noite",
+      "domingo",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS11"
+    ]
+  },
+  {
+    "id": "boulevard-shopping",
+    "nome": "Boulevard Londrina Shopping",
+    "nomeCurto": "Boulevard Shopping",
+    "regiao": "zona-leste",
+    "categoria": "lazer",
+    "subtipo": "Shopping & Cinema",
+    "faixaPreco": "Gratuito",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.14526,
+      -23.31178
+    ],
+    "endereco": "Av. Theodoro Victorelli, 150 · Carlota / Zona Leste",
+    "anoMarco": "Inaugurado em 2013",
+    "resumo": "Centro de compras, cinemas e praça gastronômica moderna na Zona Leste, ao lado da Avenida Dez de Dezembro e do Marco Zero.",
+    "porQueVisitar": "Plano coringa para dias de chuva, sessões de cinema, compras ou jantar com ar-condicionado e estacionamento amplo.",
+    "voceSabia": "Foi erguido junto ao histórico terreno da antiga fábrica da Anderson Clayton e próximo ao Marco Zero de Londrina.",
+    "dicaPratica": "Combine a visita com o Marco Zero de Londrina (no mesmo quarteirão) e o Terminal Rodoviário.",
+    "horarios": "Lojas: seg–sáb 10h–22h, dom 14h–20h · Alimentação: seg–sáb 10h–23h, dom 11h–20h",
+    "tempoVisita": "1h30–3h",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "fotoPrincipal": "boulevard-shopping-2026-menegati",
+    "fotosExtras": [
+      "boulevard-shopping-atrio-2026-menegati"
+    ]
+  },
+  {
+    "id": "catuai-shopping",
+    "nome": "Catuaí Shopping Londrina",
+    "nomeCurto": "Catuaí Shopping",
+    "regiao": "zona-sul",
+    "categoria": "lazer",
+    "subtipo": "Shopping & Cinema",
+    "faixaPreco": "Gratuito",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.18546,
+      -23.34198
+    ],
+    "endereco": "Rod. Celso Garcia Cid, 5600 (PR-445) · Gleba Fazenda Palhano",
+    "anoMarco": "Inaugurado em 1990",
+    "destaque": true,
+    "resumo": "Maior polo de compras, cinemas e restaurantes do Norte do Paraná, marco urbano da expansão sul de Londrina desde 1990.",
+    "porQueVisitar": "Reúne grandes restaurantes, cinemas, cafés e lojas no caminho entre a Gleba Palhano, a UEL e a saída para a PR-445.",
+    "voceSabia": "O nome Catuaí homenageia uma das variedades de café mais cultivadas no Brasil, reforçando a identidade cafeeira londrinense.",
+    "dicaPratica": "Fácil ponto de apoio com estacionamento, farmácias, alimentação e lazer em dias de chuva forte.",
+    "horarios": "Lojas: seg–sáb 10h–22h, dom 14h–20h · Restaurantes: todos os dias 11h–22h",
+    "tempoVisita": "2h–3h",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ],
+    "fotoPrincipal": "catuai-shopping-2026-caiomirandamt"
+  },
+  {
+    "id": "aurora-shopping",
+    "nome": "Aurora Shopping Londrina",
+    "nomeCurto": "Aurora Shopping",
+    "regiao": "zona-sul",
+    "categoria": "lazer",
+    "subtipo": "Shopping & Cafés",
+    "faixaPreco": "Gratuito",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.17737,
+      -23.32917
+    ],
+    "endereco": "Av. Ayrton Senna da Silva, 400 · Gleba Palhano",
+    "anoMarco": "Inaugurado em 2016",
+    "resumo": "Shopping de arquitetura aberta e luminosa na Avenida Ayrton Senna, a poucos minutos a pé do Lago Igapó II, com cafés, restaurantes e cinema.",
+    "porQueVisitar": "Mais tranquilo e vertical que os grandes shoppings, ótimo para pausa de café, chocolateria ou jantar depois de caminhar no Igapó.",
+    "voceSabia": "Abriga espaços culturais, exposições sazonais e operações gastronômicas muito frequentadas por moradores da Gleba Palhano.",
+    "dicaPratica": "Ótimo ponto de apoio (banheiros, café e estacionamento coberto) para quem visita a orla do Lago Igapó II.",
+    "horarios": "Lojas: seg–sáb 10h–22h, dom 14h–20h · Alimentação: seg–sáb 10h–22h, dom 11h–22h",
+    "tempoVisita": "1h–2h",
+    "acesso": "Gratuito",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "noite",
+      "criancas",
+      "chuva",
+      "acessivel"
+    ],
+    "ods": [
+      "ODS8"
+    ]
+  },
+  {
+    "id": "cafe-colonial-vila-da-nata",
+    "nome": "Café Colonial com Arte (Vila da Nata)",
+    "nomeCurto": "Café Colonial Limoeiro",
+    "regiao": "distritos-rurais",
+    "categoria": "rural",
+    "subtipo": "Café Colonial Rural",
+    "faixaPreco": "$$",
+    "curadoria": "curadoria-editorial",
+    "coords": [
+      -51.05083,
+      -23.34749
+    ],
+    "endereco": "Rod. Major Aquiles Pimpão Ferreira (Estrada do Limoeiro), km 9,5 · Zona Rural",
+    "anoMarco": "Rota Rural do Limoeiro",
+    "destaque": true,
+    "resumo": "Passeio rural de fim de semana na Estrada do Limoeiro reunindo complexo de produtos artesanais, jardins e o Café Colonial com Arte nas manhãs de sábado e domingo.",
+    "imperdivel": "Mesa de café colonial com pães caseiros, geleias, bolos, quitutes artesanais e café passado na roça.",
+    "porQueVisitar": "Fica a 15–20 minutos do Centro com clima de sítio de verdade sem viagem longa — ideal para começar o sábado ou domingo sem pressa.",
+    "voceSabia": "A Estrada do Limoeiro forma um dos principais corredores de turismo rural, chácaras e gastronomia de fim de semana de Londrina.",
+    "dicaPratica": "O buffet do Café Colonial com Arte funciona especificamente das 9h às 11h (sábados e domingos); chegue cedo e confirme a agenda antes de sair.",
+    "horarios": "Vila da Nata: sáb e dom, 9h–20h · Café Colonial com Arte: sáb e dom, 9h–11h (confirmar agenda)",
+    "tempoVisita": "1h30–2h30",
+    "acesso": "Consumo local",
+    "momentos": [
+      "domingo",
+      "criancas"
+    ],
+    "ods": [
+      "ODS8",
+      "ODS12",
+      "ODS15"
+    ],
+    "seloEspecial": "Turismo Rural"
+  },
+  {
+    "id": "totem-ouro-verde",
+    "nome": "Totem Ouro Verde (Obra de Letícia Faria)",
+    "nomeCurto": "Totem Ouro Verde",
+    "categoria": "patrimonio",
+    "regiao": "centro-historico",
+    "coords": [
+      -51.15702,
+      -23.31212
+    ],
+    "destaque": false,
+    "anoMarco": "1998",
+    "resumo": "Escultura-obelisco de 2 toneladas em ferro, cerâmica esmaltada e alumínio criada por Letícia Faria e Nelson Schietti Giacomo no edifício Oscar Fuganti em homenagem ao ciclo cafeeiro.",
+    "porQueVisitar": "É um raro exemplar de arte pública monumental instalado no topo do edifício na esquina central da Av. Celso Garcia Cid com a Santa Catarina, unindo cerâmica, ferro e alumínio para narrar a passagem do pé de café à cidade urbana — e ponto-chave da Rota Negra e Indígena para reconhecer quem de fato colheu essa riqueza.",
+    "voceSabia": "Com 3,80 metros e instalada em 1998 na esquina da Av. Celso Garcia Cid com a Rua Santa Catarina, a obra combina grãos de café, engrenagens e mãos abertas. Na Rota Negra e Indígena, é relida para devolver protagonismo aos trabalhadores negros e migrantes rurais que sustentaram o 'ouro verde'.",
+    "dicaPratica": "A escultura fica visível gratuitamente a partir da calçada na esquina da Av. Celso Garcia Cid com a Rua Santa Catarina, a duas quadras da Praça 1º de Maio e do Calçadão.",
+    "tempoVisita": "10 a 15 min",
+    "acesso": "Gratuito",
+    "horarios": "Visitação externa livre todos os dias (melhor luz pela manhã)",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "acessivel"
+    ],
+    "endereco": "Complexo Empresarial Oscar Fuganti · Rua Santa Catarina, 50 (esq. Av. Celso Garcia Cid) · Centro",
+    "ods": [
+      "ODS11",
+      "ODS10"
+    ],
+    "subtipo": "Arte pública & escultura",
+    "faixaPreco": "Gratuito",
+    "imperdivel": "Observar os grãos de café, engrenagens e mãos esculpidos em cerâmica e alumínio sob a leitura crítica do trabalho negro nas lavouras",
+    "curadoria": "patrimonio-publico",
+    "seloEspecial": "Rota Negra e Indígena"
+  },
+  {
+    "id": "capela-divino-espirito-santo",
+    "nome": "Capela do Divino Espírito Santo (São Benedito)",
+    "nomeCurto": "Capela Espírito Santo",
+    "categoria": "rural",
+    "regiao": "distritos-rurais",
+    "coords": [
+      -51.2137,
+      -23.37357
+    ],
+    "destaque": false,
+    "anoMarco": "1941 / 1953",
+    "resumo": "Capela histórica inventariada no Distrito do Espírito Santo, erguida por mutirão comunitário em 1941 e marcada pelas festas e pela devoção popular a São Benedito.",
+    "porQueVisitar": "Preserva a arquitetura religiosa rural do norte paranaense em escala íntima e guarda a memória das festas comunitárias a São Benedito, conectando fé popular, partilha do alimento e identidade das famílias negras da zona sul rural.",
+    "voceSabia": "Construída originalmente em madeira em 1941 com doações e trabalho coletivo dos moradores e reconstruída em alvenaria entre 1950 e 1953, preserva frontão curvo, marquise e campanário isolado — marco da religiosidade afro-católica e das celebrações rurais a São Benedito em Londrina.",
+    "dicaPratica": "Fica no miolo do Patrimônio Espírito Santo, a menos de 2 km da Venda dos Pretos. Combine as duas paradas com a Mata dos Godoy no mesmo passeio pela PR-538.",
+    "tempoVisita": "20 a 30 min",
+    "acesso": "Gratuito",
+    "horarios": "Área externa sempre aberta; interior conforme horários de missas e celebrações comunitárias",
+    "momentos": [
+      "gratuito",
+      "domingo",
+      "criancas"
+    ],
+    "endereco": "Rua São Pedro, 60 · Distrito do Espírito Santo · Zona Sul Rural",
+    "ods": [
+      "ODS10",
+      "ODS11"
+    ],
+    "subtipo": "Patrimônio histórico rural",
+    "faixaPreco": "Gratuito",
+    "imperdivel": "Fachada histórica com frontão curvo, torre de campanário isolada e memória das festas comunitárias de São Benedito",
+    "curadoria": "patrimonio-publico",
+    "seloEspecial": "Rota Negra e Indígena"
+  },
+  {
+    "id": "venda-dos-pretos",
+    "nome": "Venda dos Pretos (Venda do Alto — Dona Izolina)",
+    "nomeCurto": "Venda dos Pretos",
+    "categoria": "rural",
+    "regiao": "distritos-rurais",
+    "coords": [
+      -51.22108,
+      -23.38783
+    ],
+    "destaque": true,
+    "anoMarco": "Anos 1950",
+    "resumo": "Território negro rural vivo no Distrito do Espírito Santo: bar e mercearia histórica da família Marques Neves com balcão de peroba-rosa, memória de Dona Izolina e ponto clássico de ciclistas.",
+    "porQueVisitar": "Mais de sete décadas de acolhimento no mesmo balcão de madeira: um espaço de memória viva onde se encontra a história das famílias negras rurais de Londrina, a receptividade da família Marques Neves e a tradição das vendas de estrada.",
+    "voceSabia": "Oficialmente Venda do Alto e consagrada pela comunidade como Venda dos Pretos, foi conduzida por décadas por Dona Izolina Maria de Jesus Francisco (1939–2015), baiana de Paramirim. Recebeu Diploma de Reconhecimento Público da Câmara (2012) e inspirou o livro 'Dona Izolina e a Venda dos Pretos: Solidariedade e Resistência' (NEAB/UEL).",
+    "dicaPratica": "Nos fins de semana é ponto querido de ciclistas, famílias e grupos de mediação histórica na Rod. Mábio Gonçalves Palhano (PR-538). Respeite o ritmo comunitário do espaço e confirme o funcionamento antes de ir durante a semana.",
+    "tempoVisita": "40 min a 1h",
+    "acesso": "Consumo local",
+    "horarios": "Funcionamento tradicional em especial nos fins de semana e feriados (confirmar antes em dias úteis)",
+    "momentos": [
+      "domingo",
+      "criancas"
+    ],
+    "endereco": "Rodovia Mábio Gonçalves Palhano (PR-538) · Distrito do Espírito Santo",
+    "ods": [
+      "ODS10",
+      "ODS8",
+      "ODS11"
+    ],
+    "subtipo": "Território negro rural & venda histórica",
+    "faixaPreco": "$",
+    "imperdivel": "Conversa no balcão original de peroba-rosa, linguiça acebolada e a história viva da família Marques Neves no Espírito Santo",
+    "curadoria": "curadoria-editorial",
+    "seloEspecial": "Rota Negra e Indígena · NEAB/UEL"
+  },
+  {
+    "id": "cine-teatro-villa-rica",
+    "nome": "Espaço Villa Rica (Cine Teatro Villa Rica)",
+    "nomeCurto": "Espaço Villa Rica",
+    "categoria": "cultura",
+    "regiao": "centro-historico",
+    "coords": [
+      -51.15839,
+      -23.31331
+    ],
+    "destaque": false,
+    "anoMarco": "1968 / Reaberto",
+    "resumo": "Histórico cinema de rua e teatro do Centro Histórico, hoje em pleno funcionamento com programação de cinema autoral, clássicos, mostras e shows.",
+    "porQueVisitar": "É um dos raros cinemas de rua preservados e ativos do Paraná, ponto de encontro de cinéfilos, festivais como o Kinoarte e espetáculos fora dos shoppings.",
+    "voceSabia": "Inaugurado no auge das salas de rua do Centro de Londrina, passou por restauração mantendo a sala ampla de plateia e hoje opera como centro cultural independente na Rua Piauí.",
+    "dicaPratica": "Confira a grade semanal em villarica.com.br antes de ir — as sessões se concentram no fim de tarde, noite e fins de semana.",
+    "tempoVisita": "2h (sessão ou espetáculo)",
+    "acesso": "Ingressos / agendamento",
+    "horarios": "Conforme grade semanal de sessões e espetáculos (fim de tarde, noite e fins de semana)",
+    "momentos": [
+      "noite",
+      "chuva",
+      "domingo"
+    ],
+    "endereco": "Rua Piauí, 211 (Bloco Cinema) · Centro Histórico",
+    "ods": [
+      "ODS11",
+      "ODS8"
+    ],
+    "subtipo": "Cinema de rua & teatro",
+    "faixaPreco": "$",
+    "imperdivel": "Assistir a um filme cult ou mostra independente na histórica sala de cinema de rua do Centro",
+    "curadoria": "curadoria-editorial",
+    "linkOficial": "https://villarica.com.br"
+  },
+  {
+    "id": "zaki-sabor-arabe",
+    "nome": "Zaki Sabor Árabe",
+    "nomeCurto": "Zaki Sabor Árabe",
+    "categoria": "sabores",
+    "regiao": "lagos-zerao",
+    "coords": [
+      -51.16808,
+      -23.32723
+    ],
+    "destaque": false,
+    "anoMarco": "Tradição árabe",
+    "resumo": "Casa árabe tradicional citada no Prêmio Bom Gourmet, conhecida pelas esfihas, quibes assados e crus, charutos de folha de uva e pastas frescas.",
+    "porQueVisitar": "Referência diurna da culinária sírio-libanesa perto do eixo Higienópolis–Ipanema, prática tanto para comer no local quanto para levar pratos prontos.",
+    "voceSabia": "Junto ao Kiberama no Centro, o Zaki representa a continuidade da forte comunidade árabe que ajudou a moldar a gastronomia cotidiana de Londrina.",
+    "dicaPratica": "Funciona em horário contínuo de segunda a sexta (10h–19h30) e aos sábados até as 16h — ideal para almoço leve ou café da tarde salgado.",
+    "tempoVisita": "30 min a 1h",
+    "acesso": "Consumo local",
+    "horarios": "Seg a sex, 10h–19h30; sáb, 10h–16h (fecha domingo)",
+    "momentos": [
+      "chuva"
+    ],
+    "endereco": "Av. Aminthas de Barros, 399 · Jardim Ipanema / Higienópolis",
+    "ods": [
+      "ODS8",
+      "ODS11"
+    ],
+    "subtipo": "Culinária árabe",
+    "faixaPreco": "$",
+    "imperdivel": "Esfihas recém-saídas do forno, quibe cru e coalhada seca servidos ao longo do dia",
+    "curadoria": "curadoria-editorial"
   }
 ]

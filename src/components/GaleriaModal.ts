@@ -12,6 +12,7 @@ export class GaleriaModal {
   private onIrParaAtrativo: (atrativo: Atrativo) => void;
   private onAbrirColaboracao: (assunto?: string) => void;
   private regiaoFiltro: RegiaoId | 'todas' = 'todas';
+  private ultimoFiltroRenderizado: RegiaoId | 'todas' | null = null;
   private fotoAmpliada: FotoRegistro | null = null;
   private ultimoFotoIdFocado: string | null = null;
   private scrollSalvo = 0;
@@ -70,13 +71,13 @@ export class GaleriaModal {
 
         <div class="modal-content" id="galeria-scroll-area">
           <p class="galeria-intro">
-            Clique em qualquer imagem para ampliar e ver a ficha completa de autoria, data e licença aberta. Todas as miniaturas e ampliações exibem versões redimensionadas para 640 px em WebP. Fotógrafos locais ou parceiros do <strong>Blog Londrina</strong> (mediante autorização formal do N.COM/PML) podem somar registros recentes com crédito integral.
+            Acervo fotográfico sob licenças abertas de Londrina. Clique em qualquer registro para ampliar e ver a ficha completa de autoria, data e licença.
           </p>
 
           <div class="galeria-prancha" id="galeria-prancha"></div>
 
           <div class="galeria-rodape-cta">
-            <p>Quer contribuir com fotos atuais (2025/2026) dos bairros, mercados ou eventos de Londrina?</p>
+            <p>Quer somar fotos atuais (2025/2026) dos bairros, mercados ou eventos — ou integrar registros do <strong>Blog Londrina</strong> mediante autorização do N.COM/PML?</p>
             <button type="button" class="btn-secundario" id="btn-galeria-colaborar">Enviar fotografia com crédito</button>
           </div>
         </div>
@@ -121,7 +122,9 @@ export class GaleriaModal {
     } else {
       elLight.hidden = true;
       elGrade.hidden = false;
-      this.renderizarGrade();
+      if (this.ultimoFiltroRenderizado !== this.regiaoFiltro) {
+        this.renderizarGrade();
+      }
       if (elScroll) elScroll.scrollTop = this.scrollSalvo;
       if (this.ultimoFotoIdFocado) {
         const alvo = this.dialog.querySelector<HTMLButtonElement>(
@@ -136,6 +139,7 @@ export class GaleriaModal {
   private renderizarGrade(): void {
     const elPrancha = this.dialog.querySelector<HTMLElement>('#galeria-prancha');
     if (!elPrancha) return;
+    this.ultimoFiltroRenderizado = this.regiaoFiltro;
 
     const filtradas = FOTOS.filter((f) => {
       if (this.regiaoFiltro === 'todas') return true;
@@ -144,7 +148,7 @@ export class GaleriaModal {
     });
 
     elPrancha.innerHTML = filtradas
-      .map((f) => {
+      .map((f, idx) => {
         const a = ATRATIVOS_POR_ID.get(f.espaco);
         const retrato = f.altura > f.largura;
         const licUrl = safeHttpsUrl(f.licencaUrl);
@@ -155,6 +159,8 @@ export class GaleriaModal {
         const origHtml = origUrl
           ? ` · <a href="${escapeHtml(origUrl)}" target="_blank" rel="noopener noreferrer">Fonte</a>`
           : '';
+        const modoLoading = idx < 12 ? 'eager' : 'lazy';
+        const prioridade = idx < 6 ? ' fetchpriority="high"' : '';
 
         return `
           <article class="galeria-item ${retrato ? 'is-retrato' : ''}">
@@ -164,7 +170,7 @@ export class GaleriaModal {
                 alt="${escapeHtml(f.legenda)}"
                 width="${f.largura}"
                 height="${f.altura}"
-                loading="lazy"
+                loading="${modoLoading}"${prioridade}
                 decoding="async"
                 style="object-position: ${escapeHtml(f.objectPosition || 'center center')}"
               />
