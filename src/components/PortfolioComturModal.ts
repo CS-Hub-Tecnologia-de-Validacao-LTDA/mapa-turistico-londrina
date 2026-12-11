@@ -462,7 +462,7 @@ export class PortfolioComturModal {
       window.location.hostname === 'localhost' ||
       window.location.hostname.endsWith('.pages.dev')
         ? 'https://teamolondrina.com.br/'
-        : `${window.location.origin}${window.location.pathname}`;
+        : `${window.location.origin}/`;
 
     let timer: number | undefined;
     const desenhar = async () => {

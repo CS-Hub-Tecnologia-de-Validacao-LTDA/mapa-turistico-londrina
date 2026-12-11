@@ -38,3 +38,9 @@ test('copiar a barra de endereço preserva a obra, a foto no verso e os filtros'
   u.search = '';
   assert.equal(linkDoGuia(u).href,dominio+'/?mapa=1');
 });
+
+test('o QR de um parceiro começa na raiz mesmo quando o guia abriu em outro roteiro', () => {
+  const src = readFileSync('src/components/PortfolioComturModal.ts','utf8');
+  assert.ok(!src.includes('window.location.pathname'));
+  assert.ok(readFileSync('index.html','utf8').includes('/quarto-ano/rotulo/'));
+});

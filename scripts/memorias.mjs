@@ -39,6 +39,7 @@ export async function memorias({ler,h,fotos,lugares,publicar}) {
           <p>${h(m.texto)}</p><p>${h(m.detalhe)}</p>
           ${m.citacao ? `<blockquote>“[…] ${h(m.citacao)}”<cite>${h(m.autor)}</cite></blockquote>` : ''}
           <aside><a href="${h(m.url)}" rel="noopener" target="_blank">${h(m.fonte)} ↗</a></aside>
+          ${m.slug==='estacao' || m.slug==='arol' ? `<aside><a href="https://teamoparana.com.br/quarto-ano/${m.slug==='arol'?'memorias':'mudanca'}/">4º ano · ${m.slug==='arol'?'Quem a cidade lembra?':'Como desenhar uma mudança?'} ↗</a></aside>` : ''}
           <a class="destino" href="/lugar/${h(m.lugar)}/">${h(lugar.nomeCurto)} · Ver ficha →</a>
         </div>
       </article>
