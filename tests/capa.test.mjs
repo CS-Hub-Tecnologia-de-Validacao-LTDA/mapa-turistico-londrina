@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { abreAtlas } from '../src/lib/destino.ts';
+import { abreAtlas, lerEndereco, linkDoGuia } from '../src/lib/destino.ts';
 
 test('a capa preserva a entrada 2D, os links antigos e os QR impressos', () => {
   for (const q of ['modo=2d','mapa=1','satelite=1','viagem=estacao','origem=parana','lugar=a',
@@ -23,4 +23,18 @@ test('a capa traz foto licenciada, compartilhamento e mapa direto', () => {
   const png = readFileSync('public'+new URL(imagem).pathname);
   assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
   assert(png.length < 300*1024);
+});
+
+test('copiar a barra de endereço preserva a obra, a foto no verso e os filtros', () => {
+  const dominio = 'https://guia.example';
+  for (const caminho of ['/lugar/museu-historico/','/viagem/curitiba/verso/','/foto/passeio-1900/',
+    '/olhares/agua/','/roteiro/centro/?modo=2d','/lugar/estacao/?roteiro=centro&satelite=1']) {
+    const virtual = lerEndereco(dominio+caminho);
+    assert.equal(virtual.pathname,'/');
+    assert.equal(linkDoGuia(virtual).href,dominio+caminho);
+  }
+  const u = lerEndereco(dominio+'/?viagem=curitiba&verso=1');
+  assert.equal(linkDoGuia(u).pathname,'/viagem/curitiba/verso/');
+  u.search = '';
+  assert.equal(linkDoGuia(u).href,dominio+'/?mapa=1');
 });
