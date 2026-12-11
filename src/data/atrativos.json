@@ -25,8 +25,7 @@
       "gratuito",
       "domingo",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11",
@@ -65,8 +64,7 @@
     "acessibilidade": "Entrada nivelada no térreo em frente à Praça Rocha Pombo.",
     "momentos": [
       "gratuito",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11"
@@ -104,8 +102,7 @@
     "acessibilidade": "Passeios amplos e planos ao nível da rua.",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS11"
@@ -137,8 +134,7 @@
     "acesso": "Gratuito",
     "acessibilidade": "Calçadas comerciais planas com travessias semaforizadas.",
     "momentos": [
-      "gratuito",
-      "acessivel"
+      "gratuito"
     ],
     "ods": [
       "ODS8",
@@ -160,7 +156,7 @@
     "endereco": "Avenida Paraná (entre Rua Minas Gerais e Rua Pref. Hugo Cabral) · Centro",
     "anoMarco": "1977 / 2011",
     "destaque": true,
-    "resumo": "Primeiro calçadão do interior do Brasil (1977), corredor de lojas populares, cafés antigos, artistas de rua e a cabine telefônica inglesa vermelha.",
+    "resumo": "Calçadão da Avenida Paraná, aberto em 1977, com lojas populares, cafés antigos, artistas de rua e a cabine telefônica inglesa vermelha.",
     "porQueVisitar": "Em cinco quadras planas você liga o Cine Ouro Verde, a Catedral, o Bosque Central e o comércio de rua. É o jeito mais direto de sentir o ritmo cotidiano da cidade sem depender de carro.",
     "voceSabia": "O piso já mudou três vezes: nasceu com placas desenhadas com flores, virou petit-pavê de basalto preto e calcário branco e, em 2011, recebeu paver drenante em tons de terra roxa. Na mediação da Rota Negra e Indígena, os padrões geométricos do calçadão convidam a ler a cestaria tradicional Kaingang (marcas clânicas Kamé e Kanhrú) e a presença viva dos povos originários no centro.",
     "dicaPratica": "Vá de segunda a sábado entre 9h e 17h (no domingo o comércio fecha). Pare na cabine vermelha próxima à Praça Gabriel Martins e entre na esquina do Cine Ouro Verde.",
@@ -169,8 +165,7 @@
     "acesso": "Gratuito",
     "acessibilidade": "Via exclusiva de pedestres, plana e equipada com piso tátil.",
     "momentos": [
-      "gratuito",
-      "acessivel"
+      "gratuito"
     ],
     "ods": [
       "ODS8",
@@ -210,8 +205,7 @@
     "acessibilidade": "Rampa de acesso, elevador interno e lugares reservados na plateia.",
     "momentos": [
       "noite",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11",
@@ -251,8 +245,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11"
@@ -291,8 +284,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS15",
@@ -390,8 +382,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS11",
@@ -424,8 +415,7 @@
     "acessibilidade": "Calçamento plano na Praça 1º de Maio.",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS10",
@@ -459,8 +449,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11",
@@ -494,8 +483,7 @@
     "acessibilidade": "Praça plana com rampas nas esquinas.",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS10",
@@ -531,8 +519,7 @@
     "acessibilidade": "Acesso térreo na Rua Benjamin Constant.",
     "momentos": [
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11",
@@ -596,8 +583,7 @@
     "acessibilidade": "Acesso plano pelo portão da Rua Goiás.",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS11"
@@ -690,8 +676,7 @@
       "domingo",
       "noite",
       "criancas",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS11",
@@ -727,8 +712,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS11",
@@ -765,8 +749,7 @@
       "gratuito",
       "domingo",
       "criancas",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS11",
@@ -804,8 +787,7 @@
       "domingo",
       "noite",
       "criancas",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS11",
@@ -868,8 +850,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "noite",
-      "acessivel"
+      "noite"
     ],
     "ods": [
       "ODS8",
@@ -937,8 +918,7 @@
       "domingo",
       "noite",
       "chuva",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS8",
@@ -967,7 +947,7 @@
     "anoMarco": "1958 / 1998",
     "seloEspecial": "Turismo Religioso",
     "resumo": "Santuário e Casa da Memória dedicados à Serva de Deus Madre Leônia Milito, cofundadora das Missionárias de Santo Antônio Maria Claret em Londrina.",
-    "porQueVisitar": "Referência importante do turismo religioso paranaense, com igreja ampla, acervo da Casa da Memória e jardins bem cuidados pertinho do Lago Igapó.",
+    "porQueVisitar": "Santuário com igreja ampla, acervo da Casa da Memória e jardins bem cuidados pertinho do Lago Igapó.",
     "voceSabia": "Madre Leônia veio da Itália ao Brasil em 1953 e fundou em Londrina, em 19 de março de 1958, a Congregação das Missionárias de Santo Antônio Maria Claret; o santuário foi instituído em 1998 e abriga seu túmulo e a Casa da Memória.",
     "dicaPratica": "Fica a 5 minutos de carro do Lago Igapó II e da Gleba Palhano, com estacionamento fácil.",
     "horarios": "Seg, 6h–8h e 11h–18h30; ter a sáb, 6h–18h30; dom, 7h–18h30",
@@ -977,8 +957,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11",
@@ -1049,8 +1028,7 @@
       "gratuito",
       "domingo",
       "criancas",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS15",
@@ -1078,10 +1056,10 @@
     "endereco": "Rodovia PR-538, km 18 / Rod. Álvaro Lázaro de Godoy, km 4 · Distrito de Espírito Santo",
     "anoMarco": "1989",
     "destaque": true,
-    "seloEspecial": "Mata Atlântica primária",
-    "resumo": "Um dos maiores remanescentes intactos de floresta estacional do Norte do Paraná, com perobas-rosa gigantes, trilhas monitoradas e centro de visitantes.",
+    "seloEspecial": "Parque estadual (IAT)",
+    "resumo": "Parque estadual de floresta no sul de Londrina, com perobas-rosa grandes, trilhas monitoradas e centro de visitantes.",
     "porQueVisitar": "Mostra exatamente como era a floresta antes da derrubada para o café: árvores de 30 a 40 metros, silêncio de mata fechada e altíssima biodiversidade de aves.",
-    "voceSabia": "Criado em 1989 a partir da reserva mantida intacta pela família Godoy, o parque é referência científica internacional em ecologia de floresta subtropical.",
+    "voceSabia": "O parque estadual foi criado em 1989 a partir da reserva de mata mantida pela família Godoy.",
     "dicaPratica": "Fica a ~20 km do Centro pela PR-538 (não confundir com Estrada dos Pioneiros). Vá de calçado fechado; cadastro gratuito na portaria (agendamento obrigatório apenas para grupos/escolas).",
     "horarios": "Qua a seg, 8h–17h (fecha terças para manutenção; consulte o IAT-PR)",
     "tempoVisita": "2h",
@@ -1123,8 +1101,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8",
@@ -1159,8 +1136,7 @@
     "momentos": [
       "domingo",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8",
@@ -1187,7 +1163,7 @@
     "seloEspecial": "Diversidade de fé",
     "resumo": "Templo budista da tradição Jodo Shinshu inaugurado em dezembro de 1950, ligado à memória das famílias pioneiras vindas do Japão.",
     "porQueVisitar": "Fica a 600 metros do Mercado Shangri-Lá e chama atenção pela cobertura oriental e pelos jardins bem cuidados no meio do bairro.",
-    "voceSabia": "Inaugurado em 3 de dezembro de 1950, é um dos templos budistas mais antigos do interior do Paraná e promove festas culturais abertas à comunidade, como o tradicional Bon Odori.",
+    "voceSabia": "Inaugurado em 3 de dezembro de 1950, promove festas culturais abertas à comunidade, como o tradicional Bon Odori.",
     "dicaPratica": "Combine a passada na fachada/jardim com a ida matinal ao Mercado Shangri-Lá. Para visitar o interior, confirme horários de cerimônias.",
     "horarios": "Fachada visível diariamente; interior aberto em cerimônias e eventos",
     "tempoVisita": "20 min",
@@ -1223,8 +1199,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS11",
@@ -1282,7 +1257,7 @@
     ],
     "endereco": "Av. Tiradentes, 6275 · Região Oeste",
     "anoMarco": "1955 / 1964",
-    "resumo": "Sede da ExpoLondrina (abril) — uma das maiores feiras agropecuárias e de inovação do Brasil — e casa de congressos, shows e leilões o ano todo.",
+    "resumo": "Sede da ExpoLondrina (abril), feira agropecuária e de inovação da Sociedade Rural do Paraná, e casa de congressos, shows e leilões ao longo do ano.",
     "porQueVisitar": "Durante a ExpoLondrina ou grandes feiras, concentra gastronomia, tecnologia no campo (Smart Agro), rodeios e shows que movimentam toda a região.",
     "voceSabia": "Administrado pela Sociedade Rural do Paraná, o parque abriga pavilhões históricos, a pista de julgamentos e o ecossistema de inovação agropecuária do Norte do Paraná.",
     "dicaPratica": "Fora do calendário de feiras e eventos, a visitação é restrita. Confira sempre a agenda oficial da Sociedade Rural do Paraná.",
@@ -1383,8 +1358,7 @@
       "gratuito",
       "domingo",
       "criancas",
-      "por-do-sol",
-      "acessivel"
+      "por-do-sol"
     ],
     "ods": [
       "ODS10",
@@ -1407,7 +1381,7 @@
     "anoMarco": "1981 / 1983",
     "resumo": "Grande corredor comercial e de comida de rua da Zona Norte, famoso pelos carrinhos de lanches, pastelarias, sorveterias e movimento noturno popular.",
     "porQueVisitar": "Para quem quer comer bem pagando preço justo e conhecer a força econômica real da região mais populosa de Londrina.",
-    "voceSabia": "Criada para atender aos conjuntos habitacionais do norte da cidade, cresceu até se tornar um dos maiores polos comerciais a céu aberto do interior paranaense.",
+    "voceSabia": "Criada para atender aos conjuntos habitacionais do norte da cidade, cresceu até virar um polo comercial a céu aberto da Zona Norte.",
     "dicaPratica": "De dia vale pelo comércio de rua; a partir das 19h os trailers de lanches e espetinhos tomam conta da avenida.",
     "horarios": "Comércio: seg–sáb 9h–18h; lanches e comida de rua: diariamente, 18h30–23h30",
     "tempoVisita": "1h",
@@ -1439,7 +1413,7 @@
     "anoMarco": "1940 / 1952 / 1997",
     "seloEspecial": "Turismo Religioso",
     "resumo": "Principal centro de devoção mariana e romaria popular de Londrina, erguido na praça central do histórico bairro Vila Nova.",
-    "porQueVisitar": "Recebe milhares de fiéis todo dia 12 de outubro e abriga celebrações comunitárias tradicionais em um dos bairros mais antigos da cidade.",
+    "porQueVisitar": "Recebe milhares de fiéis todo dia 12 de outubro e abriga celebrações comunitárias tradicionais na Vila Nova.",
     "voceSabia": "A paróquia da Vila Nova cresceu junto às famílias ferroviárias e operárias desde os anos 1940 e foi elevada a Santuário Arquidiocesano em 1997.",
     "dicaPratica": "Boa parada de saída no roteiro rumo a Heimtal e Warta, com estacionamento na praça em frente.",
     "horarios": "Diariamente, 7h–19h",
@@ -1449,8 +1423,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS10",
@@ -1473,7 +1446,7 @@
     "resumo": "Território histórico da Vila Nova ligado à AROL (Associação Recreativa Operária de Londrina, fundada em 1957) e ao médico pioneiro Dr. Justiniano Clímaco da Silva.",
     "porQueVisitar": "Resgata a história muitas vezes silenciada da população negra e trabalhadora que ergueu Londrina desde os anos 1930, lutando por escola, cultura e igualdade.",
     "voceSabia": "Organizada sob liderança de Oscar do Nascimento, Manoel Cypriano e do Dr. Justiniano Clímaco da Silva ('Doutor Preto', primeiro deputado estadual eleito por Londrina em 1947), a AROL desfilou na Avenida Paraná no 13 de Maio de 1959 com a faixa 'Pelos povos livres sem preconceito'. Seu acervo histórico foi doado ao Museu Histórico de Londrina em 2021.",
-    "dicaPratica": "Ponto de memória urbana a céu aberto na Vila Nova, a poucos passos do Santuário N. Sra. Aparecida e da antiga linha férrea.",
+    "dicaPratica": "Não confirmamos placa ou marco visível neste ponto da Vila Nova. O acervo da AROL foi doado ao Museu Histórico de Londrina em 2021: para ver documentos e objetos, vá ao museu.",
     "horarios": "Percurso urbano aberto 24h",
     "tempoVisita": "20 min",
     "acesso": "Fachada / área externa",
@@ -1509,8 +1482,7 @@
     "acessibilidade": "Rampas de acesso, plataformas amplas e circulação plana.",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS11"
@@ -1688,8 +1660,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS10",
@@ -1951,7 +1922,7 @@
     ],
     "endereco": "PR-445 Sul · Distrito de Lerroville (~52 km do Centro)",
     "anoMarco": "1963",
-    "seloEspecial": "Maior distrito rural",
+    "seloEspecial": "Distrito rural",
     "resumo": "O distrito mais distante e extenso da zona rural de Londrina, com núcleo urbano próprio, capelas de madeira nas estradas vicinais e acesso ao sul extremo.",
     "porQueVisitar": "É a base mais próxima para quem segue rumo ao Salto do Apucaraninha e mostra como a vida rural e o pequeno comércio distrital se organizam longe da metrópole.",
     "voceSabia": "Criado em 1963 no cruzamento que ligava Paiquerê a Tamarana, Lerroville chegou a ser um dos núcleos mais populosos da zona rural londrinense na década de 1970.",
@@ -2120,7 +2091,7 @@
     ],
     "endereco": "Av. Maringá, 430 · Jardim Quebec",
     "anoMarco": "Clássico da Av. Maringá",
-    "resumo": "Referência dos lanches de chapa em Londrina, conhecido pelo X-Salada bem montado, maionese caseira e memória universitária.",
+    "resumo": "Lanchonete de lanches de chapa conhecida pelo X-Salada bem montado, maionese caseira e memória universitária.",
     "imperdivel": "X-Salada ou X-Bacon clássico na chapa com a maionese temperada da casa.",
     "porQueVisitar": "Para entender o gosto popular londrinense fora da bolha gourmet: lanche honesto, rápido e parte da memória estudantil da cidade.",
     "voceSabia": "Além da unidade da Avenida Maringá, mantém casa tradicional na Avenida Bandeirantes atendendo gerações de universitários.",
@@ -2195,8 +2166,7 @@
     "momentos": [
       "gratuito",
       "noite",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS8",
@@ -2231,8 +2201,7 @@
     "momentos": [
       "gratuito",
       "domingo",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS8",
@@ -2264,8 +2233,7 @@
     "acesso": "Gratuito",
     "momentos": [
       "gratuito",
-      "criancas",
-      "acessivel"
+      "criancas"
     ],
     "ods": [
       "ODS12",
@@ -2413,7 +2381,7 @@
     "endereco": "Av. Madre Leônia Milito, 446 · Bela Suíça",
     "anoMarco": "Fermentação natural",
     "destaque": true,
-    "resumo": "Padaria e confeitaria de escola francesa na Bela Suíça, referência em pães de fermentação natural, folhados e viennoiserie.",
+    "resumo": "Padaria e confeitaria de escola francesa na Bela Suíça, com pães de fermentação natural, folhados e viennoiserie.",
     "imperdivel": "Croissant amanteigado de folhagem crocante, pain au chocolat ou pão rústico de levain.",
     "porQueVisitar": "Trouxe panificação francesa de fermentação longa para perto do Igapó — vale passar cedo pelo café da manhã enquanto saem os folhados quentes.",
     "voceSabia": "As fornadas de fermentação longa respeitam horas de maturação controlada, resultando em miolo leve e casca caramelizada.",
@@ -2445,7 +2413,7 @@
     ],
     "endereco": "Av. Ayrton Senna da Silva, 740 · Gleba Palhano",
     "anoMarco": "Ponto da Gleba Palhano",
-    "resumo": "Uma das maiores e mais movimentadas padarias da Zona Sul, com buffet de café da manhã, confeitaria ampla e fácil acesso ao Lago Igapó II.",
+    "resumo": "Padaria movimentada da Zona Sul, com buffet de café da manhã, confeitaria ampla e fácil acesso ao Lago Igapó II.",
     "imperdivel": "Café da manhã completo após a caminhada no Igapó ou fatia de torta confeitada no fim da tarde.",
     "porQueVisitar": "Abre às 6h30 de segunda a sábado e também aos domingos de manhã — salva quem acorda cedo para correr na orla do lago.",
     "voceSabia": "Serve como ponto de encontro matinal de ciclistas e grupos de corrida que treinam na Gleba Palhano.",
@@ -2456,8 +2424,7 @@
     "momentos": [
       "domingo",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -2591,8 +2558,7 @@
     "momentos": [
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8",
@@ -2619,7 +2585,7 @@
     "resumo": "Izakaya autêntico no Centro voltado à cozinha quente e petiscos de boteco japonês para compartilhar, muito além do rodízio padrão.",
     "imperdivel": "Guioza na chapa, karaage crocante, espetinhos yakitori, lámens e saquês selecionados.",
     "porQueVisitar": "Mostra o lado mais verdadeiro da herança nipônica de Londrina, em ambiente intimista que remete às tavernas de Tóquio.",
-    "voceSabia": "Londrina abriga uma das maiores comunidades nipo-brasileiras do Brasil, permitindo acesso a insumos e receitas pouco comuns fora de São Paulo.",
+    "voceSabia": "A comunidade nipo-brasileira de Londrina permite acesso a insumos e receitas pouco comuns fora de São Paulo.",
     "dicaPratica": "No almoço de terça a sexta serve executivos japoneses ótimos; à noite, vá em dupla ou grupo para dividir vários pratinhos.",
     "horarios": "Ter a sex, 11h30–14h30 e 18h–23h; sáb e dom, a partir das 18h (fecha seg)",
     "tempoVisita": "1h–1h30",
@@ -2633,7 +2599,7 @@
       "ODS8",
       "ODS11"
     ],
-    "seloEspecial": "Izakaya Autêntico"
+    "seloEspecial": "Izakaya"
   },
   {
     "id": "kyodai-japonesa",
@@ -2746,7 +2712,7 @@
     "endereco": "Rua Espírito Santo, 1450 · Centro / Higienópolis",
     "anoMarco": "Referência italiana",
     "destaque": true,
-    "resumo": "Uma das trattorias mais bem avaliadas de Londrina, celebrada pelas massas artesanais em porções generosas, carnes e carta de vinhos.",
+    "resumo": "Trattoria conhecida pelas massas artesanais em porções generosas, carnes e carta de vinhos.",
     "imperdivel": "Massas artesanais recheadas com molho de nata ou funghi e mignon à parmegiana para compartilhar.",
     "porQueVisitar": "Clássico para almoços de domingo em família e jantares românticos, com serviço atento e salão elegante.",
     "voceSabia": "Os pratos principais costumam servir muito bem duas pessoas — ótima relação entre fartura e padrão de cozinha.",
@@ -2758,8 +2724,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -2781,7 +2746,7 @@
     ],
     "endereco": "Rua Caracas, 322 · Santa Rosa",
     "anoMarco": "Trattoria premiada",
-    "resumo": "Trattoria familiar comandada por irmãos com vivência na Itália, frequentemente premiada pela consistência de suas massas frescas e molhos clássicos.",
+    "resumo": "Trattoria familiar comandada por irmãos com vivência na Itália, com massas frescas e molhos clássicos.",
     "imperdivel": "Fettuccine ou nhoque artesanal de receita italiana clássica acompanhado de vinho tinto.",
     "porQueVisitar": "Clima intimista de cantina verdadeira no bairro Santa Rosa, longe do agito de shopping e muito querido pelos moradores.",
     "voceSabia": "Costuma figurar entre os destaques londrinenses de premiações gastronômicas do Paraná como o Bom Gourmet.",
@@ -2814,7 +2779,7 @@
     "endereco": "Rua Rubens Carlos de Jesus, 300 (Sala 22) · Palhano 2",
     "anoMarco": "Alta gastronomia autoral",
     "destaque": true,
-    "resumo": "Restaurante autoral premiado cujo nome homenageia o multi-instrumentista Hermeto Pascoal, unindo ingredientes brasileiros a técnicas europeias.",
+    "resumo": "Restaurante autoral cujo nome homenageia o multi-instrumentista Hermeto Pascoal, unindo ingredientes brasileiros a técnicas europeias.",
     "imperdivel": "Menu sazonal de ingredientes frescos — entradas autorais, massas artesanais e cortes preparados no ponto exato.",
     "porQueVisitar": "Representa a vanguarda da nova gastronomia paranaense fora de Curitiba, reconhecido em prêmios como o Bom Gourmet.",
     "voceSabia": "O cardápio muda conforme a safra e a disponibilidade de pequenos produtores, priorizando frescor e criatividade.",
@@ -2846,12 +2811,12 @@
       -23.32006
     ],
     "endereco": "Rua Senador Souza Naves, 861 · Centro / Jd. Londrilar",
-    "anoMarco": "Certificado Thai Select",
+    "anoMarco": "Culinária tailandesa",
     "destaque": true,
-    "resumo": "Restaurante tailandês certificado pelo Governo da Tailândia em Londrina, famoso pelo Pad Thai, curries aromáticos e coquetelaria autoral.",
+    "resumo": "Restaurante tailandês no Jardim Londrilar, conhecido pelo Pad Thai, pelos curries e pela coquetelaria autoral.",
     "imperdivel": "Pad Thai tradicional, curry verde ou vermelho com arroz jasmim e drinks com especiarias asiáticas.",
-    "porQueVisitar": "Cozinha tailandesa certificada pelo selo Thai Select em casa com jardim interno e mesas de madeira no Jardim Londrilar, perto da Av. JK.",
-    "voceSabia": "Recebeu o selo oficial Thai Select, concedido pelo Ministério do Comércio da Tailândia a restaurantes que preservam técnicas e insumos originais.",
+    "porQueVisitar": "Cozinha tailandesa em casa com jardim interno e mesas de madeira no Jardim Londrilar, perto da Av. JK.",
+    "voceSabia": "O Pad Thai, macarrão de arroz salteado com amendoim e tamarindo, é um prato de rua comum na Tailândia.",
     "dicaPratica": "Você pode escolher o nível de picância de cada prato; abre apenas no jantar de terça a domingo.",
     "horarios": "Ter a qui, 18h–0h30; sex e sáb, 18h–1h; dom, 18h–0h (fecha seg)",
     "tempoVisita": "1h30–2h",
@@ -2863,8 +2828,7 @@
     ],
     "ods": [
       "ODS8"
-    ],
-    "seloEspecial": "Selo Thai Select"
+    ]
   },
   {
     "id": "galpao-nelore",
@@ -2893,8 +2857,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -2927,8 +2890,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -2960,8 +2922,7 @@
     "momentos": [
       "domingo",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -3016,7 +2977,7 @@
     "anoMarco": "Pão assado na hora",
     "resumo": "Hamburgueria artesanal no Centro conhecida pelos pães assados de hora em hora e pelo cardápio temático inspirado em cozinhas do mundo.",
     "imperdivel": "Burgers do menu Conde Nações no pão fresco assado no local, acompanhados de batatas rústicas.",
-    "porQueVisitar": "Uma das hamburguerias mais bem avaliadas de Londrina, com localização prática no Centro e atendimento até as 23h.",
+    "porQueVisitar": "Hamburgueria com localização prática no Centro e atendimento até as 23h.",
     "voceSabia": "A produção própria de pães ao longo da noite garante textura macia que aguenta bem molhos e carnes suculentas.",
     "dicaPratica": "Boa opção para jantar informal de terça a domingo; fecha às segundas.",
     "horarios": "Ter a dom, 18h30–23h (fecha segunda)",
@@ -3082,7 +3043,7 @@
     "anoMarco": "Estilo industrial",
     "resumo": "Hamburgueria moderna no bairro Santa Rosa focada em smash burgers crocantes, blends Angus e ambiente industrial descontraído.",
     "imperdivel": "Smash burger duplo com queijo cheddar derretido, picles da casa e fritas crocantes.",
-    "porQueVisitar": "Referência da cena de smash burgers em Londrina, na arborizada Rua Caracas, no bairro Santa Rosa.",
+    "porQueVisitar": "Hamburgueria de smash burgers na arborizada Rua Caracas, no bairro Santa Rosa.",
     "voceSabia": "A Rua Caracas no Santa Rosa formou um pequeno enclave gastronômico tranquilo próximo à Av. Madre Leônia Milito.",
     "dicaPratica": "Abre diariamente no início da noite; ótima opção de domingo sem complicação.",
     "horarios": "Todos os dias, 18h–22h30/23h",
@@ -3178,9 +3139,9 @@
     "endereco": "Rua Prefeito Faria Lima, 486 · Jardim Presidente",
     "anoMarco": "Desde 1979",
     "destaque": true,
-    "resumo": "O reduto boêmio e cultural mais antigo de Londrina desde 1979: casa de madeira histórica, cartazes de cinema nas paredes, shows ao vivo e massas clássicas.",
+    "resumo": "Bar cultural em casa de madeira, com cartazes de cinema nas paredes, shows ao vivo e massas clássicas. Segundo o próprio bar, funciona desde 1979.",
     "imperdivel": "Espaguete Bolopanna, sanduíches batizados com estrelas do cinema clássico e programação de jazz, blues, rock ou MPB.",
-    "porQueVisitar": "Não existe roteiro noturno de Londrina sem o Valentino — palco de gerações de músicos, cineastas, professores e boêmios da cidade.",
+    "porQueVisitar": "Casa de música ao vivo e cinema na noite londrinense, frequentada por músicos, cineastas, professores e boêmios da cidade.",
     "voceSabia": "A casa de madeira de peroba-rosa foi preservada e transferida para a Faria Lima, mantendo viva a atmosfera cinéfila que batizou o bar em homenagem ao ator Rodolfo Valentino.",
     "dicaPratica": "Consulte a agenda de shows da semana; sextas e sábados a pista e o palco seguem até a madrugada.",
     "horarios": "Ter a qui e dom, 19h–0h; sex e sáb, 19h–3h (fecha segunda)",
@@ -3196,7 +3157,7 @@
       "ODS11"
     ],
     "linkOficial": "https://www.barvalentino.com.br/",
-    "seloEspecial": "Patrimônio Boêmio (1979)",
+    "seloEspecial": "Desde 1979, segundo o bar",
     "fotoPrincipal": "bar-valentino-2026-truss"
   },
   {
@@ -3215,7 +3176,7 @@
     "endereco": "Rua Prefeito Hugo Cabral, 757 · Centro",
     "anoMarco": "Boteco tradicional",
     "destaque": true,
-    "resumo": "Um dos botecos mais autênticos do Centro Histórico, com mesas descontraídas, cerveja de garrafa bem gelada e porções clássicas.",
+    "resumo": "Boteco do Centro Histórico com mesas descontraídas, cerveja de garrafa bem gelada e porções clássicas.",
     "imperdivel": "Cerveja de garrafa trincando com porções de boteco raiz e samba/MPB no ambiente.",
     "porQueVisitar": "Ponto certo para começar a noite no Centro em clima genuinamente londrinense, frequentado por moradores de todas as idades.",
     "voceSabia": "A Rua Prefeito Hugo Cabral guarda alguns dos trechos mais tradicionais da vida comercial e boêmia do quadrilátero central.",
@@ -3278,10 +3239,10 @@
     "endereco": "Av. Higienópolis, 2405 · Higienópolis",
     "anoMarco": "Clássico de Londrina",
     "destaque": true,
-    "resumo": "Marca sinônimo de happy hour em Londrina: cerveja sempre no ponto gelado, porções fartas e o célebre frango a passarinho.",
+    "resumo": "Choperia de happy hour: cerveja sempre no ponto gelado, porções fartas e o célebre frango a passarinho.",
     "imperdivel": "Frango a passarinho crocante, tilápia ou porção de mignon na chapa com cerveja ou chope gelado.",
     "porQueVisitar": "Se você perguntar a um morador onde comer petisco clássico com turma grande, o Gelobel quase sempre abre a lista.",
-    "voceSabia": "Nascida em Londrina, a marca se multiplicou pela cidade (incluindo unidades na Duque de Caxias, Boulevard e Catuaí) virando referência pé-vermelha.",
+    "voceSabia": "Nascida em Londrina, a marca se multiplicou pela cidade (incluindo unidades na Duque de Caxias, Boulevard e Catuaí).",
     "dicaPratica": "Também serve almoço executivo de segunda a domingo; à noite, o salão ferve no happy hour.",
     "horarios": "Seg a sáb, 11h–15h e 17h–0h; dom, 11h–15h (unidades de shopping abrem domingo à noite)",
     "tempoVisita": "1h30–2h",
@@ -3374,7 +3335,7 @@
     "endereco": "Rua Paranaguá, 1238 · Centro",
     "anoMarco": "Cerveja artesanal local",
     "destaque": true,
-    "resumo": "Casa da cervejaria artesanal londrinense Amadeus na Rua Paranaguá, com torneiras de chopes premiados e pratos para harmonizar.",
+    "resumo": "Casa da cervejaria artesanal londrinense Amadeus na Rua Paranaguá, com torneiras de chopes da casa e pratos para harmonizar.",
     "imperdivel": "Régua de degustação dos chopes artesanais da casa (IPA, Weiss, Pilsen ou Stout) com petiscos alemães.",
     "porQueVisitar": "Apresenta a força da cena cervejeira artesanal de Londrina em sobrado de madeira na parte mais movimentada da Rua Paranaguá.",
     "voceSabia": "A cervejaria também opera ponto no Mercado Shangri-Lá, levando cervejas artesanais locais para o público diurno de fim de semana.",
@@ -3481,8 +3442,7 @@
     "momentos": [
       "domingo",
       "noite",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -3639,8 +3599,7 @@
     "acesso": "Fachada / área externa",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "ods": [
       "ODS11"
@@ -3697,9 +3656,9 @@
     ],
     "endereco": "Rua Cristiano Machado, 240 · Campo Belo",
     "anoMarco": "Palco de grandes espetáculos",
-    "resumo": "Um dos maiores auditórios da cidade, palco frequente de turnês nacionais de teatro, stand-up, concertos sinfônicos e festivais como o FILO.",
+    "resumo": "Auditório privado, palco frequente de turnês nacionais de teatro, stand-up, concertos sinfônicos e festivais como o FILO.",
     "porQueVisitar": "Se você vem a Londrina num fim de semana, há grande chance de encontrar uma peça nacional ou show musical em cartaz no Teatro Marista.",
-    "voceSabia": "Londrina sedia anualmente o FILO (Festival Internacional de Londrina), um dos mais antigos festivais de teatro do Brasil.",
+    "voceSabia": "Londrina sedia todo ano o FILO (Festival Internacional de Londrina), e o teatro costuma receber parte da programação.",
     "dicaPratica": "A abertura do teatro acompanha os horários de espetáculos agendados; chegue 30 minutos antes.",
     "horarios": "Aberto conforme programação de espetáculos e eventos",
     "tempoVisita": "1h30–2h30",
@@ -3707,8 +3666,7 @@
     "momentos": [
       "noite",
       "domingo",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS11"
@@ -3741,8 +3699,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -3768,7 +3725,7 @@
     "endereco": "Rod. Celso Garcia Cid, 5600 (PR-445) · Gleba Fazenda Palhano",
     "anoMarco": "Inaugurado em 1990",
     "destaque": true,
-    "resumo": "Maior polo de compras, cinemas e restaurantes do Norte do Paraná, marco urbano da expansão sul de Londrina desde 1990.",
+    "resumo": "Shopping inaugurado em 1990 na expansão sul de Londrina, com lojas, cinemas e restaurantes.",
     "porQueVisitar": "Reúne grandes restaurantes, cinemas, cafés e lojas no caminho entre a Gleba Palhano, a UEL e a saída para a PR-445.",
     "voceSabia": "O nome Catuaí homenageia uma das variedades de café mais cultivadas no Brasil, reforçando a identidade cafeeira londrinense.",
     "dicaPratica": "Fácil ponto de apoio com estacionamento, farmácias, alimentação e lazer em dias de chuva forte.",
@@ -3780,8 +3737,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -3815,8 +3771,7 @@
       "domingo",
       "noite",
       "criancas",
-      "chuva",
-      "acessivel"
+      "chuva"
     ],
     "ods": [
       "ODS8"
@@ -3878,8 +3833,7 @@
     "horarios": "Visitação externa livre todos os dias (melhor luz pela manhã)",
     "momentos": [
       "gratuito",
-      "domingo",
-      "acessivel"
+      "domingo"
     ],
     "endereco": "Complexo Empresarial Oscar Fuganti · Rua Santa Catarina, 50 (esq. Av. Celso Garcia Cid) · Centro",
     "ods": [
@@ -4010,7 +3964,7 @@
     "destaque": false,
     "anoMarco": "Tradição árabe",
     "resumo": "Casa árabe tradicional citada no Prêmio Bom Gourmet, conhecida pelas esfihas, quibes assados e crus, charutos de folha de uva e pastas frescas.",
-    "porQueVisitar": "Referência diurna da culinária sírio-libanesa perto do eixo Higienópolis–Ipanema, prática tanto para comer no local quanto para levar pratos prontos.",
+    "porQueVisitar": "Culinária sírio-libanesa de almoço perto do eixo Higienópolis–Ipanema, prática tanto para comer no local quanto para levar pratos prontos.",
     "voceSabia": "Junto ao Kiberama no Centro, o Zaki representa a continuidade da forte comunidade árabe que ajudou a moldar a gastronomia cotidiana de Londrina.",
     "dicaPratica": "Funciona em horário contínuo de segunda a sexta (10h–19h30) e aos sábados até as 16h — ideal para almoço leve ou café da tarde salgado.",
     "tempoVisita": "30 min a 1h",

@@ -28,8 +28,7 @@ export type MomentoTag =
   | 'noite'
   | 'criancas'
   | 'chuva'
-  | 'por-do-sol'
-  | 'acessivel';
+  | 'por-do-sol';
 
 export interface CategoriaMeta {
   id: CategoriaId;
