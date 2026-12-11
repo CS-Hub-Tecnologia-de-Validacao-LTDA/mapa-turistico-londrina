@@ -65,7 +65,7 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
           <button class="via-voltar" aria-label="Parada anterior" data-voltar>${icon('back',20)}</button>
           <button class="via-aula" aria-label="Aulas com fotos" data-aula>${icon('list',18)}<span>Aulas</span></button>
           <button class="via-cartao" data-postal title="Baixar cartão-postal" aria-label="Baixar cartão-postal">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>Baixar postal</span>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg><span>Postal</span>
           </button>
         </div>
         <div class="via-noticia" role="status"></div>
@@ -142,6 +142,14 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       btn.classList.toggle('via-passou',i < idx);
     });
     safeStorageSet('session',chave,e.slug);
+    // Um link da viagem acompanha a cena e sua segunda fotografia.
+    const url = new URL(location.href);
+    if (url.searchParams.has('viagem') || !url.search) {
+      url.searchParams.set('viagem',e.slug);
+      if (outra) url.searchParams.set('verso','1');
+      else url.searchParams.delete('verso');
+      history.replaceState(history.state,'',url);
+    }
   }
 
   const pararSom = () => {
