@@ -1,3 +1,4 @@
+import { lerEndereco, linkDoGuia } from '../lib/destino';
 import '../styles/album.css';
 import { ATRATIVOS_POR_ID, FOTOS, FOTOS_POR_ID, REGIOES } from '../data/catalogo';
 import { escapeHtml as h, safeHttpsUrl } from '../lib/html';
@@ -76,10 +77,10 @@ export class GaleriaModal {
       this.foto = null;
       this.par = -1;
       this.retorno = null;
-      const url = new URL(location.href);
+      const url = lerEndereco();
       if (['olhares','foto','galeria'].some(k=>url.searchParams.has(k))) {
         ['olhares','foto','galeria'].forEach(k=>url.searchParams.delete(k));
-        history.replaceState(history.state,'',url);
+        history.replaceState(history.state,'',linkDoGuia(url));
       }
     });
     dialog.addEventListener('click', e => {
@@ -221,13 +222,13 @@ export class GaleriaModal {
   }
   private tela(conteudo:string,idx:number,quantidade:number) {
     // Ao seguir um link da exposição, o endereço acompanha a obra em cartaz.
-    const url = new URL(location.href);
+    const url = lerEndereco();
     if (url.searchParams.has('olhares') || url.searchParams.has('foto')) {
       url.searchParams.delete('olhares');
       url.searchParams.delete('foto');
       if (this.par >= 0) url.searchParams.set('olhares',ensaios[this.par].slug);
       else if (this.foto) url.searchParams.set('foto',this.foto.id);
-      history.replaceState(history.state,'',url);
+      history.replaceState(history.state,'',linkDoGuia(url));
     }
     this.grade.hidden=true;
     this.palco.hidden=false;

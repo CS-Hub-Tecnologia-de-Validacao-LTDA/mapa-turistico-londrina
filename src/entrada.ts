@@ -1,4 +1,5 @@
-import { abreAtlas } from './lib/destino';
+import { tentarRecarregarPorNovaVersao } from './lib/chunkRecovery';
+import { abreAtlas, lerEndereco } from './lib/destino';
 import './styles/memorias.css';
 import '@fontsource/fraunces/latin-700.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
@@ -6,16 +7,15 @@ import './styles/capa.css';
 
 // As páginas de compartilhamento já chegam com título, foto e texto no HTML.
 // Só o atlas usa o motor de mapas. As capas e as histórias funcionam sem ele.
-let rota = document.querySelector<HTMLMetaElement>('meta[name="destino"]')?.content;
-const url = new URL(location.href);
-const caminho = /^\/(lugar|roteiro|foto|viagem|olhares|aula)\/([a-z0-9_-]+)\/(verso\/)?$/.exec(url.pathname);
-if (!rota && caminho) rota = caminho[1]+'='+caminho[2]+(caminho[3] ? '&verso=1' : '');
-if (rota) {
-  url.pathname = '/';
-  for (const [k,v] of new URLSearchParams(rota)) url.searchParams.set(k,v);
-  history.replaceState(history.state,'',url);
-}
-if (document.getElementById('app') && (rota || abreAtlas(url.searchParams))) {
+const url = lerEndereco();
+if (document.getElementById('app') && abreAtlas(url.searchParams)) {
+  // Mesmo partindo de /?mapa=1, fotos e arquivos relativos continuam na raiz
+  // ao usar pushState para endereços como /lugar/museu-historico/.
+  if (!document.querySelector('base')) {
+    const base = document.createElement('base');
+    base.href = '/';
+    document.head.prepend(base);
+  }
   document.getElementById('edicao')?.remove();
   const app = document.getElementById('app')!;
   const carregando = document.createElement('div');
@@ -23,7 +23,14 @@ if (document.getElementById('app') && (rota || abreAtlas(url.searchParams))) {
   carregando.setAttribute('role','status');
   carregando.textContent = document.title.split(' — ')[0];
   app.before(carregando);
-  import('./main').catch(() => {
+  // O primeiro módulo também pode ter mudado entre duas publicações.
+  const recuperarEntrada = (evento: Event) => {
+    if (tentarRecarregarPorNovaVersao()) evento.preventDefault();
+  };
+  window.addEventListener('vite:preloadError', recuperarEntrada);
+  import('./main').finally(() => {
+    window.removeEventListener('vite:preloadError', recuperarEntrada);
+  }).catch(() => {
     const aviso = document.createElement('p');
     aviso.className = 'erro-carregar';
     aviso.textContent = 'Não foi possível carregar o guia. ';
