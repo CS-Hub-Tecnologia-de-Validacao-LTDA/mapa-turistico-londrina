@@ -473,7 +473,7 @@ function renderizarBannerRoteiro(roteiro: Roteiro | null): void {
   elRoteiroBanner.innerHTML = `
     <div class="roteiro-banner-info">
       <span class="roteiro-banner-kicker">${roteiro.paradas.length} paradas · ${escapeHtml(roteiro.duracao)} · ${escapeHtml(roteiro.distanciaAprox)}</span>
-      <strong>${escapeHtml(roteiro.nome)}</strong>
+      <a class="roteiro-bilhete" href="/passeios/${escapeHtml(roteiro.id)}/"><strong>${escapeHtml(roteiro.nome)}</strong><span>Ver paradas e imprimir</span></a>
     </div>
     <button type="button" class="roteiro-banner-sair" id="btn-limpar-roteiro" aria-label="Sair do roteiro ativo">
       ${uiIconSvg('close', 14)} Limpar
@@ -742,6 +742,7 @@ function renderizarAbaRoteiros(): void {
 
   elPainelConteudo.innerHTML = `
     <div class="roteiros-intro">
+      <a href="/passeios/" class="roteiro-bilhetes">Escolher pelo tempo disponível</a>
       <p>Quanto tempo você tem hoje? Escolha um passeio e siga as paradas no mapa.</p>
     </div>
     <div class="roteiros-lista">
@@ -762,6 +763,7 @@ function renderizarAbaRoteiros(): void {
               <span>· ${escapeHtml(r.distanciaAprox)}</span>
             </div>
             <h3>${escapeHtml(r.nome)}</h3>
+            <a class="roteiro-folha" href="/passeios/${escapeHtml(r.id)}/">Ver paradas e imprimir</a>
             <p class="roteiro-sub">${escapeHtml(r.subtitulo)}</p>
             <p class="roteiro-desc">${escapeHtml(r.descricao)}</p>
             <div class="roteiro-foot">

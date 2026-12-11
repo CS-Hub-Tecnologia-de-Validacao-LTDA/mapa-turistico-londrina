@@ -4,6 +4,8 @@ import './styles/memorias.css';
 import '@fontsource/fraunces/latin-700.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './styles/capa.css';
+import './styles/passeios.css';
+import { montarPasseios } from './passeios';
 
 // As páginas de compartilhamento já chegam com título, foto e texto no HTML.
 // Só o atlas usa o motor de mapas. As capas e as histórias funcionam sem ele.
@@ -43,6 +45,8 @@ if (document.getElementById('app') && abreAtlas(url.searchParams)) {
   });
 } else {
   document.getElementById('app')?.remove();
+  const bilhetes = document.querySelector<HTMLElement>('[data-passeios]');
+  if (bilhetes) montarPasseios(bilhetes);
   const compartilhar = document.querySelector<HTMLButtonElement>('#enviar');
   const mensagem = document.getElementById('aviso-envio');
   if (compartilhar && mensagem && (navigator.share || navigator.clipboard)) {

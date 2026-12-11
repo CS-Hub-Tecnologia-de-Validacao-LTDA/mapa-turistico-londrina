@@ -1,6 +1,7 @@
 // Pré-renderização dos links. Executar depois do Vite, sem servidor, API ou fetch externo.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { passeios } from './passeios.mjs';
 import { imprimir } from './gravura.mjs';
 import assert from 'node:assert/strict';
 
@@ -20,9 +21,10 @@ const raiz = 'dist/previas';
 mkdirSync(raiz,{recursive:true});
 
 async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {verso=false,html='',chamada=titulo}={}) {
-  assert.match(slug,/^[a-z0-9_-]+$/);
+  const indice = tipo === 'passeios' && slug === '';
+  if (!indice) assert.match(slug,/^[a-z0-9_-]+$/);
   assert(titulo && descricao && etiqueta, [tipo,slug,titulo,descricao,etiqueta].join(' '));
-  const path = '/'+tipo+'/'+slug+(verso?'/verso/':'/');
+  const path = indice ? '/passeios/' : '/'+tipo+'/'+slug+(verso?'/verso/':'/');
   assert(!links.has(path),path);
   links.add(path);
   const destino = tipo+'='+slug+(verso?'&verso=1':'');
@@ -90,6 +92,8 @@ if (ld) {
   const { memorias } = await import('./memorias.mjs');
   await memorias({ler,h,fotos,lugares,publicar});
 }
+
+await passeios({ler,h,fotos,lugares,publicar,ld,dominio,local});
 
 for (const m of pagina.matchAll(/href="(\/[a-z-]+\/[^"]+)"/g)) {
   const path = m[1].split('?')[0];
