@@ -74,7 +74,7 @@ export class PortfolioComturModal {
         <div class="modal-header">
           <div>
             <span class="modal-kicker">Bem Público Digital Aberto · Londrina, PR</span>
-            <h2>Visite Londrina — Projeto &amp; Parcerias</h2>
+            <h2>Te Amo Londrina — Projeto &amp; Parcerias</h2>
           </div>
           <button type="button" class="modal-fechar" aria-label="Fechar janela institucional" data-fechar>
             ${uiIconSvg('close', 18)}
@@ -172,7 +172,7 @@ export class PortfolioComturModal {
         <section class="comtur-secao neutralidade-box">
           <h3>Neutralidade Editorial &amp; Inclusão Aberta do Trade</h3>
           <p>
-            O <strong>Visite Londrina</strong> não pratica ranking pago nem cobra taxa de adesão. A curadoria inicial de cafés, mercados, feiras, restaurantes e bares segue <strong>três critérios objetivos</strong>: (1) longevidade e memória local, (2) reconhecimento público independente (<em>Rota do Café PR</em>, <em>Comida di Buteco</em>, <em>Prêmio Bom Gourmet</em>, <em>Thai Select</em>, Vilas Culturais) e (3) equilíbrio geográfico nas 7 regiões e 9 distritos.
+            O <strong>Te Amo Londrina</strong> não pratica ranking pago nem cobra taxa de adesão. A curadoria inicial de cafés, mercados, feiras, restaurantes e bares segue <strong>três critérios objetivos</strong>: (1) longevidade e memória local, (2) reconhecimento público independente (<em>Rota do Café PR</em>, <em>Comida di Buteco</em>, <em>Prêmio Bom Gourmet</em>, <em>Thai Select</em>, Vilas Culturais) e (3) equilíbrio geográfico nas 7 regiões e 9 distritos.
           </p>
           <p>
             Qualquer estabelecimento ou iniciativa cultural regularizada de Londrina pode solicitar <strong>inclusão gratuita, atualização de horário, envio de foto própria autorizada ou remoção imediata</strong> pelo canal editorial aberto — com convite permanente à co-curadoria junto ao <strong>COMTUR</strong>, <strong>CODEL</strong>, <strong>LCVB</strong> e <strong>ABRASEL</strong>.
@@ -182,7 +182,7 @@ export class PortfolioComturModal {
         <section class="comtur-secao">
           <h3>Ativos permanentes para o ecossistema de Londrina</h3>
           <p>
-            Construído sobre dados municipais oficiais (divisas dos 9 distritos da Lei nº 13.718 / IPPUL) em complementaridade com o portal estadual <em>Viaje Paraná</em> e o projeto irmão <a href="https://ncs.org.br/londrina-2d/" target="_blank" rel="noopener noreferrer">Londrina 2D ${uiIconSvg('external', 12)}</a>, o <strong>Visite Londrina</strong> entrega cinco frentes práticas ao trade e à gestão pública:
+            Construído sobre dados municipais oficiais (divisas dos 9 distritos da Lei nº 13.718 / IPPUL) em complementaridade com o portal estadual <em>Viaje Paraná</em> e o projeto irmão <a href="https://ncs.org.br/londrina-2d/" target="_blank" rel="noopener noreferrer">Londrina 2D ${uiIconSvg('external', 12)}</a>, o <strong>Te Amo Londrina</strong> entrega cinco frentes práticas ao trade e à gestão pública:
           </p>
           <ul class="ativos-lista">
             <li><strong>Atlas Terra Roxa + Satélite Híbrido (e Modo 2D automático):</strong> alternância em um toque entre mapa editorial e imagem aérea com nomes de ruas sempre legíveis por cima, operando inclusive em celulares e navegadores sem WebGL.</li>
@@ -199,12 +199,12 @@ export class PortfolioComturModal {
       `;
     } else if (this.abaAtiva === 'parceiros') {
       const msgMidiaKit =
-        'Olá! Vi o guia interativo Visite Londrina e gostaria de receber o Mídia Kit / proposta de parceria para empresas ou hotéis.';
+        'Olá! Vi o guia interativo Te Amo Londrina e gostaria de receber o Mídia Kit / proposta de parceria para empresas ou hotéis.';
       body.innerHTML = `
         <section class="comtur-secao">
           <h3>Para Hotéis, Cafés, Congressos e Empresas Parceiras</h3>
           <p>
-            Quem gerencia um hotel, restaurante ou congresso em Londrina conhece a pergunta de todo check-in: <em>“o que dá para fazer hoje à tarde ou à noite por aqui?”</em>. Colocar o <strong>Visite Londrina</strong> na recepção <strong>alivia perguntas repetitivas da equipe, melhora a experiência e a nota do hóspede no Booking/Google</strong> e conecta marcas locais ao visitante no exato momento em que ele decide onde ir.
+            Quem gerencia um hotel, restaurante ou congresso em Londrina conhece a pergunta de todo check-in: <em>“o que dá para fazer hoje à tarde ou à noite por aqui?”</em>. Colocar o <strong>Te Amo Londrina</strong> na recepção <strong>alivia perguntas repetitivas da equipe, melhora a experiência e a nota do hóspede no Booking/Google</strong> e conecta marcas locais ao visitante no exato momento em que ele decide onde ir.
           </p>
 
           <div class="apoiadores-slots">
@@ -287,7 +287,7 @@ export class PortfolioComturModal {
             <a class="btn-primario" href="${escapeHtml(urlWhatsAppEquipe(msgMidiaKit))}" target="_blank" rel="noopener noreferrer">
               ${uiIconSvg('share', 15)} Falar no WhatsApp (43) 99671-9999
             </a>
-            <a class="btn-secundario" href="mailto:contato@simprax.ai?subject=${encodeURIComponent('Parceria Visite Londrina — Mídia Kit / Ponto Anfitrião')}">
+            <a class="btn-secundario" href="mailto:contato@simprax.ai?subject=${encodeURIComponent('Parceria Te Amo Londrina — Mídia Kit / Ponto Anfitrião')}">
               Enviar e-mail direto
             </a>
           </div>
@@ -506,8 +506,8 @@ export class PortfolioComturModal {
       const detalhes = body.querySelector<HTMLTextAreaElement>('#colab-detalhes')?.value.trim() || '';
       const autor = body.querySelector<HTMLInputElement>('#colab-autor')?.value.trim() || 'Não informado';
       return {
-        assunto: `[Visite Londrina] ${assunto || tipo}`,
-        texto: `Sugestão para o Guia Visite Londrina\n\nTipo: ${tipo}\nLugar/Assunto: ${assunto}\nEnviado por: ${autor}\n\nDetalhes e créditos:\n${detalhes}`,
+        assunto: `[Te Amo Londrina] ${assunto || tipo}`,
+        texto: `Sugestão para o Guia Te Amo Londrina\n\nTipo: ${tipo}\nLugar/Assunto: ${assunto}\nEnviado por: ${autor}\n\nDetalhes e créditos:\n${detalhes}`,
       };
     };
 

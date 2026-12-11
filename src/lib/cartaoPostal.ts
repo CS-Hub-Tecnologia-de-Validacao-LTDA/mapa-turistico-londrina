@@ -760,7 +760,7 @@ export function compartilharOuBaixarPostal(
           if (!navigator.canShare || navigator.canShare({ files: [arquivo] })) {
             await navigator.share({
               title: 'Cartão-Postal de Londrina',
-              text: 'Meu cartão-postal do guia interativo Visite Londrina!',
+              text: 'Meu cartão-postal do guia interativo Te Amo Londrina!',
               files: [arquivo],
             });
             resolve('Cartão-postal compartilhado!');

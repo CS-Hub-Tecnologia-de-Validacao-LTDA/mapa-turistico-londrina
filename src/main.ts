@@ -17,7 +17,7 @@ import {
   urlWhatsAppTexto,
 } from './data/catalogo';
 import { distanciaKm, formatarDistancia } from './lib/geo';
-import { escapeHtml, safeStorageGet, safeStorageSet } from './lib/html';
+import { escapeHtml, safeStorageGet } from './lib/html';
 import { type UiIconNome, iconeCategoriaSvg, marcaLondrinaSvg, uiIconSvg } from './lib/icones';
 import { alternarCarimbo, carregarPassaporte } from './lib/passaporte';
 import type { Atrativo, CategoriaId, EstadoPassaporte, FotoRegistro, MomentoTag, RegiaoId, Roteiro } from './types';
@@ -94,7 +94,7 @@ const elContadorPassaporte = document.getElementById('contador-passaporte')!;
 const elMobileSheetLabel = document.getElementById('mobile-sheet-label')!;
 const elBtnToggleSheet = document.getElementById('btn-toggle-sheet') as HTMLButtonElement;
 const elToast = document.getElementById('toast')!;
-const elBoasVindas = document.getElementById('boas-vindas-card')!;
+const travessia = document.getElementById('travessia') as HTMLDialogElement;
 
 // Injeta ícones SVG autorais no shell estático
 document.getElementById('brand-mark-slot')!.innerHTML = marcaLondrinaSvg(32);
@@ -105,7 +105,7 @@ document.getElementById('ico-satelite')!.innerHTML = uiIconSvg('satellite', 15);
 document.getElementById('ico-layers')!.innerHTML = uiIconSvg('layers', 15);
 document.getElementById('ico-recolher')!.innerHTML = uiIconSvg('back', 15);
 document.getElementById('ico-reabrir')!.innerHTML = uiIconSvg('list', 15);
-document.getElementById('btn-fechar-boas-vindas')!.innerHTML = uiIconSvg('close', 15);
+document.getElementById('ico-viagem')!.innerHTML = uiIconSvg('route', 17);
 document.getElementById('tab-roteiros')!.textContent = `Roteiros (${ROTEIROS.length})`;
 
 // Toast no Top Layer via Popover API (renderiza SEMPRE acima de <dialog>::backdrop!)
@@ -816,7 +816,7 @@ function renderizarAbaRoteiros(): void {
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({
-            title: `${r.nome} — Visite Londrina`,
+            title: `${r.nome} — Te Amo Londrina`,
             text: `${r.nome} (${r.duracao}, ${r.distanciaAprox}) — ${r.subtitulo}`,
             url: urlRoteiro,
           });
@@ -1036,26 +1036,30 @@ function inicializarEventosGlobais(): void {
   // Boas-vindas opcionais na 1ª visita
   const params = new URLSearchParams(window.location.search);
   const temDeepLink = params.has('lugar') || params.has('roteiro');
-  const jaViu = safeStorageGet('session', 'visite-londrina-boas-vindas-v2') === '1';
-
-  const fecharBoasVindas = () => {
-    if (elBoasVindas.hidden) return;
-    elBoasVindas.hidden = true;
-    safeStorageSet('session', 'visite-londrina-boas-vindas-v2', '1');
-  };
-
-  if (!temDeepLink && !jaViu) {
-    elBoasVindas.hidden = false;
+  let abrirViagem: ((slug?: string, verso?: boolean) => void) | undefined;
+  async function viajar(slug?: string) {
+    try {
+      const { montarTravessia } = await import('./components/Travessia');
+      abrirViagem ??= montarTravessia(travessia, {
+        lugar: (a) => selecionarAtrativo(a, true),
+        galeria: (f) => void abrirGaleria(f),
+        percurso: () => {
+          estado.abaPainel = 'roteiros';
+          atualizarAbasPainelUI();
+          ativarRoteiro('um-dia-em-londrina');
+          if (window.innerWidth < 960) definirSheetMobile(true);
+        },
+      });
+      if (!document.querySelector('dialog[open]')) abrirViagem(slug, params.get('verso') === '1' && !!slug);
+    } catch {
+      mostrarToast('A viagem fotográfica precisa de conexão. O mapa continua disponível.');
+    }
   }
-
-  document.getElementById('btn-fechar-boas-vindas')?.addEventListener('click', fecharBoasVindas);
-  document.getElementById('btn-comecar-explorar')?.addEventListener('click', fecharBoasVindas);
-  document.getElementById('btn-comecar-roteiro')?.addEventListener('click', () => {
-    fecharBoasVindas();
-    estado.abaPainel = 'roteiros';
-    atualizarAbasPainelUI();
-    ativarRoteiro('um-dia-em-londrina');
-  });
+  document.getElementById('btn-viagem')?.addEventListener('click', () => void viajar());
+  if (!temDeepLink && !params.has('cidade') && !params.has('mapa') && !params.has('origem') && !params.has('satelite') &&
+      (params.has('viagem') || !safeStorageGet('session', 'te-amo-londrina-travessia'))) {
+    void viajar(params.get('viagem') || undefined);
+  }
 
   // Botão Voltar do navegador sincroniza TANTO ?lugar= QUANTO ?roteiro=
   window.addEventListener('popstate', () => {
@@ -1088,7 +1092,7 @@ function inicializarEventosGlobais(): void {
 
   // Escape em pilha
   window.addEventListener('keydown', (ev) => {
-    if (ev.key !== 'Escape') return;
+    if (ev.key !== 'Escape' || travessia.open || document.querySelector('#minha-cidade[open]')) return;
     if (elDialogPassaporte.open || elDialogComtur.open || elDialogGaleria.open) return;
     if (!popoverCamadas.hidden) {
       popoverCamadas.hidden = true;
@@ -1099,9 +1103,7 @@ function inicializarEventosGlobais(): void {
       fecharFichaLimpa(true);
       return;
     }
-    if (!elBoasVindas.hidden) {
-      fecharBoasVindas();
-    }
+
   });
 }
 

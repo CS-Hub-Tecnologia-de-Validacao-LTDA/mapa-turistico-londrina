@@ -26,6 +26,7 @@ const ACESSOS_VALIDOS = new Set([
   'Somente em eventos/jogos',
   'Consumo local',
   'Ingressos / agendamento',
+  'Acesso restrito',
 ]);
 const MOMENTOS_VALIDOS = new Set(['gratuito', 'domingo', 'noite', 'criancas', 'chuva', 'por-do-sol']);
 const PRECOS_VALIDOS = new Set(['Gratuito', '$', '$$', '$$$']);
@@ -281,4 +282,38 @@ test('integridade factual, jurídica e WCAG AA crítica (v3)', () => {
   assert.ok(!/<button[^>]*>[\s\S]*?<h1/i.test(html), 'HTML5 válido: <h1> não pode ficar dentro de <button>');
   assert.ok(html.includes('rel="canonical" href="https://teamolondrina.com.br/"'), 'link rel=canonical oficial obrigatório');
   assert.ok(html.includes('https://teamolondrina.com.br/og-visite-londrina.png'), 'og:image absoluto oficial obrigatório');
+});
+
+test('Travessia tem capítulos identificáveis e todas as imagens levam a fichas', () => {
+  const etapas = lerJson('src/data/travessia.json');
+  const imagens = lerJson('src/data/fotos.json').fotos;
+  const ids = new Set(lerJson('src/data/atrativos.json').map(a => a.id));
+  assert.equal(new Set(etapas.map(e => e.slug)).size, etapas.length);
+  for (const e of etapas) {
+    assert.match(e.slug, /^[a-z0-9-]+$/);
+    assert.ok(e.ponto >= 0 && e.ponto <= 100 && e.texto && e.assunto);
+    if (e.outra) assert.ok(e.antes && e.depois && e.reverso && e.foto !== e.outra);
+    for (const id of [e.foto, e.outra].filter(Boolean)) {
+      const f = imagens.find(foto => foto.id === id);
+      assert.ok(f && f.autor && f.licenca && ids.has(f.espaco), id);
+    }
+  }
+});
+
+test('As correspondências Paraná e Londrina têm destinos únicos', () => {
+  const pares = Object.entries(lerJson('src/data/atlas-irmaos.json'));
+  assert.ok(pares.length >= 12);
+  assert.equal(new Set(pares.map(([,id]) => id)).size, pares.length);
+  const lugares = lerJson('src/data/atrativos.json');
+  for (const [estado,cidade] of pares) {
+    assert.match(estado, /^lnd-[a-z0-9-]+$/);
+    assert.match(cidade, /^[a-z0-9-]+$/);
+    assert.ok(lugares.some(a => a.id === cidade), cidade);
+  }
+});
+
+test('Apucaraninha é referência de leitura e fica fora dos roteiros de visita', () => {
+  const id = 'salto-apucaraninha';
+  assert.equal(atrativos.find(a => a.id === id)?.acesso, 'Acesso restrito');
+  for (const r of roteiros) assert.ok(!r.paradas.includes(id), r.id);
 });

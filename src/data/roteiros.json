@@ -159,14 +159,14 @@
   },
   {
     "id": "expedicao-sul-rural",
-    "nome": "Expedição Sul Rural & Apucaraninha",
-    "subtitulo": "Mata dos Godoy, distritos históricos e cânion de 116 metros",
+    "nome": "Expedição Sul Rural",
+    "subtitulo": "Mata dos Godoy e distritos históricos",
     "cor": "#4B612A",
-    "duracao": "Dia inteiro (7h a 8h)",
-    "distanciaAprox": "170 km (ida e volta)",
+    "duracao": "Dia inteiro",
+    "distanciaAprox": "Variável conforme os acessos",
     "perfil": "Estrada panorâmica, natureza e história rural",
     "modo": "Carro (PR-538 e PR-445)",
-    "descricao": "Um dia inteiro pelo sul profundo de Londrina: Espírito Santo (memória da Venda do Alto), Mata dos Godoy e São Luiz pela PR-538, depois ligação por estrada rural (ou retorno à PR-445) passando por Irerê, Guaravera e Lerroville até a divisa com Tamarana no Salto do Apucaraninha.",
+    "descricao": "Um percurso de Espírito Santo e Mata dos Godoy a São Luiz, Irerê, Guaravera e Lerroville. Compare as paisagens rurais e os diferentes núcleos do distrito. Consulte as condições de estrada e de visita ao parque.",
     "ods": [
       "ODS8",
       "ODS10",
@@ -178,8 +178,7 @@
       "sao-luiz",
       "irere",
       "guaravera",
-      "lerroville",
-      "salto-apucaraninha"
+      "lerroville"
     ]
   },
   {

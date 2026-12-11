@@ -89,7 +89,7 @@ export class GaleriaModal {
     this.dialog.querySelector('[data-fechar-galeria]')?.addEventListener('click', () => this.fechar());
     this.dialog.querySelector('#btn-galeria-colaborar')?.addEventListener('click', () => {
       this.fechar();
-      this.onAbrirColaboracao('Envio de fotografia para a Galeria do Visite Londrina');
+      this.onAbrirColaboracao('Envio de fotografia para a Galeria do Te Amo Londrina');
     });
 
     const botoesFiltro = Array.from(this.dialog.querySelectorAll<HTMLButtonElement>('[data-reg]'));

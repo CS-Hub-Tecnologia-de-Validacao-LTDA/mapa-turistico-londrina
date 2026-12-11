@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Visite Londrina — Guia &amp; Mapa Turístico Interativo</title>
+    <title>Te Amo Londrina — Guia &amp; Mapa Turístico Interativo</title>
     <meta
       name="description"
       content="O que fazer em Londrina hoje: mapa turístico interativo aberto com modo Satélite Híbrido (ruas e nomes sobre imagem aérea), 121 lugares nas 7 regiões e 9 distritos, 13 roteiros prontos (incluindo Rota Negra e Indígena, patrimônio, cafés especiais, botecos e natureza), 93 fotos públicas auditadas e Passaporte Pé-Vermelho."
     />
-    <meta property="og:title" content="Visite Londrina — Guia &amp; Mapa Turístico Interativo" />
+    <meta property="og:title" content="Te Amo Londrina — Guia &amp; Mapa Turístico Interativo" />
     <meta
       property="og:description"
       content="Lago Igapó, obras de Vilanova Artigas e Niemeyer, cafés especiais, botecos raiz, culinária imigrante, parques de Mata Atlântica e os 9 distritos em um só mapa aberto."
@@ -19,7 +19,7 @@
     <meta property="og:image" content="https://teamolondrina.com.br/og-visite-londrina.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Visite Londrina — Guia e Mapa Turístico Interativo com Jardim Botânico, Salto do Apucaraninha e Catedral Metropolitana" />
+    <meta property="og:image:alt" content="Te Amo Londrina — Guia e Mapa Turístico Interativo com Jardim Botânico, Salto do Apucaraninha e Catedral Metropolitana" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#983622" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -41,7 +41,7 @@
             <button type="button" class="brand-btn" id="btn-reset-home" title="Ver Londrina inteira no mapa">
               <span class="brand-mark" id="brand-mark-slot" aria-hidden="true"></span>
               <span class="brand-text">
-                <span class="brand-title">Visite Londrina</span>
+                <span class="brand-title">Te Amo Londrina</span>
                 <span class="brand-sub">Guia Turístico Interativo · PR</span>
               </span>
             </button>
@@ -74,6 +74,9 @@
 
           <!-- Barra compacta de controles do mapa -->
           <div class="mapa-controles-stack" id="mapa-controles-stack">
+            <button type="button" class="mapa-ctrl-btn" id="btn-viagem" title="Viagem fotográfica" aria-label="Retomar a viagem fotográfica">
+              <span id="ico-viagem" aria-hidden="true"></span><span class="ctrl-label">Viagem</span>
+            </button>
             <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Perto de mim — localizar minha posição">
               <span id="ico-gps" aria-hidden="true"></span>
               <span class="ctrl-label">Perto de mim</span>
@@ -105,19 +108,6 @@
             </div>
           </div>
 
-          <!-- Boas-vindas compactas na 1ª visita -->
-          <div class="boas-vindas-card" id="boas-vindas-card" hidden>
-            <button type="button" class="boas-vindas-fechar" id="btn-fechar-boas-vindas" aria-label="Fechar boas-vindas"></button>
-            <span class="boas-vindas-kicker">Guia de bolso · Londrina, PR</span>
-            <h2>O que fazer em Londrina hoje</h2>
-            <p id="boas-vindas-texto">
-              121 lugares nas 7 regiões e 9 distritos, 13 roteiros prontos — do Centro Modernista à Rota Negra e Indígena, cafés especiais e botecos — e mapa com modo Satélite Híbrido.
-            </p>
-            <div class="boas-vindas-acoes">
-              <button type="button" class="btn-primario" id="btn-comecar-roteiro">Ver roteiro de 1 dia</button>
-              <button type="button" class="btn-secundario" id="btn-comecar-explorar">Abrir mapa livre</button>
-            </div>
-          </div>
         </section>
 
         <!-- Caderno de Campo flutuante (Desktop) / Bottom Sheet (Mobile) -->
@@ -177,6 +167,7 @@
         <!-- Gaveta de detalhes do atrativo selecionado -->
         <aside class="ficha-drawer" id="ficha-drawer" aria-hidden="true" aria-label="Detalhes do atrativo"></aside>
       </main>
+      <dialog id="travessia" data-rede="londrina" aria-label="Viagem fotográfica"></dialog>
 
       <!-- Modais nativos <dialog> (focus trap, Escape e Top Layer nativos) -->
       <dialog class="modal-dialog" id="dialog-passaporte" aria-label="Passaporte Pé-Vermelho"></dialog>

@@ -99,7 +99,7 @@ export interface Atrativo {
   dicaPratica: string;
   horarios: string;
   tempoVisita: string;
-  acesso: 'Gratuito' | 'Fachada / área externa' | 'Somente em eventos/jogos' | 'Consumo local' | 'Ingressos / agendamento';
+  acesso: 'Gratuito' | 'Fachada / área externa' | 'Somente em eventos/jogos' | 'Consumo local' | 'Ingressos / agendamento' | 'Acesso restrito';
   acessibilidade?: string;
   momentos: MomentoTag[];
   ods: OdsCodigo[];
