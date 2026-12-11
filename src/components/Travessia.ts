@@ -9,7 +9,7 @@ import '../styles/travessia.css';
 
 type Acoes = {
   lugar: (a: Atrativo) => void;
-  galeria: (f: FotoRegistro | null) => void;
+  galeria: (f: FotoRegistro | null, ensaio?: string) => void;
   percurso: () => void;
 };
 const foto = (id: string) => FOTOS_POR_ID.get(id)!;
@@ -43,11 +43,13 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
   const pontos = paradas.map((a) => ponto(a.coords));
   dialog.innerHTML = `
     <div class="via-palco" tabindex="-1" autofocus>
-      <div class="via-fundo"></div>
+      <button class="via-fundo" type="button" data-cena aria-label="Ampliar a fotografia"></button>
+      <img class="via-carimbo" src="./carimbo.svg" alt="" />
       <header class="via-topo">
         <div class="via-marca">${marcaLondrinaSvg(43)}<div>Te Amo Londrina<small><a href="https://teamoparana.com.br/?viagem=londrina">Conheça o Paraná ${icon('arrowRight',12)}</a></small></div></div>
         <div class="via-acoes">
 
+          <button class="via-dupla" data-dupla>${icon('layers',18)} Dois olhares</button>
           <button data-som aria-pressed="false" aria-label="Trilha sonora original" title="Ligar ou desligar a trilha original">
             <span class="via-onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
             <span class="via-som-legenda">Som</span>
@@ -81,6 +83,7 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       <div class="via-legenda"></div>
       <nav class="via-indice" aria-label="Escolher parada da viagem">
         ${etapas.map((e,i) => `<button data-parada="${i}" aria-label="${numero(i)} · ${h(e.titulo)}">
+          <img class="via-filme" src="./${h(foto(e.foto).arquivo)}" alt="" fetchpriority="low" loading="lazy"/>
           <span class="via-n">${numero(i)}</span><span class="via-nome">${h(e.titulo)}</span>
 
         </button>`).join('')}
@@ -128,6 +131,7 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       </div>
       <p>${h(outra ? e.reverso! : e.texto)}</p>
     </div>`;
+    el('.via-fundo').setAttribute('aria-label','Ampliar foto. ' + f.legenda);
     el('.via-legenda').innerHTML = `<button data-inteira>${icon('camera',15)} ${h(f.autor)} · ${h(f.dataTexto)}</button>
         <a href="${h(safeHttpsUrl(f.licencaUrl) || '#')}" target="_blank" rel="noopener noreferrer">${h(f.licenca)}</a>`;
     el('[data-seguir]').innerHTML = `${idx < etapas.length-1 ? 'Próxima parada' : 'Explorar roteiros'} ${icon('arrowRight',20)}`;
@@ -160,9 +164,13 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       mostrar(idx,!outra);
       el('[data-virar]').focus({preventScroll:true});
     }
+    if ('dupla' in d) {
+      pararSom();
+      acoes.galeria(null, 'agua');
+    }
     if ('mapa' in d) dialog.close();
     if ('lugar' in d) { dialog.close(); acoes.lugar(ficha(atual().id)); }
-    if ('galeria' in d || 'inteira' in d) { dialog.close(); acoes.galeria('inteira' in d ? atual() : null); }
+    if ('galeria' in d || 'inteira' in d || 'cena' in d) { pararSom(); acoes.galeria('galeria' in d ? null : atual()); }
     if ('aula' in d) { window.location.assign('https://teamoparana.com.br/?aula=' + encodeURIComponent(e.aula)); }
     if ('som' in d) {
       if (b.getAttribute('aria-pressed') === 'true') pararSom();
@@ -194,13 +202,23 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       if ((ev.target as HTMLElement).hasAttribute('data-parada')) el(`[data-parada="${idx}"]`).focus();
     }
   });
+  let ultimoGesto = -Infinity;
+  dialog.addEventListener('click', ev => {
+    if (ev.detail && performance.now() - ultimoGesto < 350) {
+      ev.stopImmediatePropagation();
+      ev.preventDefault();
+    }
+  },true);
   let toque: Touch | undefined;
   dialog.addEventListener('touchstart', (ev) => { toque = ev.touches.length === 1 ? ev.touches[0] : undefined; }, {passive:true});
   dialog.addEventListener('touchend', (ev) => {
     if (!toque) return;
     const dx = ev.changedTouches[0].clientX - toque.clientX;
     const dy = ev.changedTouches[0].clientY - toque.clientY;
-    if (Math.abs(dx) > Math.max(58, Math.abs(dy)*2)) mostrar(idx + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > Math.max(58, Math.abs(dy)*2)) {
+      ultimoGesto = performance.now();
+      mostrar(idx + (dx < 0 ? 1 : -1));
+    }
     toque = undefined;
   }, {passive:true});
   document.addEventListener('visibilitychange', () => { if (document.hidden) pararSom(); });

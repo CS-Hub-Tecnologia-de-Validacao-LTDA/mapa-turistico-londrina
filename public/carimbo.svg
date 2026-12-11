@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke="#953820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <path id="norte" d="M20 81a60 60 0 0 1 120 0"/>
+  <path id="sul" d="M10 80a70 70 0 0 0 140 0"/>
+  <clipPath id="b"><circle cx="80" cy="80" r="51"/></clipPath>
+ </defs>
+ <circle cx="80" cy="80" r="76" stroke-width="2.8"/>
+ <circle cx="80" cy="80" r="72.5" stroke-width=".8" stroke-dasharray="1 2"/>
+ <circle cx="80" cy="80" r="53"/>
+ <g font-family="Georgia,serif" font-weight="bold" font-size="16" letter-spacing="3.1" text-anchor="middle" fill="#953820" stroke="none">
+  <text><textPath href="#norte" startOffset="50%">TE AMO LONDRINA</textPath></text>
+  <text font-size="14" letter-spacing="3.5"><textPath href="#sul" startOffset="50%">NORTE DO PARANÁ</textPath></text>
+  <path d="m17 75 1.6 4.4 4.4 1.6-4.4 1.6L17 87l-1.6-4.4L11 81l4.4-1.6ZM143 75l1.6 4.4 4.4 1.6-4.4 1.6L143 87l-1.6-4.4L137 81l4.4-1.6Z"/>
+ </g>
+ <g clip-path="url(#b)">
+<circle cx="100" cy="50" r="15" stroke="none" fill="#d8862c"/>
+  <path d="M20 97L21 78 50 78 80 48 110 78 142 78 140 108 25 108Z" fill="#fff6dd"/>
+  <path d="M19 75H49L80 43 111 75H142M47 108V79L80 48 113 79V108M59 108V81L80 61 101 81V108" stroke-width="3"/>
+  <path d="M67 108V85C66 69 94 69 93 85V108M67 86H93M80 73V108M74 76V108M87 76V108M65 91H94M50 103H57M103 103H111"/>
+  <path d="M32 85h8v15h-8zM119 85h8v15h-8z" fill="#953820"/>
+  <path d="M26 112H134M73 113L33 134M87 113L127 134M76 113L46 134M84 113L114 134M63 117H98M54 123H106M41 131H117M40 62Q45 59 48 64Q51 58 56 60M56 45Q62 42 65 47Q67 42 71 43"/>
+ </g>
+</svg>

@@ -36,3 +36,9 @@ pnpm dev
 ## Licenciamento
 
 Ver [`LICENSE.md`](LICENSE.md): código sob MIT, cartografia sob OpenStreetMap ODbL 1.0 + Lei Municipal 13.718, camada opcional de Satélite Híbrido sob Esri Master Agreement (uso público não comercial com atribuição obrigatória) e 100% das fotografias publicadas sob licença aberta verificada (`CC0 1.0`, Domínio Público, `CC BY`, `CC BY-SA`).
+
+## Edição fotográfica
+
+A galeria em `?galeria=1` aceita uma obra por `?foto=ID`. A exposição [Dois olhares](https://teamolondrina.com.br/?olhares=agua) tem oito pares. Cada site hospeda as próprias fotografias. A exposição consulta apenas imagens públicas da pasta `/fotos/` do domínio irmão, sem enviar o endereço de origem. A autoria, a licença e a fonte ficam ao lado da imagem. Ao editar uma obra exposta, sincronize as duas cópias de `src/data/olhares.json` e valide ambas com `pnpm test`.
+
+A tipografia manuscrita Caveat é distribuída com a licença SIL Open Font License em `public/fontes/OFL-Caveat.txt`. Os carimbos são desenhos vetoriais do projeto.
