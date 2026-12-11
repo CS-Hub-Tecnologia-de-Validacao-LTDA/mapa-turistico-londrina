@@ -51,6 +51,12 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   if (foto) doc = doc.replace('</head>',()=>`<link rel="license" href="${h(foto.licencaUrl)}" />
     <meta name="credit" content="${h(foto.autor+' · '+foto.origem)}" />
   </head>`);
+  // Os fragmentos do SVG (contorno, lente e hachura) pertencem ao próprio atlas.
+  // Só os arquivos do Vite, ícones e fontes precisam partir da raiz.
+  if (tipo === 'atlas') {
+    doc=doc.replace('<base href="/" />','').replaceAll('href="./','href="/').replaceAll('src="./','src="/');
+    assert(!doc.includes('<base '), 'O desenho deve referenciar a própria página');
+  }
   if (estilo) doc=doc.replace('</head>',()=>`<link rel="stylesheet" href="${h(estilo)}" /></head>`);
   if (html) {
     doc = doc.replace(/<body>[\s\S]*?<\/body>/,()=>'<body>'+html+'</body>');
