@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "estacao",
+    "lugar": "museu-historico",
+    "selo": "Estação ferroviária",
+    "titulo": "De que lado chega a saudade?",
+    "texto": "Na planta da estação, uma ponta do prédio era para as malas que chegavam. A outra, para as que iam embora. Entre as duas cabiam um guarda-malas e um bar-café.",
+    "detalhe": "A segunda estação de Londrina abriu em julho de 1950. Na fotografia de Yutaka Yasunaka, há caminhões à espera diante dela. Abra a foto do museu e procure o telhado mais alto. Agora vire a página e olhe a rua de dentro do prédio.",
+    "pergunta": "Se alguém descesse do trem hoje, o que você mostraria primeiro?",
+    "fotos": ["museu-historico-fachada-2026-guerra", "museu-historico-interior-2026-aragao"],
+    "virar": "Olhar de dentro",
+    "fonte": "A estação nos anos 1950 e a planta do edifício · Boletim do Museu Histórico de Londrina, n.º 28, figuras 6 a 9",
+    "url": "https://sites.uel.br/museu/wp-content/uploads/2024/11/Boletim-museu-historico-de-londrina.pdf#page=19"
+  },
+  {
+    "slug": "rodoviaria",
+    "lugar": "museu-de-arte",
+    "selo": "Antiga rodoviária",
+    "titulo": "Um namoro na rodoviária",
+    "texto": "Os noivos embarcavam de ônibus e tiravam uma foto antes de viajar. José Antonio Morini, o Zé Galante, conhecia bem o costume. Era fotógrafo.",
+    "detalhe": "Quando se interessou por uma moça, convidou o grupo dela para tirar fotos na rodoviária. Ali os dois conseguiram conversar. Vieram sete anos de namoro e o casamento. Os ônibus foram embora. Sob a mesma cobertura ficou o Museu de Arte.",
+    "citacao": "até a minha mulher eu conheci pelo visor da máquina.",
+    "autor": "José Antonio Morini, o Zé Galante",
+    "pergunta": "Qual lugar da cidade ainda guarda o começo de uma história sua?",
+    "fotos": ["museu-de-arte-2026-nakai", "museu-de-arte-piso-superior-2026-nakai"],
+    "virar": "Subir a rampa",
+    "fonte": "O relato de Zé Galante e a rodoviária na década de 1950 · Museu Histórico de Londrina, Documenta 6, pp. 46–47",
+    "url": "https://sites.uel.br/museu/wp-content/uploads/2023/07/Documenta_6.pdf#page=25"
+  },
+  {
+    "slug": "ouro-verde",
+    "lugar": "cine-ouro-verde",
+    "selo": "Cine Teatro Ouro Verde",
+    "titulo": "A cadeira ao lado",
+    "texto": "Quem olha do palco vê uma sala vazia. Quem olha da plateia vê cabos, cortinas e luz. Cassia Naomi Nakai fotografou os dois lados do Ouro Verde no mesmo dia, em junho de 2010.",
+    "detalhe": "Em 2012 o teatro pegou fogo. Nos cinco anos até a reabertura, o Festival Internacional de Música levou parte dos concertos para igrejas e outros espaços de Londrina. Há uma sala que só existe nessas fotografias e na lembrança de quem entrou ali antes do incêndio.",
+    "pergunta": "Para quem você guardaria a cadeira ao lado?",
+    "fotos": ["cine-ouro-verde-plateia-2026-nakai", "cine-ouro-verde-palco-2026-nakai"],
+    "virar": "Virar para o palco",
+    "fonte": "O incêndio e os anos de restauro · Festival Internacional de Música de Londrina, Estudos Patrimoniais II, figura 25",
+    "url": "https://sites.uel.br/museu/wp-content/uploads/2025/06/Livro-Festival-de-Musica.pdf#page=50"
+  },
+  {
+    "slug": "calcadao",
+    "lugar": "calcadao-centro",
+    "selo": "Avenida Paraná",
+    "titulo": "Quem fez o chão da rua?",
+    "texto": "De cima, o Calçadão parece um tabuleiro. De perto, há gente agachada encaixando as peças. Em setembro de 2011, Henrique Lhamas apontou a câmera para o trabalho de fazer uma rua.",
+    "detalhe": "A reforma começou por quadras. Em 2010, a primeira etapa trocou as pedrinhas do petit-pavé por blocos de concreto e acrescentou piso tátil. Na segunda fotografia, feita perto dos Correios em 2026, procure os caminhos que atravessam o chão. São dois pontos da mesma avenida.",
+    "pergunta": "Você reconheceria o centro se visse só a calçada?",
+    "fotos": ["calcadao-reforma-2026-lhamas", "calcadao-correios-2026-hansen"],
+    "virar": "Caminhar até 2026",
+    "fonte": "A primeira etapa da reforma do Calçadão · Prefeitura de Londrina, 3 de maio de 2010",
+    "url": "https://blog.londrina.pr.gov.br/?p=7584"
+  },
+  {
+    "slug": "arol",
+    "lugar": "arol-memoria-negra",
+    "selo": "Vila Nova",
+    "titulo": "A escola da AROL",
+    "texto": "Antes da sede na Vila Nova, as reuniões e festas da Sociedade Beneficente Princesa Isabel cabiam na casa de Cypriano Manoel ou em salões alugados. Em 1957, a comunidade negra de Londrina conquistou um lugar próprio.",
+    "detalhe": "Na Associação Recreativa Operária de Londrina funcionou uma escola. No álbum do Dr. Oscar Nascimento há uma cena de dia de prova. Em outra foto, ele e os alunos tomam a rua no desfile de 13 de maio de 1959. As fotografias estão nas páginas 42 e 52 do livro do LEAFRO, da UEL.",
+    "pergunta": "O que a história do seu bairro deve à escola que existiu ali?",
+    "fotos": [],
+    "fonte": "Álbum do Dr. Oscar e relatos sobre a AROL · LEAFRO, Universidade Estadual de Londrina, pp. 38–52",
+    "url": "https://sites.uel.br/leafro/wp-content/uploads/2023/05/Dr.-Oscar-Negro-em-movimento-30.06.pdf#page=42"
+  }
+]

@@ -1,0 +1,52 @@
+#edicao.memoria{max-width:1570px;margin:auto}
+#edicao.memoria .folio{margin:0 var(--mx);border-color:currentColor}
+.relato{display:grid;grid-template-columns:1fr 1fr;column-gap:8%;align-items:start;padding:4.6vw var(--mx)}
+.manchete{grid-column:2;font:500 .9rem/1.3 var(--legenda);color:var(--acento)}
+#edicao .manchete h1{font:700 clamp(2.25rem,5vw,5.2rem)/1 var(--tipo);letter-spacing:-.052em;color:var(--capa);margin:.29em 0 .18em;text-wrap:balance}
+.manchete span{font:600 clamp(1.6rem,2.15vw,2.8rem)/1 var(--mao)}
+.par-memoria,.tipo-arol{grid-row:1/3;grid-column:1;position:sticky;top:5vh;margin-top:2vw!important;min-width:0}
+.par-memoria{display:flex;flex-direction:column;align-items:center}
+.par-memoria input{position:absolute;bottom:1.25rem;opacity:0;pointer-events:none}
+.par-memoria input:focus-visible+label{outline:3px solid;outline-offset:4px}
+.par-memoria label{order:2;margin-top:2rem;padding:.85em 1.4em;background:var(--capa);color:var(--linho);font-size:.94rem;cursor:pointer}
+.par-memoria label:before{content:'↻';margin-right:.6rem;font-size:1.17rem}
+.par-memoria input:checked+label span:first-child,.par-memoria input:not(:checked)+label span+span,
+.par-memoria input:checked~figure:first-of-type,.par-memoria input:not(:checked)~figure+figure{display:none}
+#edicao .fotograma,.tipo-arol{width:100%;background:#fffcf3;box-shadow:0 4px 18px #3019132b;padding:2.3%;transform:rotate(-2deg)}
+#edicao .fotograma:nth-of-type(2){transform:rotate(1.5deg)}
+.fotograma img{width:100%;display:block;height:auto;max-height:60svh;object-fit:contain;background:#261d14}
+#edicao .fotograma figcaption,.tipo-arol figcaption{text-align:center;font:600 1.56rem/1.4 var(--mao);padding:.35em 0 .13em}
+.tipo-arol>a{background:var(--grana),var(--acento);color:var(--linho)!important;display:grid;justify-items:center;gap:2rem;text-align:center;padding:11% 3%;font:500 .9rem/1.4 var(--legenda)}
+.tipo-arol b{font:700 min(11vw,10rem)/1 var(--tipo);letter-spacing:-.07em;border-block:5px double;padding:.09em 0 .16em}
+.tipo-arol i{font:600 clamp(1.7rem,3vw,3rem)/1 var(--mao)}
+.prosa{grid-column:2;color:#33261f;font:400 clamp(1.16rem,1.45vw,1.55rem)/1.52 Georgia,serif}
+#edicao .prosa p{margin-top:1em}
+.prosa p:first-of-type:first-letter{font:700 3.6em/.83 var(--tipo);float:left;margin:.06em .085em 0 0;color:var(--capa)}
+#edicao .prosa blockquote{font:600 2rem/1.13 var(--mao);color:var(--acento);margin:1em 0}
+.prosa cite,.prosa aside{display:block;margin:1.5em 0;font:500 .81rem/1.6 var(--legenda)}
+#edicao .prosa a{text-decoration:underline;color:var(--capa)}
+.destino{font:650 1rem/1.4 system-ui,sans-serif}
+.lembranca,.sequencia{display:grid;grid-template-columns:.9fr 1fr;gap:8%;padding:4.6vw var(--mx);align-items:center}
+.lembranca{background:var(--grana),var(--capa);color:var(--linho)}
+.lembranca h2{font:600 clamp(2.1rem,3.5vw,3.9rem)/1.07 var(--mao);transform:rotate(-3deg);text-wrap:balance}
+.lembranca textarea{margin:.6em 0 0;display:block;color:var(--sombra);border:none;background:var(--linho);padding:.7em 1em;font:500 1.14rem/1.48 Georgia,serif;resize:vertical;width:100%}
+.lembranca :is(label,small){display:block;font-weight:500;margin:.65em 0}
+#edicao .lembranca button{background:var(--sol);color:var(--sombra);font-weight:600;padding:.6em 1em;margin:5px 12px 5px 0}
+#edicao .lembranca #limpar{padding-inline:0;color:inherit;background:none;font-size:.91rem;text-decoration:underline}
+#edicao .lembranca :focus-visible,#edicao .par-memoria input:focus-visible+label{outline:3px solid var(--sol);outline-offset:3px}
+#edicao .par-memoria input:focus-visible+label{outline-color:var(--acento)}
+.lembranca [role]{display:block}
+.sequencia>a{font:700 clamp(2rem,3.6vw,3.4rem)/1.12 var(--tipo);letter-spacing:-.035em}
+.sequencia small{font:500 .95rem/1.8 var(--legenda);display:block;letter-spacing:0}
+.sequencia div a{display:block;font:500 .96rem/1.4 var(--legenda);border-bottom:1px solid #782a1a47;padding:.7em 0}
+.sequencia [aria-current]{color:var(--acento);text-decoration:underline!important}
+@media(max-width:800px){
+ .relato,.lembranca,.sequencia{display:flex;flex-direction:column;padding:2rem var(--mx);gap:1.6rem;align-items:stretch}
+ .par-memoria,.tipo-arol{position:static;margin:auto!important;width:96%!important}
+ .par-memoria{position:relative;top:auto}
+ .par-memoria label{margin-top:1.3rem}
+ .tipo-arol b{font-size:22vw}
+ #edicao .prosa p:first-child{margin-top:0}
+ .lembranca textarea{max-width:100%}
+ #edicao.memoria .folio{font-size:.74rem;letter-spacing:-.02em}
+}
