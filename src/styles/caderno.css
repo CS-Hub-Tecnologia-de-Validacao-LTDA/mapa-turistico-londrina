@@ -1,0 +1,67 @@
+@font-face {
+  font-family:'Caveat'; font-style:normal; font-weight:600; font-display:swap;
+  src:url('/fontes/caveat.woff') format('woff');
+}
+:root {
+  --manuscrita:'Caveat',cursive;
+  --tinta:#123f36; --grafite:#a43e20; --papel:#faf4e5; --fio:#bdb19a;
+  --fibra:url("data:image/svg+xml,%3Csvg viewBox='0 0 165 165' width='165' height='165' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='trama'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' opacity='.093' filter='url(%23trama)' d='M0 0h165v165H0z'/%3E%3C/svg%3E");
+  --radius-lg:5px; --radius-md:4px; --radius-sm:3px;
+  --bg-card:#fffaf0; --bg-papel:#f7f2e6; --sombra-sm:0 2px 5px #2b22171a;
+}
+[data-atlas=londrina] { --tinta:#822f1d; --grafite:#155445; --papel:#fff3df; }
+.topbar,.painel-lateral,.ficha-drawer,.ficha-barra-topo,.painel-mobile-handle { background:var(--papel) var(--fibra); }
+.topbar .brand-title,.topbar .brand-text { color:var(--tinta); }
+.topbar .brand-sub { font:600 1.02rem/1.14 var(--manuscrita); color:var(--grafite); }
+.topbar .regiao-pill { border:0; background:none; border-radius:0; border-bottom:2px solid transparent; }
+.topbar .regiao-pill.is-active { color:var(--tinta); background:none; border-bottom-color:var(--tinta); }
+.topbar .topbar-acoes button { border-color:transparent; box-shadow:none; border-radius:3px; }
+.topbar .topbar-acoes .btn-topbar-passaporte { border:1px dashed var(--grafite); color:var(--grafite); background:transparent; }
+.topbar .topbar-acoes button:hover { background:var(--tinta); color:var(--bg-papel); }
+.painel-lateral .painel-tab { font:600 1.22rem/1.3 var(--font-display); }
+.painel-lateral .painel-tab.is-active { color:var(--tinta); border-bottom-color:var(--tinta); }
+.painel-lateral .chip-cat,.painel-lateral .chip-momento { background:transparent; border:0; border-radius:0; border-bottom:1px solid var(--borda); }
+.painel-lateral :is(.chip-cat,.chip-momento):is(.is-active,[aria-pressed=true]) { background:var(--tinta); color:white; }
+.painel-lateral .rede-municipio { font:600 1.45rem/1 var(--manuscrita); color:var(--tinta); gap:7px; }
+.painel-lateral .atrativos-lista { gap:0; }
+.painel-lateral .atrativo-card { border:0; border-top:1px solid var(--fio); background:transparent; padding:14px 0; align-items:center; border-radius:0; gap:16px; }
+.atrativo-card .atrativo-thumb { width:31%; height:auto; aspect-ratio:1.06; border:3px solid #fffcf6; box-shadow:0 2px 5px #44302142; border-radius:0; transform:rotate(-1.8deg); transition:transform .3s; }
+.atrativo-card:nth-child(even) .atrativo-thumb { transform:rotate(1.45deg); }
+.atrativo-card:hover .atrativo-thumb { transform:rotate(0) scale(1.04); }
+.atrativo-card .atrativo-card-body h3 { font:600 1.24rem/1.13 var(--font-display); color:var(--tinta); margin:4px 0; letter-spacing:-.025em; }
+.atrativo-card .atrativo-card-body p { font:1rem/1.3 Georgia,serif; }
+.atrativo-card .atrativo-card-top { color:var(--grafite); }
+.atrativo-card .atrativo-card-foot { margin-top:6px; }
+.mapa-controles-stack .mapa-ctrl-btn { border-radius:3px; box-shadow:0 1px 4px #41290735; border:1px solid #c7bfae; }
+#btn-viagem { background:var(--tinta); }
+.roteiros-lista .roteiro-card { background:none; border-radius:0; padding:18px 0; border:0; border-top:1px solid var(--fio); }
+.roteiros-lista .roteiro-card.is-active { padding:12px; background:var(--bg-card); }
+.roteiro-card .rota-capa { position:relative; display:block; width:100%; aspect-ratio:2.25; margin-bottom:14px; padding:0; overflow:hidden; border:4px solid white; box-shadow:0 3px 9px #2b160e22; background:var(--tinta); }
+.rota-capa img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s; }
+.rota-capa:hover img { transform:scale(1.05); }
+.rota-capa span { position:absolute; inset:auto 0 0; color:white; padding:14px 9px 6px; background:linear-gradient(transparent,#111c); font-size:.72rem; text-align:left; }
+.roteiros-lista .roteiro-card h3 { font:600 1.6rem/1.07 var(--font-display); color:var(--tinta); margin:8px 0; }
+.roteiro-card .roteiro-sub { font:600 1.4rem/1 var(--manuscrita); color:var(--grafite); }
+.roteiro-card .roteiro-desc,.roteiros-intro p { font:1.06rem/1.45 Georgia,serif; }
+.ficha-drawer .ficha-hero { height:clamp(220px,35svh,370px); border:5px solid white; margin:15px 16px 0; transform:rotate(-.8deg); box-shadow:0 2px 7px #2f1d0944; }
+.ficha-drawer .ficha-hero-zoom { cursor:zoom-in; }
+.ficha-body { position:relative; }
+.ficha-drawer .ficha-body { padding:21px clamp(19px,4vw,28px) 32px; }
+.ficha-body .ficha-meta-linha { font-size:.8rem; }
+.ficha-hero+.ficha-body .ficha-meta-linha { padding-right:50px; }
+.ficha-hero+.ficha-body:before { content:''; position:absolute; top:-29px; right:15px; width:62px; height:62px; transform:rotate(12deg); border-radius:50%; background:var(--papel) url('/carimbo.svg') center/contain no-repeat; pointer-events:none; }
+.ficha-body .ficha-titulo { color:var(--tinta); font:600 clamp(1.92rem,5.1vw,2.32rem)/1.04 var(--font-display); letter-spacing:-.038em; text-wrap:balance; margin:8px 0; }
+.ficha-body .ficha-sub { font-size:.85rem; }
+.ficha-body .ficha-resumo { font:1.2rem/1.48 Georgia,serif; text-wrap:pretty; }
+.ficha-drawer .ficha-grade-pratica { border:0; border-top:1px solid var(--fio); border-bottom:1px solid var(--fio); border-radius:0; background:none; padding:14px 0; }
+.ficha-body .ficha-secao h3 { text-transform:none; color:var(--grafite); font:600 1.64rem/1.2 var(--manuscrita); letter-spacing:0; }
+.ficha-body .ficha-secao p { font-size:1rem; line-height:1.62; }
+.ficha-body .rede-irma { border-radius:0; background:none; border-block:1px dashed var(--grafite); color:var(--ink-sec); padding:10px 0; font-size:.93rem; }
+.ficha-body .rede-irma b { font:600 1.52rem/1.1 var(--manuscrita); color:var(--grafite); margin-bottom:3px; }
+.ficha-body .rede-irma:hover { background:#fff7; }
+.ficha-drawer :is(.btn-carimbar,.btn-explorar-xr,.btn-primario,.btn-secundario) { border-radius:3px; }
+.ficha-drawer .btn-carimbar:not(.is-carimbado) { background:var(--tinta); }
+.ficha-drawer .ficha-barra-topo { padding-block:6px; }
+.ficha-drawer .ficha-barra-topo :focus:not(:focus-visible) { outline:none; }
+@media(max-width:470px) { .topbar .brand-sub { display:none; } .ficha-drawer .ficha-foto-credito { padding-right:54px; } }
+@media(prefers-reduced-motion:reduce) { .atrativo-card .atrativo-thumb,.rota-capa img { transition:none; } }

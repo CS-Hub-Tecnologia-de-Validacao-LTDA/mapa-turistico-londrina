@@ -317,3 +317,24 @@ test('Apucaraninha é referência de leitura e fica fora dos roteiros de visita'
   assert.equal(atrativos.find(a => a.id === id)?.acesso, 'Acesso restrito');
   for (const r of roteiros) assert.ok(!r.paradas.includes(id), r.id);
 });
+
+test('Dois olhares conserva a autoria e o endereço das imagens entre os atlas', () => {
+  const olhares = lerJson('src/data/olhares.json');
+  const porId = new Map(lerJson('src/data/fotos.json').fotos.map(f => [f.id, f]));
+  assert.equal(new Set(olhares.map(e => e.slug)).size, olhares.length);
+  assert.ok(olhares.length >= 8);
+  for (const ensaio of olhares) {
+    assert.equal(ensaio.imagens.length, 2);
+    assert.ok(ensaio.titulo && ensaio.pergunta);
+    const local = ensaio.imagens[1];
+    const ficha = porId.get(local.id);
+    assert.ok(ficha, local.id);
+    for (const campo of ['espaco','arquivo','legenda','autor','dataTexto','licenca','licencaUrl','origem','alterada']) {
+      assert.equal(local[campo], ficha[campo], local.id + ' ' + campo);
+    }
+    for (const f of ensaio.imagens) {
+      assert.match(f.arquivo, /^fotos\/[\w.-]+\.webp$/);
+      assert.match(f.origem, /^https:\/\//);
+    }
+  }
+});

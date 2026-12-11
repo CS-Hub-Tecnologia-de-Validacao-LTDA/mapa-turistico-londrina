@@ -1,5 +1,6 @@
 import './maplibre-minimal.css';
 import './style.css';
+import './styles/caderno.css';
 import { FichaAtrativo } from './components/FichaAtrativo';
 import { MapaInterativo } from './components/MapaInterativo';
 import type { AbaComtur } from './components/PortfolioComturModal';
@@ -7,6 +8,7 @@ import {
   ATRATIVOS,
   ATRATIVOS_IDS,
   ATRATIVOS_POR_ID,
+  FOTOS_POR_ID,
   CATEGORIAS,
   CATEGORIAS_POR_ID,
   REGIOES,
@@ -190,7 +192,7 @@ async function abrirSobre(aba: AbaComtur = 'projeto', assunto = ''): Promise<voi
   comturModalInst.abrir(aba, assunto);
 }
 
-async function abrirGaleria(fotoInicial: FotoRegistro | null = null): Promise<void> {
+async function abrirGaleria(fotoInicial: FotoRegistro | null = null, ensaio?: string): Promise<void> {
   if (!galeriaModalInst) {
     const { GaleriaModal } = await import('./components/GaleriaModal');
     galeriaModalInst = new GaleriaModal(
@@ -199,7 +201,7 @@ async function abrirGaleria(fotoInicial: FotoRegistro | null = null): Promise<vo
       (assunto) => void abrirSobre('colaborar', assunto || ''),
     );
   }
-  galeriaModalInst.abrir(fotoInicial);
+  galeriaModalInst.abrir(fotoInicial, ensaio);
 }
 
 function sincronizarControlesSatelite(ativo: boolean): void {
@@ -736,15 +738,20 @@ function renderizarAbaRoteiros(): void {
 
   elPainelConteudo.innerHTML = `
     <div class="roteiros-intro">
-      <p>Roteiros testados por distância e deslocamento real. Trace no mapa ou abra a rota pronta direto no Google Maps:</p>
+      <p>Quanto tempo você tem hoje? Escolha um passeio e siga as paradas no mapa.</p>
     </div>
     <div class="roteiros-lista">
       ${ROTEIROS.map((r) => {
         const ativo = estado.roteiroAtivoId === r.id;
+        const capa = r.paradas.map(id => ATRATIVOS_POR_ID.get(id)).map(a => a && fotoDoAtrativo(a)).find(Boolean);
         const concluidas = r.paradas.filter((id) => Boolean(estado.passaporte.visitados[id])).length;
 
         return `
           <article class="roteiro-card ${ativo ? 'is-active' : ''}" style="--rot-cor: ${r.cor}">
+            ${capa ? `<button class="rota-capa" type="button" data-capa="${escapeHtml(capa.id)}" aria-label="Ver foto e créditos. ${escapeHtml(capa.legenda)}">
+              <img loading="lazy" src="./${escapeHtml(capa.arquivo)}" alt="${escapeHtml(capa.legenda)}" />
+              <span>${escapeHtml(capa.autor)} · ${escapeHtml(capa.licenca)} · adaptada</span>
+            </button>` : ''}
             <div class="roteiro-meta-linha mono-inline">
               <span>${escapeHtml(r.modo)}</span>
               <span>· ${escapeHtml(r.duracao)}</span>
@@ -1035,14 +1042,22 @@ function inicializarEventosGlobais(): void {
 
   // Boas-vindas opcionais na 1ª visita
   const params = new URLSearchParams(window.location.search);
-  const temDeepLink = params.has('lugar') || params.has('roteiro');
+  elPainelConteudo.addEventListener('click', ev => {
+    const capa = (ev.target as HTMLElement).closest<HTMLButtonElement>('[data-capa]');
+    if (capa) void abrirGaleria(FOTOS_POR_ID.get(capa.dataset.capa || '') || null);
+  });
+  const abreAlbum = params.has('foto') || params.has('olhares') || params.has('galeria');
+  if (abreAlbum && !params.has('lugar') && !params.has('aula') && !params.has('roteiro')) {
+    void abrirGaleria(FOTOS_POR_ID.get(params.get('foto') || '') || null, params.get('olhares') || undefined);
+  }
+  const temDeepLink = abreAlbum || params.has('lugar') || params.has('roteiro');
   let abrirViagem: ((slug?: string, verso?: boolean) => void) | undefined;
   async function viajar(slug?: string) {
     try {
       const { montarTravessia } = await import('./components/Travessia');
       abrirViagem ??= montarTravessia(travessia, {
         lugar: (a) => selecionarAtrativo(a, true),
-        galeria: (f) => void abrirGaleria(f),
+        galeria: (f, ensaio) => void abrirGaleria(f, ensaio),
         percurso: () => {
           estado.abaPainel = 'roteiros';
           atualizarAbasPainelUI();
