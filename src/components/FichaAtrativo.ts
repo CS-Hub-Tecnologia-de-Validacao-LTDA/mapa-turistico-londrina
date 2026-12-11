@@ -362,7 +362,7 @@ export class FichaAtrativo {
             <p>${escapeHtml(a.dicaPratica || '')}</p>
             ${
               a.acessibilidade
-                ? `<p class="ficha-acessibilidade"><strong>Acessibilidade:</strong> ${escapeHtml(a.acessibilidade)}</p>`
+                ? `<p class="ficha-acessibilidade"><strong>Acessibilidade (informação não conferida; confirme com o local antes de ir):</strong> ${escapeHtml(a.acessibilidade)}</p>`
                 : ''
             }
           </section>

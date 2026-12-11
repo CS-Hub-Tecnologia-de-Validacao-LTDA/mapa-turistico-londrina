@@ -56,7 +56,6 @@ const MOMENTOS_OPCOES: Array<{ id: MomentoTag; label: string; icone: UiIconNome 
   { id: 'criancas', label: 'Com crianças', icone: 'kids' },
   { id: 'chuva', label: 'Dia de chuva', icone: 'rain' },
   { id: 'por-do-sol', label: 'Pôr do sol', icone: 'sunset' },
-  { id: 'acessivel', label: 'Acessível', icone: 'check' },
 ];
 
 const LIMITE_AUTO_RECOLHER_SIDEBAR = 1560;

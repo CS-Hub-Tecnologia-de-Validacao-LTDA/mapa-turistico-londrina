@@ -27,7 +27,7 @@ const ACESSOS_VALIDOS = new Set([
   'Consumo local',
   'Ingressos / agendamento',
 ]);
-const MOMENTOS_VALIDOS = new Set(['gratuito', 'domingo', 'noite', 'criancas', 'chuva', 'por-do-sol', 'acessivel']);
+const MOMENTOS_VALIDOS = new Set(['gratuito', 'domingo', 'noite', 'criancas', 'chuva', 'por-do-sol']);
 const PRECOS_VALIDOS = new Set(['Gratuito', '$', '$$', '$$$']);
 const CURADORIAS_VALIDAS = new Set(['patrimonio-publico', 'curadoria-editorial', 'anfitriao-parceiro']);
 
@@ -223,6 +223,22 @@ test('integridade factual, jurídica e WCAG AA crítica (v3)', () => {
   ]) {
     assert.ok(!textosTodos.includes(cliche), `Clichê de IA proibido encontrado nos atrativos: "${cliche}"`);
   }
+  for (const termo of [
+    'mais antigo de londrina',
+    'primeiro calçadão do interior',
+    'maior polo de compras',
+    'um dos maiores remanescentes',
+    'certificado pelo governo da tailândia',
+    'uma das maiores feiras',
+    'mais bem avaliad',
+    'patrimônio boêmio',
+  ]) {
+    assert.ok(!textosTodos.includes(termo), `Afirmação comparativa sem fonte nos atrativos: "${termo}"`);
+  }
+  assert.ok(
+    atrativos.every((a) => !a.momentos.includes('acessivel')),
+    'Filtro "Acessível" sem critério publicado não deve voltar',
+  );
   const licMd = readFileSync(resolve(RAIZ, 'LICENSE.md'), 'utf8');
   assert.ok(licMd.includes('Esri World Imagery') && licMd.includes('Esri Master Agreement'), 'LICENSE.md deve declarar termos e atribuição Esri');
   assert.ok(porId.has('arol-memoria-negra') && porId.has('alma-brasil'), 'Marcos afro-londrinenses presentes');
