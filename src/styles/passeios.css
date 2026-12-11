@@ -136,3 +136,6 @@
   .bil-linhas{display:flex;flex-direction:column}
   .bil-linhas span{order:-1}
 }
+
+#edicao .bil-atlas{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;font-weight:600}
+#edicao .bil-ponte+.bil-ponte{margin-top:0}

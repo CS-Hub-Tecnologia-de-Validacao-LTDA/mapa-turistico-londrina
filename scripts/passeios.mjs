@@ -100,6 +100,7 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
             <p class="bil-nota">${h(nota)}</p>
             <span data-resumo-passaporte hidden></span>
             <div class="bil-acoes">
+              ${f?`<a class="bil-atlas" href="/atlas/#${h(f.id)}">Abrir no atlas</a>`:''}
               <button hidden id="enviar" type="button">Compartilhar</button>
               <button hidden data-imprimir type="button">Imprimir ou salvar PDF</button>
               <span id="aviso-envio" role="status"></span>
@@ -147,6 +148,7 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
       <p hidden class="bil-vazio"></p>
     </section>
     <div class="bil-lista">${cartoes.join('')}</div>
+    <a class="bil-ponte" href="/atlas/">Escolher pelo atlas fotográfico →</a>
     <a class="bil-ponte" href="${ponte}/passeios/">Ver os passeios do Te Amo ${cidade} ${seta}</a>
   </main>`;
   await publicar('passeios','','Roteiros  /  '+local,titulo,'Escolha entre '+escolhas.length+' roteiros, abra cada parada e leve o passeio impresso ou no celular.',escolhas.length+' roteiros',fotos.get(escolhas[0].capa),{html});

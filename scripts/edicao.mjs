@@ -1,6 +1,7 @@
 // Pré-renderização dos links. Executar depois do Vite, sem servidor, API ou fetch externo.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { atlas } from './atlas.mjs';
 import { passeios } from './passeios.mjs';
 import { imprimir } from './gravura.mjs';
 import assert from 'node:assert/strict';
@@ -20,11 +21,11 @@ const modelo = pagina.replace(/<main id="edicao">[\s\S]*?<\/main>/,'')
 const raiz = 'dist/previas';
 mkdirSync(raiz,{recursive:true});
 
-async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {verso=false,html='',chamada=titulo}={}) {
-  const indice = tipo === 'passeios' && slug === '';
+async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {verso=false,html='',estilo='',chamada=titulo}={}) {
+  const indice = ['passeios','atlas'].includes(tipo) && slug === '';
   if (!indice) assert.match(slug,/^[a-z0-9_-]+$/);
   assert(titulo && descricao && etiqueta, [tipo,slug,titulo,descricao,etiqueta].join(' '));
-  const path = indice ? '/passeios/' : '/'+tipo+'/'+slug+(verso?'/verso/':'/');
+  const path = indice ? '/'+tipo+'/' : '/'+tipo+'/'+slug+(verso?'/verso/':'/');
   assert(!links.has(path),path);
   links.add(path);
   const destino = tipo+'='+slug+(verso?'&verso=1':'');
@@ -50,6 +51,7 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   if (foto) doc = doc.replace('</head>',()=>`<link rel="license" href="${h(foto.licencaUrl)}" />
     <meta name="credit" content="${h(foto.autor+' · '+foto.origem)}" />
   </head>`);
+  if (estilo) doc=doc.replace('</head>',()=>`<link rel="stylesheet" href="${h(estilo)}" /></head>`);
   if (html) {
     doc = doc.replace(/<body>[\s\S]*?<\/body>/,()=>'<body>'+html+'</body>');
     assert(!doc.includes('id="app"'));
@@ -93,6 +95,7 @@ if (ld) {
   await memorias({ler,h,fotos,lugares,publicar});
 }
 
+await atlas({ler,h,fotos,lugares,publicar,ld,dominio,local});
 await passeios({ler,h,fotos,lugares,publicar,ld,dominio,local});
 
 for (const m of pagina.matchAll(/href="(\/[a-z-]+\/[^"]+)"/g)) {
