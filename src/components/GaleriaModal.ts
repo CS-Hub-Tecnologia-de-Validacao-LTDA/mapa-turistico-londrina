@@ -254,6 +254,7 @@ export class GaleriaModal {
         <small>${h(cidade(a))} · ${h(f.dataTexto)}</small>
         <h2>${h(f.legenda)}</h2>
         <p>${credito(f)} · ${h(f.acervo)}<br/>${h(f.alterada)}</p>
+        <a class="alb-atlas" href="/atlas/#${h(f.id)}">Abrir no atlas</a>
         <button data-ir-atrativo="${h(a.id)}">Ver no mapa ${icon('arrowRight',16)}</button>
         ${this.onAulaFoto?'<button data-galeria-aula>Criar aula</button>':''}
       </div></section>`,this.lista.indexOf(f),this.lista.length);

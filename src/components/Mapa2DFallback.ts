@@ -748,8 +748,23 @@ export class Mapa2DFallback {
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
 
     // 1. Fundo base opaco ({ alpha: false })
-    ctx.fillStyle = this.modoSatelite ? '#181E1B' : '#EFE8DA';
+    ctx.fillStyle = this.modoSatelite ? '#181E1B' : '#f6ead2';
     ctx.fillRect(0, 0, W, H);
+    // O quadriculado acompanha o arrasto por baixo dos mapas de ruas.
+    // Fica visível enquanto as imagens chegam ou se o provedor estiver indisponível.
+    if (!this.modoSatelite) {
+      const intervalo = 56 * Math.pow(2, this.zoom - Math.floor(this.zoom));
+      const x0 = (W / 2 - cx) % intervalo;
+      const y0 = (H / 2 - cy) % intervalo;
+      ctx.save();
+      ctx.beginPath();
+      for (let x = x0; x < W; x += intervalo) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (let y = y0; y < H; y += intervalo) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+      ctx.strokeStyle = 'rgba(127, 89, 57, 0.12)';
+      ctx.lineWidth = 0.85;
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // 2. Grade de tiles visíveis (zero ctx.filter por frame — filtro Atlas pré-assado 1x no onload!)
     const zTile = clamp(Math.round(this.zoom + 1), 10, 18);

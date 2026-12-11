@@ -45,6 +45,11 @@ if (document.getElementById('app') && abreAtlas(url.searchParams)) {
   });
 } else {
   document.getElementById('app')?.remove();
+  const atlas = document.querySelector<HTMLElement>('[data-colecao]');
+  if (atlas) void import('./atlas').then(m=>m.abrirAtlas(atlas)).catch(()=>{
+    if (tentarRecarregarPorNovaVersao()) return;
+    atlas.querySelector('.at-instrucao')!.textContent='Não foi possível abrir o atlas. Tente recarregar a página.';
+  });
   const bilhetes = document.querySelector<HTMLElement>('[data-passeios]');
   if (bilhetes) montarPasseios(bilhetes);
   const compartilhar = document.querySelector<HTMLButtonElement>('#enviar');

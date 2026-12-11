@@ -76,3 +76,15 @@
 .roteiro-bilhete{display:block;text-decoration:none}
 .roteiro-bilhete span,.roteiro-folha{font-size:.83rem;font-weight:650;text-decoration:underline}
 .roteiro-folha{display:inline-flex;align-items:center;min-height:40px}
+
+.mapa-controles-stack .abrir-atlas{color:var(--tinta);text-decoration:none;background:var(--papel) var(--fibra);border:1px solid var(--tinta)}
+#travessia .via-mini a.via-atlas{position:absolute;inset:0;pointer-events:auto;font:600 1.36rem var(--manuscrita);align-items:end;padding-bottom:.08em;background:transparent;color:var(--grafite)}
+#travessia .via-mini{padding-bottom:1.75rem}
+#travessia .via-cartografia{font-size:.58rem}
+#dialog-galeria .alb-ficha .alb-atlas{display:inline-flex;align-items:center;color:var(--ou);margin-right:1em;min-height:44px}
+@media(max-width:330px){.mapa-controles-stack{gap:4px}}
+
+.mapa2d-root .mapa-cluster-btn{box-shadow:1px 2px 5px #40291750;border-color:#fff8e6}
+.mapa2d-root .mapa-cluster-btn:before{content:'';position:absolute;inset:2px;border:1px dashed #ffda9f;border-radius:50%;pointer-events:none}
+.mapa2d-root .mapa2d-ctrl-nav{background:var(--papel) var(--fibra);border-radius:2px;border:1px solid var(--fio)}
+.mapa2d-root .mapa2d-ctrl-btn{color:var(--tinta)}
