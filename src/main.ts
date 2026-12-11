@@ -79,6 +79,9 @@ const estado: EstadoApp = {
 };
 
 // Elementos do DOM
+// O atlas só aparece depois que seu CSS chega e antes de medir o mapa.
+document.querySelector('.preparar-guia')?.remove();
+document.getElementById('app')!.hidden = false;
 const elWorkspace = document.getElementById('workspace')!;
 const elBarraRegioes = document.getElementById('barra-regioes')!;
 const elPainelLateral = document.getElementById('painel-lateral')!;
@@ -818,7 +821,7 @@ function renderizarAbaRoteiros(): void {
     btn.addEventListener('click', async () => {
       const r = ROTEIROS.find((x) => x.id === btn.dataset.shareRoteiro);
       if (!r) return;
-      const urlRoteiro = `${window.location.origin}${window.location.pathname}?roteiro=${encodeURIComponent(r.id)}`;
+      const urlRoteiro = `${window.location.origin}/roteiro/${encodeURIComponent(r.id)}/`;
       const textoShare = `Roteiro em Londrina: ${r.nome} (${r.duracao}, ${r.distanciaAprox}) — ${r.subtitulo} ${urlRoteiro}`;
       if (typeof navigator.share === 'function') {
         try {

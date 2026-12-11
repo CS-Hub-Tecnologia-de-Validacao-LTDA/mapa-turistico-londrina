@@ -65,3 +65,8 @@
 .ficha-drawer .ficha-barra-topo :focus:not(:focus-visible) { outline:none; }
 @media(max-width:470px) { .topbar .brand-sub { display:none; } .ficha-drawer .ficha-foto-credito { padding-right:54px; } }
 @media(prefers-reduced-motion:reduce) { .atrativo-card .atrativo-thumb,.rota-capa img { transition:none; } }
+
+#travessia .via-marca a.via-capa { display:inline; font:inherit; letter-spacing:inherit; }
+#travessia .via-assunto a.via-memoria,.ler-memoria {font:600 1.24rem/1.2 var(--manuscrita);color:var(--grafite);text-decoration:underline;text-underline-offset:3px}
+#travessia .via-legenda [data-enviar] { order:3; min-width:34px; min-height:34px }
+#travessia .via-noticia { overflow-wrap:anywhere }

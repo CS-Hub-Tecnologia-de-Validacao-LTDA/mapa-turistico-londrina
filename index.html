@@ -4,27 +4,30 @@
     <link rel="preload" href="./fontes/caveat.woff" as="font" type="font/woff" crossorigin />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Te Amo Londrina — Guia &amp; Mapa Turístico Interativo</title>
-    <meta
-      name="description"
-      content="O que fazer em Londrina hoje: mapa turístico interativo aberto com modo Satélite Híbrido (ruas e nomes sobre imagem aérea), 121 lugares nas 7 regiões e 9 distritos, 13 roteiros prontos (incluindo Rota Negra e Indígena, patrimônio, cafés especiais, botecos e natureza), 93 fotos públicas auditadas e Passaporte Pé-Vermelho."
-    />
-    <meta property="og:title" content="Te Amo Londrina — Guia &amp; Mapa Turístico Interativo" />
-    <meta
-      property="og:description"
-      content="Lago Igapó, obras de Vilanova Artigas e Niemeyer, cafés especiais, botecos raiz, culinária imigrante, parques de Mata Atlântica e os 9 distritos em um só mapa aberto."
-    />
+    <title>Te Amo Londrina — Da estação à terra roxa</title>
+    <meta name="description" content="Da estação de trem ao pôr do sol no Igapó. Escolha entre 121 lugares, 13 roteiros e 93 fotos para descobrir Londrina, seus bairros e seus 9 distritos." />
+    <meta property="og:site_name" content="Te Amo Londrina" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Te Amo Londrina — Da estação à terra roxa" />
+    <meta property="og:description" content="Da estação de trem ao pôr do sol no Igapó. Escolha entre 121 lugares, 13 roteiros e 93 fotos para descobrir Londrina, seus bairros e seus 9 distritos." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://teamolondrina.com.br/" />
     <meta property="og:url" content="https://teamolondrina.com.br/" />
-    <meta property="og:image" content="https://teamolondrina.com.br/og-visite-londrina.png" />
+    <meta property="og:image" content="https://teamolondrina.com.br/og-visite-londrina.png?v=20261211" />
+    <meta property="og:image:secure_url" content="https://teamolondrina.com.br/og-visite-londrina.png?v=20261211" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Te Amo Londrina — Guia e Mapa Turístico Interativo com Jardim Botânico, Salto do Apucaraninha e Catedral Metropolitana" />
+    <meta property="og:image:alt" content="Capa de Te Amo Londrina com fim de tarde com céu dourado na região do Lago Igapó · Sofia Prado · CC BY-SA 3.0" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#983622" />
+    <meta name="twitter:title" content="Te Amo Londrina — Da estação à terra roxa" />
+    <meta name="twitter:description" content="Da estação de trem ao pôr do sol no Igapó. Escolha entre 121 lugares, 13 roteiros e 93 fotos para descobrir Londrina, seus bairros e seus 9 distritos." />
+    <meta name="twitter:image" content="https://teamolondrina.com.br/og-visite-londrina.png?v=20261211" />
+    <meta name="twitter:image:alt" content="Capa de Te Amo Londrina com fim de tarde com céu dourado na região do Lago Igapó · Sofia Prado · CC BY-SA 3.0" />
+    <meta name="theme-color" content="#7a2b1b" />
+    <link rel="apple-touch-icon" href="/icone-180.png" />
+    <link rel="icon" type="image/png" href="/icone-180.png" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <noscript>
@@ -35,7 +38,7 @@
     </noscript>
   </head>
   <body>
-    <div id="app" class="app-shell">
+    <div id="app" hidden class="app-shell">
       <header class="topbar">
         <div class="topbar-brand">
           <h1 class="brand-heading">
@@ -179,6 +182,60 @@
       <div class="toast" id="toast" popover="manual" role="status" aria-live="polite"></div>
     </div>
 
-    <script type="module" src="/src/main.ts"></script>
+    <main id="edicao">
+      <section class="folha" aria-label="Capa">
+        <div class="folio">
+          <span><svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" fill="none">
+            <circle cx="16" cy="16" r="12"/><path d="M16 0 19 13 32 16 19 19 16 32 13 19 0 16 13 13Z"/><path d="M16 2V30M2 16H30M7 7l18 18M25 7 7 25"/>
+          </svg>Caderno de viagem · 01</span><a href="https://teamoparana.com.br/">Te Amo Paraná ↗</a>
+        </div>
+        <svg class="paisagem" viewBox="0 0 1440 250" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9">
+          <path d="M-5 115 Q178 40 345 122 T685 144 Q915 39 1060 86 T1480 140"/><path d="M-5 120 Q178 46 345 128 T685 149 Q915 45 1060 91 T1480 146"/><path d="M-5 125 Q178 52 345 134 T685 154 Q915 51 1060 96 T1480 152"/><path d="M-5 130 Q178 58 345 140 T685 159 Q915 57 1060 101 T1480 158"/><path d="M-5 135 Q178 64 345 146 T685 164 Q915 63 1060 106 T1480 164"/><path d="M-5 140 Q178 70 345 152 T685 169 Q915 69 1060 111 T1480 170"/><path d="M-5 145 Q178 76 345 158 T685 174 Q915 75 1060 116 T1480 176"/><path d="M-5 150 Q178 82 345 164 T685 179 Q915 81 1060 121 T1480 182"/><path d="M-5 155 Q178 88 345 170 T685 184 Q915 87 1060 126 T1480 188"/><path d="M-5 160 Q178 94 345 176 T685 189 Q915 93 1060 131 T1480 194"/><path d="M-5 165 Q178 100 345 182 T685 194 Q915 99 1060 136 T1480 200"/><path d="M-5 170 Q178 106 345 188 T685 199 Q915 105 1060 141 T1480 206"/><path d="M-5 175 Q178 112 345 194 T685 204 Q915 111 1060 146 T1480 212"/><path d="M-5 180 Q178 118 345 200 T685 209 Q915 117 1060 151 T1480 218"/><path d="M-5 185 Q178 124 345 206 T685 214 Q915 123 1060 156 T1480 224"/><path d="M-5 190 Q178 130 345 212 T685 219 Q915 129 1060 161 T1480 230"/><path d="M-5 195 Q178 136 345 218 T685 224 Q915 135 1060 166 T1480 236"/>
+        </svg>
+        <div class="frontispicio">
+          <div class="apresentacao">
+            <h1 class="titulo"><em>Te Amo</em> Londrina</h1>
+            <p class="convite">O sol já baixou atrás dos prédios. No Igapó, ainda é dia por mais alguns minutos.</p>
+            <div class="partida">
+              <a href="/viagem/estacao/">Começar a viagem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12H22M15 5 22 12 15 19"/></svg></a>
+              <a href="/?mapa=1">Abrir mapa</a>
+            </div>
+          </div>
+          <figure class="vitrine">
+            <a class="janela" href="/lugar/aterro-igapo/" aria-label="Conhecer Lago Igapó, Londrina">
+              <img width="960" height="720" fetchpriority="high" src="/fotos/lago-igapo-entardecer-2026-prado-960.webp" alt="Fim de tarde com céu dourado na região do Lago Igapó" />
+            </a>
+            <svg class="voo" viewBox="0 0 150 105" fill="currentColor" aria-hidden="true">
+             <path d="M11 17Q43 12 58 35Q62 11 106 1Q70 15 60 46Q39 23 11 17M92 51Q107 49 118 62Q126 49 148 47Q128 54 117 69Q108 55 92 51M52 75Q71 80 77 92Q82 83 100 85Q84 89 76 97Q71 85 52 75"/>
+            </svg>
+            <figcaption><a href="/lugar/aterro-igapo/">Lago Igapó, Londrina</a></figcaption>
+            <img class="selo" src="/carimbo.svg" width="160" alt="" />
+          </figure>
+        </div>
+        <nav class="trilhos" aria-label="Páginas do caderno">
+          <a href="https://teamolondrina.com.br/memoria/estacao/"><b>01</b>Memórias</a>
+          <a href="/olhares/agua/"><b>02</b>Dois olhares</a>
+          <a href="/?galeria=1"><b>03</b>Galeria</a>
+          <a href="/roteiro/centro-historico-a-pe/"><b>04</b>Centro a pé</a>
+        </nav>
+      </section>
+      <section class="indice">
+        <h2>Uma volta por Londrina, sem pressa.</h2>
+        <div class="pranchas">
+          <article><a href="https://teamolondrina.com.br/memoria/rodoviaria/"><img src="/fotos/museu-de-arte-2026-nakai-640.webp" alt="Museu de Arte, na antiga estação rodoviária" loading="lazy" decoding="async" />
+            <strong>Um namoro na rodoviária ↗</strong></a><p>Zé Galante conheceu a mulher pelo visor da câmera. O que os noivos faziam na rodoviária?</p><span class="credito"><a href="https://commons.wikimedia.org/wiki/File:Museu_de_Arte_de_Londrina,_antiga_Estação_Rodoviária.jpg" rel="noopener" target="_blank">Cassia Naomi Nakai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></span></article>
+          <article><a href="https://teamolondrina.com.br/memoria/ouro-verde/"><img src="/fotos/cine-ouro-verde-palco-2026-nakai-960.webp" alt="Palco principal do Cine Teatro Universitário Ouro Verde" loading="lazy" decoding="async" />
+            <strong>Antes do incêndio ↗</strong></a><p>Entre pelo palco do Ouro Verde em 2010, dois anos antes de o fogo atingir o teatro.</p><span class="credito"><a href="https://commons.wikimedia.org/wiki/File:Teatro_Ouro_Verde_-_palco.jpg" rel="noopener" target="_blank">Cassia Naomi Nakai</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a></span></article>
+          <article><a href="/viagem/lerroville/"><img src="/fotos/lerroville-estrada-2026-coelho-960.webp" alt="Estrada rural de terra roxa na saída do distrito de Lerroville rumo ao Salto" loading="lazy" decoding="async" />
+            <strong>Onde acaba o asfalto ↗</strong></a><p>Deixe o centro para trás e acompanhe a estrada de terra em Lerroville.</p><span class="credito"><a href="https://commons.wikimedia.org/wiki/File:Estrada_para_o_Salto_saida_de_Lerrovile_-_panoramio.jpg" rel="noopener" target="_blank">Alex Batista Coelho</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a></span></article>
+        </div>
+      </section>
+      <footer class="expediente">
+        <div class="credito">Capa · Lago Igapó, Londrina<br /><a href="https://commons.wikimedia.org/wiki/File:Fim_de_tarde_-_Londrina_PR_-_panoramio.jpg" rel="noopener" target="_blank">Sofia Prado</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" target="_blank">CC BY-SA 3.0</a> · enquadramento para a capa</div>
+        <a href="https://teamoparana.com.br/?escola=1">Para a escola ↗</a>
+        <div><button id="enviar" type="button" hidden>Compartilhar o caderno</button> <span id="aviso-envio" role="status"></span></div>
+      </footer>
+    </main>
+    <script type="module" src="/src/entrada.ts"></script>
   </body>
 </html>

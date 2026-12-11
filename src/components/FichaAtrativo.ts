@@ -1,3 +1,4 @@
+import { memoriaDaFicha } from '../lib/memoria';
 import pares from '../data/atlas-irmaos.json';
 const atalhos = new Map(Object.entries(pares).map(([pr, ld]) => [ld, pr]));
 import {
@@ -229,7 +230,7 @@ export class FichaAtrativo {
       .filter(Boolean)
       .join(', ');
 
-    const urlCompartilhar = `${window.location.origin}${window.location.pathname}?lugar=${encodeURIComponent(a.id)}`;
+    const urlCompartilhar = `${window.location.origin}/lugar/${encodeURIComponent(a.id)}/`;
     const textoShare = `Olha esse lugar em Londrina: ${a.nome} — ${a.resumo} ${urlCompartilhar}`;
 
     const linkOficialSeguro = safeHttpsUrl(a.linkOficial);
@@ -290,6 +291,7 @@ export class FichaAtrativo {
           </div>
 
           <h2 class="ficha-titulo">${escapeHtml(a.nome)}</h2>
+          ${memoriaDaFicha(a.id) ? `<a class="ler-memoria" href="${memoriaDaFicha(a.id)}">Ler a memória deste lugar</a>` : ''}
           <p class="ficha-sub">
             <span>${escapeHtml(a.endereco)}</span>
             <span class="mono-inline ficha-ano-marco"> · ${escapeHtml(a.anoMarco)}</span>

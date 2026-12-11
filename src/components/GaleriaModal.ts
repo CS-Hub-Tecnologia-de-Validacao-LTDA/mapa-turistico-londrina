@@ -199,8 +199,8 @@ export class GaleriaModal {
   }
   private async compartilhar() {
     const link=new URL(origem[local]);
-    if (this.par>=0) link.searchParams.set('olhares',ensaios[this.par].slug);
-    else if (this.foto) link.searchParams.set('foto',this.foto.id);
+    if (this.par>=0) link.pathname = '/olhares/' + ensaios[this.par].slug + '/';
+    else if (this.foto) link.pathname = '/foto/' + this.foto.id + '/';
     const resultado=this.palco.querySelector<HTMLElement>('[data-resultado]')!;
     try {
       if(navigator.share) await navigator.share({title:'Te Amo '+nome,url:link.href});
