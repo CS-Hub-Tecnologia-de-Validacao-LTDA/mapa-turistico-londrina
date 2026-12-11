@@ -1,0 +1,145 @@
+[
+  {
+    "id": "orla-dos-lagos-bike",
+    "grupo": "Até 3 horas",
+    "tempo": "1h30 a 2h30",
+    "capa": "lago-igapo-entardecer-2026-prado",
+    "titulo": "Uma volta no Igapó",
+    "convite": "Saia do Zerão e procure o lugar em que os prédios começam a aparecer na água. A pé ou de bicicleta, guarde tempo para sentar na margem.",
+    "irma": "eixo-norte-urbanismo",
+    "outra": "Duas cidades sob as árvores",
+    "pergunta": "Desenhe a linha dos prédios duas vezes, no céu e na água."
+  },
+  {
+    "id": "centro-historico-a-pe",
+    "grupo": "Até 3 horas",
+    "tempo": "2h30 a 3h",
+    "capa": "museu-de-arte-2026-nakai",
+    "titulo": "A cidade a pé",
+    "convite": "Da velha estação aos arcos da rodoviária, siga a sombra das marquises. No Calçadão, pare para escutar a cidade antes de chegar ao Ouro Verde.",
+    "irma": "linha-do-cafe-catedrais",
+    "outra": "Pelos trilhos do café",
+    "pergunta": "Se você marcasse um encontro no centro, qual seria a esquina?"
+  },
+  {
+    "id": "expedicao-sul-rural",
+    "grupo": "Dia inteiro",
+    "tempo": "Dia inteiro",
+    "capa": "lerroville-estrada-2026-coelho",
+    "titulo": "A estrada fica vermelha",
+    "convite": "Para o sul de Londrina, o horizonte se abre. Passe pela Mata dos Godoy e repare como a luz muda entre as árvores e os campos de Lerroville.",
+    "irma": "caminho-das-tropas",
+    "outra": "No alto dos Campos Gerais",
+    "pergunta": "Que cor a terra tomou à sombra das árvores?"
+  },
+  {
+    "id": "norte-colonial",
+    "grupo": "Até 3 horas",
+    "tempo": "3h",
+    "capa": "warta-2026-coelho",
+    "titulo": "Uma manhã ao norte",
+    "convite": "Do santuário a Heimtal e Warta, acompanhe as mudanças nas fachadas e no tamanho dos quintais. Onde a cidade começa a virar campo?",
+    "irma": "circuito-metropolitano-rmc",
+    "outra": "À sombra das parreiras",
+    "pergunta": "O que mudou do primeiro quintal até o último?"
+  },
+  {
+    "id": "um-dia-em-londrina",
+    "grupo": "Dia inteiro",
+    "tempo": "7 a 8 horas",
+    "capa": "jardim-botanico-2026-ricieri",
+    "titulo": "Da estação ao lago",
+    "convite": "Comece no museu que já foi estação. Depois do centro e do Shangri-Lá, alongue a tarde no Jardim Botânico e veja a cidade acender do outro lado do Igapó.",
+    "irma": "linha-do-cafe-catedrais",
+    "outra": "Pelos trilhos do café",
+    "pergunta": "Em que ponto do caminho você pararia para ver o dia acabar?"
+  },
+  {
+    "id": "parques-mata-atlantica",
+    "grupo": "Meio dia",
+    "tempo": "4 a 5 horas",
+    "capa": "mata-dos-godoy-2026-guerra",
+    "titulo": "O barulho das folhas",
+    "convite": "Do Bosque Central à Mata dos Godoy, faça uma pausa em cada sombra. Em qual delas o som da rua some primeiro?",
+    "irma": "aguas-e-geopatrimonio",
+    "outra": "Por onde a água passa",
+    "pergunta": "Que som ficou quando o barulho do trânsito desapareceu?"
+  },
+  {
+    "id": "rota-negra-e-indigena",
+    "grupo": "Meio dia",
+    "tempo": "Em dois módulos",
+    "capa": "calcadao-centro-2026-mariordo",
+    "titulo": "Histórias sob os pés",
+    "convite": "Na Biblioteca, no Calçadão e na Praça Rocha Pombo, procure quem aparece nos nomes e nos monumentos. Leve a pergunta para as histórias do Espírito Santo.",
+    "irma": "memoria-negra-parana",
+    "outra": "Lugares da memória negra",
+    "pergunta": "Que história de Londrina você contaria a partir do nome de uma rua?"
+  },
+  {
+    "id": "terra-de-todas-as-gentes",
+    "grupo": "Meio dia",
+    "tempo": "3h30",
+    "capa": "praca-tomi-nakagawa-2026-coelho",
+    "titulo": "Uma cidade, muitas casas",
+    "convite": "Da Vila Nova à praça Tomi Nakagawa, conheça lugares que comunidades de Londrina fizeram para se encontrar, estudar e celebrar.",
+    "irma": "terra-de-todas-as-gentes",
+    "outra": "O que viaja com a gente",
+    "pergunta": "Que lugar reúne as pessoas do seu bairro?"
+  },
+  {
+    "id": "capital-do-cafe-sabores",
+    "grupo": "Meio dia",
+    "tempo": "4 horas",
+    "capa": "museu-historico-2026-prado",
+    "titulo": "Do grão à xícara",
+    "convite": "Comece no Cadeião e passe pela estação que virou museu. Antes do café, descubra por quantas mãos o grão passou para chegar à mesa.",
+    "irma": "linha-do-cafe-catedrais",
+    "outra": "Pelos trilhos do café",
+    "pergunta": "Anote um ofício que existe entre a colheita e a primeira xícara."
+  },
+  {
+    "id": "rota-cafes-especiais",
+    "grupo": "Meio dia",
+    "tempo": "3h30 a 4h",
+    "capa": null,
+    "titulo": "Café passado na hora",
+    "convite": "Escolha um pão na primeira parada e um café na seguinte. De Palhano ao centro, compare os aromas e pergunte de onde veio o grão.",
+    "irma": "sabores-vinho-cafe-malte",
+    "outra": "O Paraná à mesa",
+    "pergunta": "De onde veio o grão? Que cheiro chegou primeiro?"
+  },
+  {
+    "id": "sabores-imigrantes-autoral",
+    "grupo": "Dia inteiro",
+    "tempo": "Dois turnos",
+    "capa": null,
+    "titulo": "Uma mesa comprida",
+    "convite": "Da Vitamina da Sergipe ao último prato, escolha duas paradas para dividir com alguém. Que receita trouxe uma lembrança de casa?",
+    "irma": "sabores-vinho-cafe-malte",
+    "outra": "O Paraná à mesa",
+    "pergunta": "De quem você se lembrou ao provar o primeiro prato?"
+  },
+  {
+    "id": "por-do-sol-cervejarias-palhano",
+    "grupo": "À noite",
+    "tempo": "3h30 a 4h30",
+    "capa": "lago-igapo-2-2026-prado",
+    "titulo": "A última luz na Palhano",
+    "convite": "Chegue ao lago antes que as janelas se acendam. Quando o reflexo dos prédios ficar mais nítido que o céu, é hora de escolher a mesa da noite.",
+    "irma": "eixo-norte-urbanismo",
+    "outra": "Duas cidades sob as árvores",
+    "pergunta": "Qual foi a primeira luz que apareceu na água?"
+  },
+  {
+    "id": "noite-botecos-musica",
+    "grupo": "À noite",
+    "tempo": "4 a 5 horas",
+    "capa": "bar-valentino-2026-truss",
+    "titulo": "A noite tem palco",
+    "convite": "Comece pelo Bar Brasil. No caminho da Rua Paranaguá ao Valentino, escute a mudança de ritmo entre o balcão e o palco.",
+    "irma": "sabores-vinho-cafe-malte",
+    "outra": "O Paraná à mesa",
+    "pergunta": "Que música levaria você de volta a esta noite?"
+  }
+]

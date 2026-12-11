@@ -70,3 +70,9 @@
 #travessia .via-assunto a.via-memoria,.ler-memoria {font:600 1.24rem/1.2 var(--manuscrita);color:var(--grafite);text-decoration:underline;text-underline-offset:3px}
 #travessia .via-legenda [data-enviar] { order:3; min-width:34px; min-height:34px }
 #travessia .via-noticia { overflow-wrap:anywhere }
+
+.roteiro-bilhetes,.roteiro-bilhete,.roteiro-folha{color:var(--tinta);text-underline-offset:3px}
+.roteiro-bilhetes{display:block;font:600 1.52rem/1.15 var(--manuscrita);padding:10px 0}
+.roteiro-bilhete{display:block;text-decoration:none}
+.roteiro-bilhete span,.roteiro-folha{font-size:.83rem;font-weight:650;text-decoration:underline}
+.roteiro-folha{display:inline-flex;align-items:center;min-height:40px}
