@@ -19,7 +19,7 @@ import {
   urlWhatsAppTexto,
 } from './data/catalogo';
 import { distanciaKm, formatarDistancia } from './lib/geo';
-import { escapeHtml, safeStorageGet } from './lib/html';
+import { escapeHtml } from './lib/html';
 import { type UiIconNome, iconeCategoriaSvg, marcaLondrinaSvg, uiIconSvg } from './lib/icones';
 import { alternarCarimbo, carregarPassaporte } from './lib/passaporte';
 import type { Atrativo, CategoriaId, EstadoPassaporte, FotoRegistro, MomentoTag, RegiaoId, Roteiro } from './types';
@@ -1075,7 +1075,7 @@ function inicializarEventosGlobais(): void {
   }
   document.getElementById('btn-viagem')?.addEventListener('click', () => void viajar());
   if (!temDeepLink && !params.has('cidade') && !params.has('mapa') && !params.has('origem') && !params.has('satelite') &&
-      (params.has('viagem') || !safeStorageGet('session', 'te-amo-londrina-travessia'))) {
+      params.has('viagem')) {
     void viajar(params.get('viagem') || undefined);
   }
 
