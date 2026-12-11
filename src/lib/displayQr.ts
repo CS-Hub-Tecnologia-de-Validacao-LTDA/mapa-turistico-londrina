@@ -213,7 +213,7 @@ export async function renderizarDisplayQr(
   ctx.font = '500 17px "IBM Plex Mono", monospace';
   ctx.fillText(urlDestino.replace(/^https?:\/\//, ''), W / 2, 1334, W - 160);
   ctx.font = '500 16px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText('Visite Londrina · Simprax · NCS · Prof.ª Eliane Aparecida Candoti', W / 2, 1378, W - 160);
+  ctx.fillText('Te Amo Londrina · Simprax · NCS · Prof.ª Eliane Aparecida Candoti', W / 2, 1378, W - 160);
 
   return urlDestino;
 }

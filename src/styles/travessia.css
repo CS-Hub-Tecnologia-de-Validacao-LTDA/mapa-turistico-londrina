@@ -1,0 +1,156 @@
+#travessia {
+  --via: #0e2c27; --sol: #ffcf84; --leite: #fff9ed; --margem: clamp(26px,5.5vw,112px);
+  background: var(--via); color: var(--leite); padding: 0; border: 0; position: fixed;
+  inset: 0; margin: 0; width: 100%; max-width: none; height: 100%; max-height: none;
+  overflow: auto; overscroll-behavior: contain; font: 500 1rem/1.5 var(--font-sans);
+}
+#travessia[data-rede="londrina"] { --via:#311914; --sol:#ffbf85; }
+#travessia::backdrop { background: var(--via); }
+#travessia button, #travessia a {
+  background: transparent; color: inherit; font: inherit; cursor: pointer; border: 0;
+  text-decoration: none; padding: 0; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 42px; text-align: left;
+}
+#travessia :is(button,a):hover { color: var(--sol); }
+#travessia :focus-visible { outline: 3px solid var(--sol); outline-offset: 4px; }
+#travessia svg { flex-shrink: 0; }
+.via-palco {
+  isolation: isolate; position: relative; min-height: 100%; display: flex; flex-direction: column;
+  padding: max(22px,env(safe-area-inset-top)) var(--margem) max(22px,env(safe-area-inset-bottom));
+}
+.via-fundo,.via-fundo img,.via-fundo::after { position: absolute; inset: 0; width: 100%; height: 100%; }
+.via-fundo { overflow: hidden; z-index: -2; background: var(--via); }
+.via-fundo img { object-fit: cover; animation: via-luz .62s ease-out both; }
+.via-fundo::after {
+  content: ''; background: linear-gradient(180deg,#051413b5,transparent 25%,transparent 47%,#061716ce 86%,#071a18 100%),
+    linear-gradient(80deg,rgba(4,23,21,.95),rgba(7,28,25,.62) 35%,rgba(7,28,25,.06) 75%);
+}
+[data-rede="londrina"] .via-fundo::after {
+  background: linear-gradient(180deg,#180e0bd4,transparent 27%,transparent 50%,#1e110dcc 87%,#1e110d),
+    linear-gradient(85deg,#251310f5,#27140f9e 34%,#3f1e0d0c 75%);
+}
+.via-topo,.via-acoes,.via-rodape,.via-marca,.via-assunto,.via-serie,.via-legenda { display: flex; align-items: center; }
+.via-topo { justify-content: space-between; gap: 12px; border-bottom: 1px solid #ffffff4a; padding-bottom: 17px; }
+.via-marca { font: 700 clamp(1.28rem,1.8vw,2rem)/1 var(--font-display); letter-spacing: -.04em; gap: 12px; }
+.via-marca small { display: block; font: 500 .78rem/1.4 var(--font-sans); margin-top: 5px; letter-spacing: 0; }
+.via-acoes { gap: clamp(16px,2.5vw,48px); font-weight: 600; font-size: .94rem; }
+#travessia [data-mapa] { padding: 6px 18px; border: 1px solid #fff9; border-radius: 40px; }
+.via-onda { display: inline-flex; width: 21px; height: 18px; align-items: center; gap: 2.5px; }
+.via-onda i { width: 2px; background: currentColor; height: 32%; }
+.via-onda i:nth-child(even) { height: 72%; animation-delay: -.5s !important; }
+.via-onda i:nth-child(3) { height: 100%; animation-delay: -.24s !important; }
+[aria-pressed=true] .via-onda i { color: var(--sol); animation: via-nota .84s ease-in-out infinite alternate; }
+.via-miolo { margin: auto 0; padding: clamp(50px,12vh,164px) 0 24px; position: relative; width: fit-content; max-width: 100%; }
+.via-entrada { animation: via-entrada .5s ease-out both; }
+.via-serie { text-transform: uppercase; font: 600 .87rem var(--font-mono); letter-spacing: .17em; gap: 15px; }
+.via-serie b { color: var(--sol); }
+.via-serie b::after { content: ''; width: 44px; height: 1px; display: inline-block; background: var(--sol); margin: 0 0 4px 16px; }
+#travessia h2 { margin: 14px 0 9px -0.045em; font: 600 clamp(4.4rem,8.8vw,11rem)/1 var(--font-display); color: var(--leite); letter-spacing: -.052em; }
+#travessia h2.via-longa { font-size: clamp(3.6rem,6.4vw,8rem); }
+.via-assunto { flex-wrap: wrap; gap: 0 22px; font-size: 1rem; }
+#travessia [data-lugar] { font-weight: 700; color: var(--sol); }
+#travessia [data-virar] { text-decoration: underline; text-underline-offset: 4px; }
+.via-texto p { font-size: clamp(1.08rem,1.3vw,1.4rem); line-height: 1.56; max-width: min(585px,58vw); margin: 10px 0 26px; color: var(--leite); text-shadow: 0 1px 5px #000a; }
+.via-rodape { gap: 15px; flex-wrap: wrap; font-size: .96rem; font-weight: 700; }
+#travessia .via-proxima { padding: 15px 22px; background: var(--sol); color: #1a211b; border-radius: 44px; gap: 18px; }
+#travessia .via-proxima:hover { background: var(--leite); }
+#travessia .via-voltar { border: 1px solid #fff8; border-radius: 50%; justify-content: center; width: 50px; height: 50px; order: -1; }
+#travessia .via-voltar:disabled { display: none; }
+#travessia .via-aula, #travessia .via-cartao { padding: 4px 7px; }
+.via-mini { position:absolute; right:var(--margem); bottom: 23%; width: clamp(160px,18vw,320px); pointer-events: none; filter:drop-shadow(0 2px 4px #0008); }
+.via-mini svg { width:100%; display:block; }
+.via-posicao { transition: transform .85s cubic-bezier(.2,.6,.1,1); }
+.via-cartografia { font: .77rem var(--font-mono); text-align: center; opacity: .8; }
+.via-legenda { justify-content: flex-end; gap: 10px; font-size: .8rem; margin: 0 0 11px auto; }
+#travessia .via-legenda a { text-decoration: underline; text-underline-offset: 3px; }
+.via-indice { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap: 6px; }
+#travessia .via-indice button { position:relative; border-top: 2px solid #ffffff54; flex-direction:column; align-items:start; gap: 1px; padding: 12px 0 4px; min-width: 0; }
+#travessia .via-indice button.via-passou { border-color: #ffdcaaaf; }
+#travessia .via-indice button[aria-current],#travessia .via-indice button:hover { color:var(--sol); border-color:var(--sol); }
+.via-n { font: .8rem var(--font-mono); opacity:.8; }
+.via-nome { font-size:clamp(.82rem,1.05vw,1.1rem); line-height: 1.32; }
+.via-previa { position:absolute; bottom:110%; padding:5px 5px 7px; background:#fff9ed; color:#222; width:150px; font-size: .85rem; font-weight: 700; opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity .22s, transform .22s; }
+.via-previa img { width:100%; height:82px; object-fit:cover; display:block; margin-bottom:5px; }
+.via-indice button:last-child .via-previa { right:0; }
+.via-noticia { position:absolute; top:calc(100% - 12px); font-size: .88rem; }
+@media (hover:hover) {
+  .via-indice button:is(:hover,:focus-visible) .via-previa { opacity: 1; transform:none; }
+}
+@keyframes via-luz { from { opacity:0; } to { opacity:1; } }
+@keyframes via-entrada { from { opacity:0; transform:translateY(12px) } to { opacity:1; transform:none } }
+@keyframes via-nota { from { transform:scaleY(.35) } to { transform:scaleY(1.25) } }
+@media (max-width: 1000px) {
+  .via-acoes { gap: 14px; }
+  #travessia .via-acoes button:not([data-mapa]) span:not(.via-onda) { display:none; }
+  .via-miolo { padding-top: 65px; }
+  .via-mini { width: 144px; bottom: 28%; }
+  .via-texto p { max-width: 61vw; }
+  .via-cartografia { font-size: .68rem; }
+}
+@media (max-width: 750px) {
+  #travessia { --margem: 20px; }
+  .via-mini { top: 92px; right: 14px; width: 112px; bottom:auto; }
+  .via-cartografia { display:none; }
+  .via-fundo img { height: 68%; }
+  .via-fundo::after, [data-rede="londrina"] .via-fundo::after {
+    background: linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.04) 25%,var(--via) 68%);
+  }
+  .via-marca { font-size: 1.18rem; gap: 7px; letter-spacing: -.025em; }
+  .via-marca svg { width: 32px; height: 32px; }
+  .via-marca small { font-size: .72rem; margin-top: 3px; }
+  .via-palco { padding-top: max(12px,env(safe-area-inset-top)); padding-bottom: max(8px,env(safe-area-inset-bottom)); }
+  .via-acoes { font-size: .82rem; gap: 3px; }
+  #travessia .via-acoes button { justify-content: center; min-width: 36px; }
+  #travessia [data-mapa] { padding: 0 10px; }
+  .via-topo { padding-bottom: 10px; gap: 3px; }
+  .via-miolo { margin: auto 0 0; padding: max(140px,23svh) 0 8px; }
+  .via-serie { font-size: .75rem; gap: 9px; letter-spacing: .11em; }
+  .via-serie b::after { width: 22px; margin-left: 9px; }
+  #travessia h2 { font-size: min(14.7vw,5.8rem); margin: 10px 0 3px; }
+  #travessia h2.via-longa { font-size: min(9.8vw,4rem); }
+  .via-assunto { gap: 0 12px; font-size: .9rem; }
+  .via-texto p { font-size: 1.035rem; line-height: 1.46; max-width: none; margin: 6px 0 16px; }
+  .via-rodape { gap: 6px; font-size: .9rem; }
+  #travessia .via-proxima { padding: 11px 14px; gap: 7px; }
+  #travessia .via-voltar { width: 40px; height: 42px; }
+  #travessia .via-cartao span { display:none; }
+  #travessia .via-cartao, #travessia .via-aula { padding: 4px; gap: 3px; min-width: 36px; justify-content: center; }
+  .via-noticia { position:static; }
+  .via-noticia:not(:empty) { margin-top: 9px; }
+  .via-legenda { margin:0 0 3px 0; justify-content:flex-start; font-size:.74rem; }
+  #travessia .via-legenda a { flex-shrink:0; }
+  #travessia .via-indice button { align-items:center; }
+  .via-nome,.via-previa { display:none; }
+}
+@media (max-width: 455px) {
+  #travessia .via-aula span { font-size:.84rem; }
+  .via-aula svg, #travessia [data-mapa] svg { display:none; }
+  .via-acoes [data-galeria] { display:none !important; }
+  .via-marca small { max-width: 45vw; }
+}
+@media (max-width: 360px) {
+  #travessia { --margem: 13px; }
+  .via-marca svg { display:none; }
+  .via-rodape { gap:3px; }
+  #travessia .via-proxima { font-size:.83rem; padding: 8px 10px; }
+  .via-legenda { font-size:.71rem; }
+}
+@media (max-height: 570px) {
+  .via-miolo { padding-top: 32px; }
+  .via-mini { display: none; }
+  .via-texto p { max-width: 650px; }
+  .via-fundo img { height: 100%; }
+  .via-fundo::after,[data-rede="londrina"] .via-fundo::after { background:linear-gradient(70deg,#0a1412ef,#0a14124d); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #travessia * { animation:none !important; transition:none !important; }
+}
+@media print { #travessia { display:none!important; } }
+#travessia .via-marca small a { min-height: 16px; gap: 3px; color: var(--sol); }
+#travessia .via-marca small a:hover { text-decoration:underline; }
+@media (max-width: 455px) { #travessia [data-municipios] { min-width: 32px; } }
+@media (max-width: 360px) { #travessia .via-marca { font-size:1rem; } }
+
+
+#travessia .via-palco:focus { outline:none; }
+#travessia .via-marca small svg { width:14px; height:14px; }

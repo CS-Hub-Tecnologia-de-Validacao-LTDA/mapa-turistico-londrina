@@ -1,3 +1,5 @@
+import pares from '../data/atlas-irmaos.json';
+const atalhos = new Map(Object.entries(pares).map(([pr, ld]) => [ld, pr]));
 import {
   CATEGORIAS_POR_ID,
   ODS_POR_CODIGO,
@@ -136,11 +138,11 @@ export class FichaAtrativo {
     const fotos = todasFotosDoAtrativo(a);
     const fotoAtiva = fotos[this.fotoIndex];
     const cor = cat?.cor || '#983622';
-    const dist = coordsUsuario ? formatarDistancia(distanciaKm(coordsUsuario, a.coords)) : null;
+    const dist = coordsUsuario && a.id !== 'salto-apucaraninha' ? formatarDistancia(distanciaKm(coordsUsuario, a.coords)) : null;
 
     const urlMapsFotos = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${a.nome}, ${a.endereco}, Londrina - PR`)}`;
     const urlEnviarFotoWa = urlWhatsAppEquipe(
-      `Olá! Quero enviar uma foto própria autorizada de "${a.nome}" para publicação gratuita com crédito no guia Visite Londrina (teamolondrina.com.br).`,
+      `Olá! Quero enviar uma foto própria autorizada de "${a.nome}" para publicação gratuita com crédito no guia Te Amo Londrina (teamolondrina.com.br).`,
     );
 
     const montarVinhetaEditorialHtml = () => `
@@ -232,6 +234,10 @@ export class FichaAtrativo {
 
     const linkOficialSeguro = safeHttpsUrl(a.linkOficial);
     const linkL2dSeguro = safeHttpsUrl(a.linkLondrina2D);
+    const equivalente = atalhos.get(a.id);
+    const urlParana = equivalente ? 'https://teamoparana.com.br/?lugar=' + encodeURIComponent(equivalente)
+      : 'https://teamoparana.com.br/?cidade=4113700';
+    const leitura = a.id === 'salto-apucaraninha';
     const linkSmeSeguro = safeHttpsUrl(a.linkConhecerLondrina);
     const dataTxt = dataCarimbo ? ` (${escapeHtml(dataCarimbo.split('-').reverse().join('/'))})` : '';
 
@@ -243,7 +249,7 @@ export class FichaAtrativo {
             <span>Mapa</span>
           </button>
           <span class="ficha-topo-regiao-desktop mono-inline">
-            ${escapeHtml(formatarCoordsDms(a.coords))}
+            ${leitura ? 'Referência territorial' : escapeHtml(formatarCoordsDms(a.coords))}
           </span>
           <div class="ficha-topo-acoes">
             <button
@@ -291,7 +297,10 @@ export class FichaAtrativo {
 
           <p class="ficha-resumo">${escapeHtml(a.resumo)}</p>
 
-          <div class="ficha-acoes-primarias">
+          <a class="rede-irma" href="${urlParana}">
+            ${uiIconSvg('route', 22)}<span><b>Te Amo Paraná · Atlas estadual</b>${equivalente ? 'Ver este lugar na história do Paraná' : 'Descobrir Londrina na região norte'}</span> ${uiIconSvg('arrowRight', 18)}
+          </a>
+          ${leitura ? '<p>Leitura cultural sobre território Kaingang. O mapa não indica uma entrada nem autoriza visita.</p>' : `<div class="ficha-acoes-primarias">
             <button
               type="button"
               class="btn-carimbar ${carimbado ? 'is-carimbado' : ''}"
@@ -313,7 +322,7 @@ export class FichaAtrativo {
                 OSM
               </a>
             </div>
-          </div>
+          </div>`}
 
           <div class="ficha-grade-pratica">
             <div class="info-item">
@@ -338,7 +347,7 @@ export class FichaAtrativo {
           ${
             a.porQueVisitar
               ? `<section class="ficha-secao">
-                  <h3>Por que ir</h3>
+                  <h3>${leitura ? "Para estudar" : "Por que ir"}</h3>
                   <p>${escapeHtml(a.porQueVisitar)}</p>
                 </section>`
               : ''
@@ -435,7 +444,7 @@ export class FichaAtrativo {
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({
-            title: `${a.nome} — Visite Londrina`,
+            title: `${a.nome} — Te Amo Londrina`,
             text: `${a.nome} — ${a.resumo}`,
             url: urlCompartilhar,
           });
