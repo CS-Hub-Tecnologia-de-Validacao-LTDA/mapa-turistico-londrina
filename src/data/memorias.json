@@ -64,5 +64,44 @@
     "fotos": [],
     "fonte": "Álbum do Dr. Oscar e relatos sobre a AROL · LEAFRO, Universidade Estadual de Londrina, pp. 38–52",
     "url": "https://sites.uel.br/leafro/wp-content/uploads/2023/05/Dr.-Oscar-Negro-em-movimento-30.06.pdf#page=42"
+  },
+  {
+    "slug": "memorial",
+    "lugar": "memorial-do-pioneiro",
+    "selo": "Memorial do Pioneiro · Praça 1º de Maio",
+    "titulo": "Quem ficou fora da lista?",
+    "texto": "Escolha uma letra do seu sobrenome. Na praça da Concha Acústica, em Londrina, os nomes do Memorial do Pioneiro seguem a ordem do alfabeto. Parece um jeito simples de encontrar uma pessoa. Mas como procurar alguém cujo nome ninguém anotou?",
+    "detalhe": "O memorial abriu em 1º de maio de 2007. Para formar a lista, o Museu Histórico reuniu registros de quem nasceu aqui ou chegou até 1939. Duas homenagens mudam a leitura da praça. Uma lembra os povos indígenas. Outra leva o título “O Pioneiro Desconhecido”.",
+    "pergunta": "Se a sua rua ganhasse uma placa, quem você procuraria primeiro para escrever o texto?",
+    "fotos": [],
+    "fonte": "Codel · Memorial do Pioneiro, na seção Histórico-Culturais",
+    "url": "https://codel.londrina.pr.gov.br/index.php/pontos-turisticos/historico-culturais.html",
+    "pesquisa": "https://repositorio.unesp.br/server/api/core/bitstreams/671d882f-1f27-4dfb-a1a4-dfb808882e9b/content#page=112",
+    "leituras": [
+      {
+        "rotulo": "Nomes",
+        "chamada": "Um nome",
+        "linha": "Uma escola",
+        "texto": "Na Vila Nova, um álbum do Dr. Oscar Nascimento guarda uma cena de prova na escola da AROL. O que uma fotografia da comunidade negra conta que uma lista de nomes não consegue contar?",
+        "destino": "/memoria/arol/",
+        "acao": "Conhecer a escola da AROL"
+      },
+      {
+        "rotulo": "Povos",
+        "chamada": "Uma trama",
+        "linha": "Muitas mãos",
+        "texto": "A presença Kaingang em Londrina continua. Em 2023, a Prefeitura anunciou uma feira com cestos e outras criações de artesãs do Coletivo Apucaraninha. Que diferença faz conhecer o nome de quem criou uma peça?",
+        "destino": "https://blog.londrina.pr.gov.br/?p=150916",
+        "acao": "Ler a notícia da Prefeitura"
+      },
+      {
+        "rotulo": "Ausências",
+        "chamada": "Em branco",
+        "linha": "E agora?",
+        "texto": "Imagine uma linha vazia entre dois nomes. Que pistas você procuraria para preenchê-la? Comece por uma pergunta que poderia fazer a alguém do seu bairro.",
+        "destino": "https://teamoparana.com.br/quarto-ano/memorias/",
+        "acao": "Escrever uma placa com a turma"
+      }
+    ]
   }
 ]

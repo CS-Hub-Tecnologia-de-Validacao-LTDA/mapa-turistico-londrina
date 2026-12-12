@@ -15,7 +15,22 @@ export async function memorias({ler,h,fotos,lugares,publicar}) {
           <span class="credito"><a href="${h(f.origem)}" target="_blank" rel="noopener">${h(f.autor)}</a> · <a href="${h(f.licencaUrl)}" target="_blank" rel="noopener">${h(f.licenca)}</a></span>
         </figcaption>
       </figure>`;
-    const imagens = fotosDaPagina.length ? `<div class="par-memoria">
+    // Perguntas autorais. A composição não reproduz placas, fotos ou depoimentos.
+    const caderno = m.leituras ? `<fieldset class="nomes">
+      <legend>Escolha uma leitura da praça</legend>
+      ${m.leituras.map((l,j)=>{
+        assert(l.destino.startsWith('https://') || /^\/memoria\/[a-z-]+\/$/.test(l.destino));
+        return `<input type="radio" name="leitura" id="leitura-${j}" ${j===0?'checked':''} aria-controls="face-${j}">
+          <label for="leitura-${j}">${h(l.rotulo)}</label>
+          <div id="face-${j}" class="face">
+            <div aria-hidden="true" class="tipos">${Array.from({length:15},()=>`<i></i>`).join('')}</div>
+            <strong>${h(l.chamada)}</strong><em>${h(l.linha)}</em>
+            <p>${h(l.texto)}</p>
+            <a href="${h(l.destino)}">${h(l.acao)}&nbsp;→</a>
+          </div>`;
+      }).join('')}
+    </fieldset>` : '';
+    const imagens = caderno || (fotosDaPagina.length ? `<div class="par-memoria">
         <input id="trocar" type="checkbox" aria-label="${h(m.virar)}">
         <label for="trocar"><span>${h(m.virar)}</span><span>Voltar à primeira foto</span></label>
         ${fotosDaPagina.map(foto).join('')}
@@ -25,7 +40,7 @@ export async function memorias({ler,h,fotos,lugares,publicar}) {
         <i>Associação Recreativa<br>Operária de Londrina</i>
         <span>Abrir o álbum do Dr. Oscar ↗</span></a>
         <figcaption>Composição tipográfica do caderno</figcaption>
-      </figure>`;
+      </figure>`);
     const html = `<main id="edicao" class="memoria">
       <header class="folio"><a href="/">← Te Amo Londrina</a><a href="https://teamoparana.com.br/viagem/londrina/">Te Amo Paraná ↗</a></header>
       <article class="relato">
@@ -39,6 +54,8 @@ export async function memorias({ler,h,fotos,lugares,publicar}) {
           <p>${h(m.texto)}</p><p>${h(m.detalhe)}</p>
           ${m.citacao ? `<blockquote>“[…] ${h(m.citacao)}”<cite>${h(m.autor)}</cite></blockquote>` : ''}
           <aside><a href="${h(m.url)}" rel="noopener" target="_blank">${h(m.fonte)} ↗</a></aside>
+          ${m.pesquisa ? `<aside><a href="${h(m.pesquisa)}" rel="noopener" target="_blank">Edson José Holtz Leme · O teatro da memória, Unesp, 2013, pp. 110–111 ↗</a></aside>` : ''}
+          ${m.slug==='memorial'?'<aside><a href="/passeios/rota-negra-e-indigena/">Continuar pela Rota Negra e Indígena →</a></aside>':''}
           ${m.slug==='estacao' || m.slug==='arol' ? `<aside><a href="https://teamoparana.com.br/quarto-ano/${m.slug==='arol'?'memorias':'mudanca'}/">4º ano · ${m.slug==='arol'?'Quem a cidade lembra?':'Como desenhar uma mudança?'} ↗</a></aside>` : ''}
           <a class="destino" href="/lugar/${h(m.lugar)}/">${h(lugar.nomeCurto)} · Ver ficha →</a>
         </div>
@@ -58,7 +75,7 @@ export async function memorias({ler,h,fotos,lugares,publicar}) {
         <a href="/memoria/${depois.slug}/"><small>Próxima história</small>${h(depois.titulo)} →</a>
         <div>${lista.map((l,j)=>`<a href="/memoria/${l.slug}/" ${i===j?'aria-current="page"':''}>${n(j)} · ${h(l.selo)}</a>`).join('')}</div>
       </nav>
-      <footer class="expediente"><a href="/roteiro/centro-historico-a-pe/">Centro Histórico a Pé →</a>
+      <footer class="expediente">${m.slug==='memorial'?'<a href="https://teamoparana.com.br/quarto-ano/memorias/">4º ano · Quem a cidade lembra? ↗</a>':'<a href="/roteiro/centro-historico-a-pe/">Centro Histórico a Pé →</a>'}
         <a href="https://teamoparana.com.br/olhares/agua/">Londrina e o Paraná em fotos ↗</a>
         <div><button id="enviar" hidden>Compartilhar história</button> <span role="status" id="aviso-envio"></span></div>
       </footer>
