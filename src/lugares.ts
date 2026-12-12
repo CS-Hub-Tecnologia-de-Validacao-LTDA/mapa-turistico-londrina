@@ -120,6 +120,7 @@ export function abrirIndice(raiz: HTMLElement) {
   busca.value = (url.searchParams.get('busca') || '').slice(0,90);
   filtro.value = url.searchParams.get('area') || '';
   if (filtro.selectedIndex<0) filtro.selectedIndex = 0;
+  const ordem = secoes.map(({grupo})=>grupo);
   function aplicar() {
     visiveis = [];
     const palavras = termos(busca.value).split(/\s+/);
@@ -132,6 +133,20 @@ export function abrirIndice(raiz: HTMLElement) {
       }
       grupo.hidden = visiveis.length === inicio;
     }
+    // Uma busca pelo nome inteiro deve encontrar o Museu Histórico antes de
+    // outro museu que apenas pertença à região do Centro Histórico.
+    const consulta = palavras.join(' ');
+    const primeiro = consulta && visiveis.find(link =>
+      termos(link.querySelector('strong')!.textContent || '') === consulta ||
+      palavras.every(p=>termos(link.dataset.nome || '').includes(p)));
+    const destaque = primeiro && primeiro.closest<HTMLElement>('[data-grupo]');
+    for (const {grupo,links} of secoes) {
+      const ordemLinks = links.map(x=>x.link);
+      if (grupo === destaque && primeiro) ordemLinks.unshift(...ordemLinks.splice(ordemLinks.indexOf(primeiro),1));
+      if (grupo.querySelector('a') !== ordemLinks[0]) grupo.append(...ordemLinks);
+    }
+    const grupos = destaque ? [destaque,...ordem.filter(g=>g!==destaque)] : ordem;
+    if (raiz.querySelector('[data-grupo]') !== grupos[0]) raiz.querySelector('footer')!.before(...grupos);
     const n = visiveis.length;
     status.textContent = n ? (n===1 ? '1 lugar' : n+' lugares') : 'Nada por aqui. Tente outro nome ou limpe a busca.';
     sortear.hidden = !n;
