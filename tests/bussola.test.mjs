@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { preparar } from '../scripts/lugares.mjs';
-import { cidadeSlug, contexto, medir, proximos, temas } from '../scripts/bussola.mjs';
+import { cidadeSlug, contexto, medir, proximos, sugestoes, temas } from '../scripts/bussola.mjs';
 
 const ler = n => JSON.parse(readFileSync('src/data/'+n+'.json','utf8'));
 const mapa = arr => new Map(arr.map(a => [a.id,a]));
@@ -40,9 +40,15 @@ test('cada combinação respeita a cidade, o tema, o acesso e as paradas do bilh
   for (const origem of rede.origens) {
     const grupos = proximos(rede,origem);
     assert.equal(grupos.length,temas.length);
+    const previas = sugestoes(grupos,ld);
+    assert.equal(previas.length,temas.length);
     for (const [i,g] of grupos.entries()) {
       const aceita = temas[i][2];
       assert.equal(g.id,temas[i][0]);
+      const primeiro = g.destaques[0];
+      const fora = !ld && primeiro.t.a.cidade !== origem.nome && !primeiro.t.titulo.endsWith(' de '+primeiro.t.a.cidade);
+      const destino = primeiro.t.titulo + (fora ? ' · ' + primeiro.t.a.cidade : '');
+      assert.equal(previas[i], destino + ' · ' + medir(origem.coords,primeiro.t.a.coords).texto.split(' · ')[0]);
       if (g.id==='verde') assert(g.destaques.every(p=>!/shopping|moringao/.test(p.t.id)));
       if (g.id==='gratis') assert(g.destaques.every(p=>p.t.a.acesso==='Gratuito'));
       assert.equal(new Set(g.destaques.map(p=>p.t.id)).size,5);

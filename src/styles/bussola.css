@@ -30,6 +30,10 @@
 #edicao .bs-escolher button:disabled{cursor:default;background:#625e4f}
 .bs-atalhos{justify-content:start;flex-wrap:wrap;gap:0 1.4rem;margin-block:.6rem}
 #edicao .bs-atalhos a,#edicao .bs-orientacao a,#edicao .bs-origem a,#edicao .bs-cenas figcaption a{text-decoration:underline}
+[data-bussola=indice] .bs-temas{padding-bottom:2rem;justify-content:center}
+[data-bussola=indice] .bs-convite{padding-bottom:1.2rem}
+#edicao .bs-aviso{font:400 1.05rem/1.45 Georgia,serif;max-width:62ch}
+.bs-previa{grid-column:1/-1;color:var(--acento);font:600 1.45rem/1.08 var(--mao);padding-top:.2rem}
 .bs-opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));column-gap:2.25rem;margin-block:1rem 3rem}
 .bs-opcoes>a{display:grid;grid-template-columns:1fr auto;gap:.28rem;padding:1rem 0;border-top:1px solid var(--fio);align-content:start}
 .bs-opcoes strong{font:700 1.32rem/1.16 var(--tipo)}
@@ -105,7 +109,7 @@
   #edicao .bs-cenas figure{padding:7px}
   .bs-fim{display:grid;gap:.3rem}
 }
-@media (max-width:365px){
+@media (max-width:380px){
   #edicao .bs-temas button{flex:auto;padding-inline:.4em}
   .bs-nav{font-size:.65rem;gap:.32rem}
   #edicao.bussola #enviar{font-size:.65rem;padding:.3rem}
