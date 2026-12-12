@@ -62,12 +62,37 @@
 .bil-corpo ol{padding:0;margin:0;list-style:none}
 .bil-corpo li{position:relative;padding:0 0 0 .2em}
 .bil-corpo li:not(:last-child):before{content:"";position:absolute;left:calc(.2em + 19px);border-left:2px dotted var(--acento);height:100%;top:50%;z-index:-1;opacity:.65}
-.bil-corpo li a:not(.bil-memoria){display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:1.2rem;font:700 clamp(1.25rem,2.25vw,1.8rem)/1.2 var(--tipo);letter-spacing:-.025em;padding:.95rem 0}
+.bil-corpo li>a:not(.bil-memoria){display:grid;grid-template-columns:40px 1fr 20px;align-items:center;gap:1.2rem;font:700 clamp(1.25rem,2.25vw,1.8rem)/1.2 var(--tipo);letter-spacing:-.025em;padding:.95rem 0}
 .bil-corpo small{display:block;color:var(--acento);margin-bottom:.16em;letter-spacing:0}
 .bil-seq{background:var(--linho);border:1px solid var(--acento);color:var(--acento);font:500 .94rem/38px var(--legenda);border-radius:50%;text-align:center;letter-spacing:0}
 .bil-corpo li:has([data-carimbo]:not([hidden])) .bil-seq{background:var(--acento);color:var(--linho)}
 .bil-corpo b{display:block;color:var(--acento);font:600 1.4rem/1.4 var(--mao);letter-spacing:0}
 .bil-seta{font:400 1.3rem/1 system-ui}
+/* O álbum abre na própria lista, sem duplicar links, carimbos ou a folha impressa. */
+.bil-modo,.bil-postal{display:none}
+@media screen {
+  .bil-itinerario{min-width:0}
+  .bil-modo{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.3rem;padding:.45rem 0;border-block:1px dashed var(--fio);font:500 .88rem/1.4 var(--legenda)}
+  .bil-modo label{display:flex;align-items:center;gap:.65rem;cursor:pointer;min-height:44px;padding:0 .75rem;border:1px solid;border-radius:4px}
+  .bil-modo input{width:1.15rem;height:1.15rem;margin:0;accent-color:var(--acento);cursor:pointer}
+  .bil-modo label:has(:checked){color:var(--linho);background:var(--capa);border-color:var(--capa)}
+  #edicao .bil-modo label:has(:focus-visible){outline:3px solid var(--acento);outline-offset:3px}
+  .bil-itinerario:has(input:checked) .bil-postal{display:grid;align-items:center;gap:1.2rem;padding:0 .3rem 1.6rem 3.35rem}
+  .bil-itinerario:has(input:checked) li:before{top:4rem}
+  #edicao .bil-modo input:focus-visible{outline:none}
+  .bil-postal figure,.bil-pauta{position:relative;max-width:360px;padding:.55rem;background:var(--creme);box-shadow:0 3px 9px #52290923;margin-top:.45rem}
+  .bil-postal figure:before,.bil-pauta:before{content:"";position:absolute;left:33%;top:-.35rem;width:34%;height:1.15rem;transform:rotate(-3deg);background:#e5be70a6 var(--grana)}
+  .bil-pauta{padding:1.6rem 1rem;font-size:1.7rem;background:repeating-linear-gradient(transparent 0 calc(1.2em - 1px),var(--fio) calc(1.2em - 1px) 1.2em) 0 1.6rem,var(--creme) var(--grana)}
+  .bil-pauta .bil-letra{font-size:inherit;line-height:1.2;margin:0}
+  .bil-postal img{display:block;width:100%;height:auto;max-height:17rem;object-fit:contain}
+  .bil-postal figcaption{padding:.5rem .2rem 0;font:500 .78rem/1.6 var(--legenda)}
+  .bil-letra{display:block;margin-bottom:.35rem;color:var(--acento);font:600 1.55rem/1.05 var(--mao)}
+  #edicao .bil-postal figcaption a{display:inline-block;min-height:24px;text-decoration:underline}
+  .bil-postal p{font:400 1.12rem/1.5 Georgia,serif}
+}
+@media screen and (min-width:1050px),screen and (min-width:610px) and (max-width:720px){
+  .bil-postal{grid-template-columns:44% 1fr}
+}
 .bil-papel{display:none}
 .bil-outros{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem 6%;border-top:2px dotted var(--fio);padding:2rem 0}
 .bil-outros a{font:700 clamp(1.45rem,2.4vw,2.1rem)/1.15 var(--tipo);letter-spacing:-.04em}
@@ -103,7 +128,7 @@
   .bil-comandos,.bil-acoes{margin-top:1rem;font-size:.91rem;gap:.5rem .75rem}
   #edicao .bil-abrir{padding-inline:1rem}
   .bil-corpo{padding:1.2rem 0 2rem;gap:1rem}
-  .bil-corpo li a:not(.bil-memoria){gap:.8rem}
+  .bil-corpo li>a:not(.bil-memoria){gap:.8rem}
   #edicao .bil-info .bil-nota{margin:.8rem 0}
 }
 @media print{
@@ -122,7 +147,7 @@
   #edicao .bil-info h2{display:none}
   #edicao .bil-info>p{display:inline;margin-right:3mm;font:10pt/1.25 Arial,sans-serif}
   #edicao .bil-info .bil-nota{display:block;margin:2mm 0;font-size:10pt}
-  .bil-corpo li a:not(.bil-memoria){padding:1.8mm 0;grid-template-columns:8mm 1fr 5mm;gap:2mm;border-bottom:1px solid #ccc;font-size:11pt}
+  .bil-corpo li>a:not(.bil-memoria){padding:1.8mm 0;grid-template-columns:8mm 1fr 5mm;gap:2mm;border-bottom:1px solid #ccc;font-size:11pt}
   .bil-corpo li a:after{content:'';width:4mm;height:4mm;border:1px solid}
   .bil-corpo li:before{display:none}
   .bil-corpo li .bil-seq,.bil-corpo li:has([data-carimbo]:not([hidden])) .bil-seq{font-size:9pt;line-height:6mm;border:0;background:none;color:black}

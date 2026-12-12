@@ -1,3 +1,5 @@
+import { preparar } from '../scripts/lugares.mjs';
+import { postal } from '../scripts/passeios.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -53,4 +55,25 @@ test('percursos de leitura ficam no grupo escolar e as memórias abrem em Londri
     }
   }
   assert.ok(paginas.has('https://teamolondrina.com.br/memoria/estacao/'));
+});
+
+test('cada parada usa a foto creditada da ficha ou uma nota própria sem imagem substituta',async()=>{
+  const ids=new Set([...rotas.values()].flatMap(r=>r.paradas));
+  const fichas=preparar({ler:dados,lugares:locais,fotos,ld:true});
+  const notas=new Set();
+  for (const t of fichas.filter(t=>ids.has(t.id))) {
+    const f=t.fotosAqui[0];
+    if (f) {
+      assert.equal(f.espaco,t.id);
+      assert(f.legenda && f.origem && f.autor && f.licenca && f.licencaUrl);
+      await assert.rejects(postal({...t,fotosAqui:[{...f,espaco:'outro'}]},String));
+    } else {
+      assert(t.nota && !notas.has(t.nota),t.id);
+      notas.add(t.nota);
+      const html=await postal(t,String);
+      assert(html.includes(t.nota) && html.includes(t.a.resumo));
+      assert.doesNotMatch(html,/<img/);
+    }
+  }
+  assert(notas.size);
 });

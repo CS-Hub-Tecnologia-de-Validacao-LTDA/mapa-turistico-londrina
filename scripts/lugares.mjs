@@ -94,7 +94,7 @@ export async function lugaresDaEdicao(ctx) {
     const percurso=rotasAqui.find(r=>r.paradas.at(-1)!==id)||rotasAqui[0];
     const maiorPalavra=Math.max(...titulo.split(/\s/).map(p=>p.length));
     const servico=`<a href="${mapaDo(id)}">Ver ficha no mapa ↗</a>`;
-    const mapaLocal=xy?`<a href="${mapaDo(id)}" class="rt-loc" aria-label="Ver ${h(a.nome)} no mapa">
+    const mapaLocal=xy?`<a href="${mapaDo(id)}" class="rt-loc" aria-label="${h(regiao)} · Abrir mapa de ${h(a.nome)}">
        <img loading="lazy" width="600" height="450" alt="" src="${mapa}">
        <svg viewBox="0 0 600 450" aria-hidden="true"><g transform="translate(${xy.join(' ')})"><circle r="22" fill="#ad392c" opacity=".32"/><circle r="12" fill="#b62c18" stroke="#ffefd6" stroke-width="5"/></g></svg>
        <span>${h(regiao)} · Abrir mapa</span></a>`:'';

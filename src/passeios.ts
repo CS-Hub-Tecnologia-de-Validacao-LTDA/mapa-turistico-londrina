@@ -23,7 +23,7 @@ export function montarPasseios(el: HTMLElement) {
       link.href = memoria;
       link.className = 'bil-memoria';
       link.textContent = 'Ler a memória deste lugar';
-      link.setAttribute('aria-label','Ler a memória de ' + ponto.dataset.nome);
+      link.setAttribute('aria-label',link.textContent + ' · ' + ponto.dataset.nome);
       ponto.append(link);
     }
     const atualizar = () => {
