@@ -23,7 +23,7 @@ const raiz = 'dist/previas';
 mkdirSync(raiz,{recursive:true});
 
 async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {verso=false,html='',estilo='',chamada=titulo}={}) {
-  const indice = ['passeios','atlas','lugares'].includes(tipo) && slug === '';
+  const indice = ['passeios','atlas','lugares','bussola'].includes(tipo) && slug === '';
   if (!indice) assert.match(slug,/^[a-z0-9_-]+$/);
   assert(titulo && descricao && etiqueta, [tipo,slug,titulo,descricao,etiqueta].join(' '));
   const path = indice ? '/'+tipo+'/' : '/'+tipo+'/'+slug+(verso?'/verso/':'/');
@@ -54,7 +54,7 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   </head>`);
   // Os fragmentos do SVG (contorno, lente e hachura) pertencem ao próprio atlas.
   // Só os arquivos do Vite, ícones e fontes precisam partir da raiz.
-  if (['atlas','lugar','lugares'].includes(tipo)) {
+  if (['atlas','lugar','lugares','bussola'].includes(tipo)) {
     doc=doc.replace('<base href="/" />','').replaceAll('href="./','href="/').replaceAll('src="./','src="/');
     assert(!doc.includes('<base '), 'O desenho deve referenciar a própria página');
   }

@@ -105,3 +105,11 @@ body:has(#edicao),body:has(.erro-carregar){margin:0;background:var(--linho) var(
 @media(max-width:360px){#edicao .folio span{gap:4px}#edicao .folio svg{width:18px;height:18px}}
 
 #edicao .todos-lugares{display:table;margin:2rem auto 0;border-bottom:1px solid;padding:.6rem 0;font:600 1.7rem/1.1 var(--mao);color:var(--acento)}
+
+#edicao .ir-bussola{display:inline-flex;align-items:center;min-height:44px;margin:.6rem 0;font-weight:650;text-decoration:underline}
+#edicao .chamada-bussola{display:flex;align-items:center;gap:clamp(.8rem,2vw,2rem);padding:1rem 0;margin:0 0 clamp(2rem,4vw,4rem);border-block:3px double #8a653e94}
+.chamada-bussola svg{width:clamp(3rem,7vw,5.7rem);height:auto;flex:none}
+.chamada-bussola span{color:var(--acento);font:600 clamp(1.2rem,2vw,1.7rem)/1.2 var(--mao)}
+.chamada-bussola strong{display:block;color:var(--capa);font:700 clamp(1.25rem,3.3vw,3.5rem)/1.12 var(--tipo);letter-spacing:-.035em}
+.chamada-bussola b{margin-left:auto;font:400 2rem Georgia,serif}
+@media (prefers-reduced-motion:no-preference){.chamada-bussola svg{transition:transform .6s}.chamada-bussola:hover svg{transform:rotate(35deg)}}
