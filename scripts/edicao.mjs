@@ -1,6 +1,7 @@
 // Pré-renderização dos links. Executar depois do Vite, sem servidor, API ou fetch externo.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { lugaresDaEdicao } from './lugares.mjs';
 import { atlas } from './atlas.mjs';
 import { passeios } from './passeios.mjs';
 import { imprimir } from './gravura.mjs';
@@ -22,7 +23,7 @@ const raiz = 'dist/previas';
 mkdirSync(raiz,{recursive:true});
 
 async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {verso=false,html='',estilo='',chamada=titulo}={}) {
-  const indice = ['passeios','atlas'].includes(tipo) && slug === '';
+  const indice = ['passeios','atlas','lugares'].includes(tipo) && slug === '';
   if (!indice) assert.match(slug,/^[a-z0-9_-]+$/);
   assert(titulo && descricao && etiqueta, [tipo,slug,titulo,descricao,etiqueta].join(' '));
   const path = indice ? '/'+tipo+'/' : '/'+tipo+'/'+slug+(verso?'/verso/':'/');
@@ -53,7 +54,7 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   </head>`);
   // Os fragmentos do SVG (contorno, lente e hachura) pertencem ao próprio atlas.
   // Só os arquivos do Vite, ícones e fontes precisam partir da raiz.
-  if (tipo === 'atlas') {
+  if (['atlas','lugar','lugares'].includes(tipo)) {
     doc=doc.replace('<base href="/" />','').replaceAll('href="./','href="/').replaceAll('src="./','src="/');
     assert(!doc.includes('<base '), 'O desenho deve referenciar a própria página');
   }
@@ -72,9 +73,7 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   writeFileSync('dist'+path+'index.html',doc);
 }
 
-for (const a of lugares.values()) {
-  await publicar('lugar',a.id,'Lugares  /  '+(a.cidade || local),a.nome,a.resumo,a.cidade || 'Londrina, Paraná',primeiro(a.id),{chamada:a.nomeCurto||a.nome});
-}
+await lugaresDaEdicao({ler,h,fotos,lugares,publicar,ld,dominio,local});
 for (const r of ler('roteiros')) {
   await publicar('roteiro',r.id,'Roteiros  /  '+local,r.nome,r.subtitulo,r.paradas.length+' paradas',r.paradas.map(primeiro).find(Boolean));
 }

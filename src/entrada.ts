@@ -10,7 +10,12 @@ import { montarPasseios } from './passeios';
 // As páginas de compartilhamento já chegam com título, foto e texto no HTML.
 // Só o atlas usa o motor de mapas. As capas e as histórias funcionam sem ele.
 const url = lerEndereco();
-if (document.getElementById('app') && abreAtlas(url.searchParams)) {
+const retrato = document.querySelector<HTMLElement>('[data-retrato]');
+const indice = document.querySelector<HTMLElement>('[data-lugares]');
+// Os QR com filtros, roteiros ativos ou modo 2D continuam abrindo o guia completo.
+if (retrato && abreAtlas(new URLSearchParams(location.search))) {
+  location.replace(url.href);
+} else if (document.getElementById('app') && abreAtlas(url.searchParams)) {
   // Mesmo partindo de /?mapa=1, fotos e arquivos relativos continuam na raiz
   // ao usar pushState para endereços como /lugar/museu-historico/.
   if (!document.querySelector('base')) {
@@ -45,6 +50,10 @@ if (document.getElementById('app') && abreAtlas(url.searchParams)) {
   });
 } else {
   document.getElementById('app')?.remove();
+  if (retrato || indice) void import('./lugares').then(m => {
+    if (retrato) m.abrirRetrato(retrato);
+    if (indice) m.abrirIndice(indice);
+  }).catch(() => tentarRecarregarPorNovaVersao());
   const atlas = document.querySelector<HTMLElement>('[data-colecao]');
   if (atlas) void import('./atlas').then(m=>m.abrirAtlas(atlas)).catch(()=>{
     if (tentarRecarregarPorNovaVersao()) return;
@@ -57,7 +66,10 @@ if (document.getElementById('app') && abreAtlas(url.searchParams)) {
   if (compartilhar && mensagem && (navigator.share || navigator.clipboard)) {
     compartilhar.hidden = false;
     compartilhar.addEventListener('click',async()=>{
-      const link = document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href;
+      const partilha = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href);
+      const percurso = retrato?.querySelector<HTMLElement>('[data-percurso]')?.dataset.percurso;
+      if (percurso && percurso === url.searchParams.get('passeio')) partilha.searchParams.set('passeio', percurso);
+      const link = partilha.href;
       try {
         if (navigator.share) await navigator.share({title: document.title, url:link});
         else {
