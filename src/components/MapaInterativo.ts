@@ -1,4 +1,5 @@
-import maplibregl, { LngLatBounds, Map as MapLibreMap, Marker } from 'maplibre-gl';
+import type maplibregl from 'maplibre-gl';
+import type { Map as MapLibreMap, Marker } from 'maplibre-gl';
 import { ATRATIVOS_POR_ID, CATEGORIAS_POR_ID } from '../data/catalogo';
 import {
   LIMITES_LONDRINA,
@@ -154,6 +155,8 @@ export interface OpcoesMapa {
 }
 
 export class MapaInterativo {
+  private ml!: typeof maplibregl;
+  private recuperar: number | undefined;
   private map: MapLibreMap | null = null;
   private fallback2d: Mapa2DFallback | null = null;
   private fallback2dPromise: Promise<Mapa2DFallback | null> | null = null;
@@ -244,14 +247,21 @@ export class MapaInterativo {
   }
 
   private async inicializarMapaWebGL(): Promise<void> {
-    const estiloInicial = await this.carregarEstiloBase();
+    const [motor, estiloInicial] = await Promise.all([
+      import('maplibre-gl').catch(() => null), this.carregarEstiloBase(),
+    ]);
+    if (!motor) {
+      if (!this.destruido) this.ativarFallback2D();
+      return;
+    }
+    this.ml = motor.default || motor;
     if (this.destruido) return;
 
     const dprTeto = window.innerWidth < 960 ? 1.75 : 2;
     const pixelRatio = Math.min(window.devicePixelRatio || 1, dprTeto);
 
     try {
-      this.map = new maplibregl.Map({
+      this.map = new this.ml.Map({
         container: this.container,
         style: estiloInicial,
         center: CENTRO_PADRAO,
@@ -265,6 +275,13 @@ export class MapaInterativo {
         pixelRatio,
         maxBounds: LIMITES_LONDRINA,
         attributionControl: false,
+        locale: {
+          'Map.Title': 'Mapa interativo',
+          'NavigationControl.ZoomIn': 'Aproximar',
+          'NavigationControl.ZoomOut': 'Afastar',
+          'NavigationControl.ResetBearing': 'Orientar para o norte',
+          'AttributionControl.ToggleAttribution': 'Mostrar créditos do mapa',
+        },
       });
     } catch (erro) {
       console.warn('[Visite Londrina] WebGL indisponível; ativando motor cartográfico 2D:', erro);
@@ -274,14 +291,14 @@ export class MapaInterativo {
 
     const map = this.map;
     map.addControl(
-      new maplibregl.AttributionControl({
+      new this.ml.AttributionControl({
         compact: true,
         customAttribution: 'Lei 13.718/IPPUL',
       }),
       'bottom-right',
     );
-    map.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
-    map.addControl(new maplibregl.ScaleControl({ maxWidth: 96, unit: 'metric' }), 'bottom-left');
+    map.addControl(new this.ml.NavigationControl({ showCompass: true }), 'bottom-right');
+    map.addControl(new this.ml.ScaleControl({ maxWidth: 96, unit: 'metric' }), 'bottom-left');
 
     if (window.innerWidth < 960) {
       window.requestAnimationFrame(() => {
@@ -310,6 +327,20 @@ export class MapaInterativo {
       }
     });
 
+    map.on('webglcontextlost', () => {
+      window.clearTimeout(this.recuperar);
+      this.recuperar = window.setTimeout(() => {
+        if (this.destruido || this.map !== map || this.usandoFallback2D) return;
+        this.estiloVersao++;
+        this.map = null;
+        this.selectedLabelMarker?.remove();
+        this.userMarker?.remove();
+        map.remove();
+        this.onAviso?.('O mapa passou para o modo 2D.');
+        this.ativarFallback2D();
+      }, 2500);
+    });
+    map.on('webglcontextrestored', () => window.clearTimeout(this.recuperar));
     map.on('error', (ev) => {
       const sourceId = (ev as { sourceId?: string })?.sourceId;
       if (sourceId === 'satelite-esri') {
@@ -341,6 +372,7 @@ export class MapaInterativo {
 
   public destroy(): void {
     this.destruido = true;
+    window.clearTimeout(this.recuperar);
     this.acaoPendenteFallback = null;
     this.acaoPendenteBootWebGL = null;
     this.estiloVersao++;
@@ -372,6 +404,8 @@ export class MapaInterativo {
 
   private ativarFallback2D(): void {
     this.usandoFallback2D = true;
+    this.acaoPendenteFallback ??= this.acaoPendenteBootWebGL;
+    this.acaoPendenteBootWebGL = null;
     this.fallback2dPromise = import('./Mapa2DFallback')
       .then(({ Mapa2DFallback }) => {
         if (this.destruido) return null;
@@ -1347,7 +1381,7 @@ export class MapaInterativo {
       const el = document.createElement('div');
       el.className = 'mapa-selected-pill';
       el.innerHTML = escapeHtml(a.nomeCurto);
-      this.selectedLabelMarker = new maplibregl.Marker({
+      this.selectedLabelMarker = new this.ml.Marker({
         element: el,
         anchor: 'bottom',
         offset: [0, -54],
@@ -1455,7 +1489,7 @@ export class MapaInterativo {
       this.acaoPendenteBootWebGL = () => this.enquadrarRoteiro(roteiro, fichaAberta);
       return;
     }
-    const bounds = new LngLatBounds();
+    const bounds = new this.ml.LngLatBounds();
     let count = 0;
     for (const id of roteiro.paradas) {
       const a = ATRATIVOS_POR_ID.get(id);
@@ -1735,7 +1769,7 @@ export class MapaInterativo {
             const dot = document.createElement('div');
             dot.className = 'mapa-user-dot';
             dot.title = 'Você está aqui';
-            this.userMarker = new maplibregl.Marker({ element: dot }).setLngLat(coords).addTo(this.map);
+            this.userMarker = new this.ml.Marker({ element: dot }).setLngLat(coords).addTo(this.map);
             this.map.flyTo({
               center: coords,
               zoom: 14.5,

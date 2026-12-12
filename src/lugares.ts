@@ -1,4 +1,5 @@
-import { alternarCarimbo, carregarPassaporte } from './lib/passaporte';
+import { ligarFicha, lembrar, normalizar, relevancia } from './lib/viagem';
+import { alternarCarimbo, carregarPassaporte, dataRegistro, IDS_LEITURA } from './lib/passaporte';
 
 function carimbo(raiz: HTMLElement) {
   const botao = raiz.querySelector<HTMLButtonElement>('[data-carimbar]');
@@ -6,18 +7,19 @@ function carimbo(raiz: HTMLElement) {
   const id = raiz.dataset.retrato!;
   const aviso = raiz.querySelector<HTMLElement>('.rt-passaporte [role=status]')!;
   const atualizar = () => {
-    const data = carregarPassaporte().visitados[id];
+    const data = dataRegistro(carregarPassaporte(), id);
+    const leitura = IDS_LEITURA.has(id);
     botao.setAttribute('aria-pressed', String(!!data));
-    botao.querySelector('span')!.textContent = data ? 'Retirar carimbo' : 'Carimbar visita no passaporte';
-    aviso.textContent = data ? 'Visita em ' + data.split('-').reverse().join('/') : 'Guardado neste navegador';
+    botao.querySelector('span')!.textContent = leitura ? (data ? 'Desmarcar leitura' : 'Marcar como lido') : data ? 'Retirar carimbo' : 'Carimbar visita no passaporte';
+    aviso.textContent = data ? (leitura ? 'Lido em ' : 'Visita em ') + data.split('-').reverse().join('/') : 'Salvo apenas neste navegador ao marcar.';
     return !!data;
   };
   atualizar();
   botao.hidden = false;
   botao.addEventListener('click', () => {
-    const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-    const { carimbado } = alternarCarimbo(carregarPassaporte(), id, hoje);
-    if (atualizar() !== carimbado) aviso.textContent = 'Seu navegador não permitiu salvar a alteração.';
+    const { salvo } = alternarCarimbo(carregarPassaporte(), id);
+    atualizar();
+    if (!salvo) aviso.textContent = 'Seu navegador não permitiu salvar a alteração.';
   });
   window.addEventListener('pageshow', atualizar);
   window.addEventListener('storage', atualizar);
@@ -84,6 +86,19 @@ function album(raiz: HTMLElement) {
   }
 }
 export function abrirRetrato(raiz: HTMLElement) {
+  // A imagem pode ter falhado ainda durante a leitura do HTML.
+  const capa = raiz.querySelector<HTMLImageElement>('.rt-fundo')!;
+  const ilustrar = () => {
+    const alternativa = capa.dataset.gravura;
+    if (!alternativa || capa.getAttribute('src') === alternativa) return;
+    capa.src = alternativa;
+    capa.alt = '';
+    capa.closest('header')!.classList.add('rt-gravura');
+    raiz.querySelector<HTMLElement>('.rt-rodape small')!.textContent = 'Ilustração temática · fotografia indisponível';
+    raiz.querySelector<HTMLElement>('[data-inteira]')?.setAttribute('hidden', '');
+  };
+  if (capa.complete && !capa.naturalWidth) ilustrar();
+  else capa.addEventListener('error', ilustrar, { once:true });
   const desejado = new URLSearchParams(location.search).get('passeio');
   const atual = raiz.querySelector<HTMLElement>('[data-percurso]')!;
   // Somente as paradas deste lugar, geradas na publicação, podem assumir a navegação.
@@ -97,13 +112,25 @@ export function abrirRetrato(raiz: HTMLElement) {
     voltar.href = '/passeios/'+desejado+'/';
     voltar.textContent = '← Voltar ao passeio';
   }
+  const id = raiz.dataset.retrato!;
+  const passeio = desejado && desejado === raiz.querySelector<HTMLElement>('[data-percurso]')?.dataset.percurso ? desejado : undefined;
+  ligarFicha(raiz, id, passeio || null, false);
+  const nome = raiz.querySelector('h1')!.textContent!.trim();
+  const guardar = () => lembrar({tipo:'lugar', id, passeio, nome});
+  guardar();
+  window.addEventListener('pageshow', e => { if (e.persisted) guardar(); });
+  const origem = new URLSearchParams(location.search);
+  if (origem.get('partida') && /^[a-z0-9_-]+$/.test(origem.get('partida')!)) {
+    const voltar = raiz.querySelector<HTMLAnchorElement>('.rt-topo a')!;
+    const params = new URLSearchParams({tema:origem.get('tema') || '', ver:id});
+    voltar.href = '/bussola/' + origem.get('partida') + '/?' + params;
+    voltar.textContent = '← Bússola';
+  }
   carimbo(raiz);
   album(raiz);
 }
 
-function termos(t: string) {
-  return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-}
+const termos = normalizar;
 export function abrirIndice(raiz: HTMLElement) {
   const form = raiz.querySelector('form')!;
   const busca = form.querySelector('input')!;
@@ -136,9 +163,8 @@ export function abrirIndice(raiz: HTMLElement) {
     // Uma busca pelo nome inteiro deve encontrar o Museu Histórico antes de
     // outro museu que apenas pertença à região do Centro Histórico.
     const consulta = palavras.join(' ');
-    const primeiro = consulta && visiveis.find(link =>
-      termos(link.querySelector('strong')!.textContent || '') === consulta ||
-      palavras.every(p=>termos(link.dataset.nome || '').includes(p)));
+    const nota = (l: HTMLAnchorElement) => relevancia([termos(l.querySelector('strong')!.textContent || ''), termos(l.dataset.nome || '')], consulta, consulta);
+    const primeiro = consulta ? visiveis.sort((a,b)=>nota(a)-nota(b))[0] : undefined;
     const destaque = primeiro && primeiro.closest<HTMLElement>('[data-grupo]');
     for (const {grupo,links} of secoes) {
       const ordemLinks = links.map(x=>x.link);

@@ -1,3 +1,4 @@
+import { montarRetomada } from './lib/viagem';
 import { tentarRecarregarPorNovaVersao } from './lib/chunkRecovery';
 import { abreAtlas, lerEndereco } from './lib/destino';
 import './styles/memorias.css';
@@ -14,8 +15,23 @@ const retrato = document.querySelector<HTMLElement>('[data-retrato]');
 const indice = document.querySelector<HTMLElement>('[data-lugares]');
 // Os QR com filtros, roteiros ativos ou modo 2D continuam abrindo o guia completo.
 if (retrato && abreAtlas(new URLSearchParams(location.search))) {
+  // A troca pelo HTML do mapa cria uma nova entrada sem history.state.
+  // Transporte o painel pela própria aba, nunca pela URL compartilhada.
+  try {
+    if (history.state?.painel) sessionStorage.setItem('te-amo:reabrir', JSON.stringify({
+      destino: url.href, painel: history.state.painel,
+    }));
+  } catch { /* a ficha continua acessível */ }
   location.replace(url.href);
 } else if (document.getElementById('app') && abreAtlas(url.searchParams)) {
+  try {
+    const item = sessionStorage.getItem('te-amo:reabrir');
+    sessionStorage.removeItem('te-amo:reabrir');
+    const contexto = item && JSON.parse(item);
+    if (contexto?.destino === location.href && typeof contexto.painel?.busca === 'string'
+        && ['explorar', 'roteiros'].includes(contexto.painel.aba))
+      history.replaceState({ ...history.state, painel: contexto.painel }, '');
+  } catch { /* a ficha continua acessível */ }
   // Mesmo partindo de /?mapa=1, fotos e arquivos relativos continuam na raiz
   // ao usar pushState para endereços como /lugar/museu-historico/.
   if (!document.querySelector('base')) {
@@ -50,6 +66,8 @@ if (retrato && abreAtlas(new URLSearchParams(location.search))) {
   });
 } else {
   document.getElementById('app')?.remove();
+  const retomada = document.querySelector<HTMLElement>('.retomada');
+  if (retomada) montarRetomada(retomada);
   if (retrato || indice) void import('./lugares').then(m => {
     if (retrato) m.abrirRetrato(retrato);
     if (indice) m.abrirIndice(indice);

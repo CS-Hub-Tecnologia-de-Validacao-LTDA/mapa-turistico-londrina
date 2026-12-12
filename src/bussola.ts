@@ -1,3 +1,4 @@
+import { lembrar } from './lib/viagem';
 import { carregarPassaporte } from './lib/passaporte';
 
 const normal = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -121,6 +122,12 @@ export function abrirBussola(raiz: HTMLElement) {
     status.replaceChildren(String(indice+1).padStart(2,'0')+' / '+String(cartoes.length).padStart(2,'0'), nome);
     raiz.dataset.temaAtivo = id;
     raiz.dataset.alvoAtivo = atual.dataset.alvo;
+    const partida = location.pathname.split('/')[2];
+    const ver = atual.dataset.alvo!;
+    lembrar({tipo:'bussola', id:partida, tema:id, ver, nome:'Bússola · ' + atual.querySelector('h2')!.textContent});
+    for (const link of atual.querySelectorAll<HTMLAnchorElement>('a[href^="/lugar/"]')) {
+      link.search = new URLSearchParams({partida, tema:id}).toString();
+    }
     if (atualizar) {
       url.searchParams.set('tema', id);
       url.searchParams.set('ver', atual.dataset.alvo!);

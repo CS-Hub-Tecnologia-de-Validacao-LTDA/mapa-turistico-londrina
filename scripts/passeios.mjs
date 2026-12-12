@@ -111,7 +111,8 @@ export async function passeios(ctx) {
               <button type="button" hidden data-guardar aria-pressed="false">Guardar passeio</button>
             </div>
             <span class="bil-retorno" role="status"></span>
-            <a class="bil-salvos" href="/passeios/#guardados" hidden>Ver guardados neste navegador →</a>
+            <a data-continuar hidden></a><small data-seguinte></small>
+            <a class="bil-salvos" href="/passeios/#guardados">Ver guardados neste navegador →</a>
           </header>
         </div>
         <section class="bil-corpo">

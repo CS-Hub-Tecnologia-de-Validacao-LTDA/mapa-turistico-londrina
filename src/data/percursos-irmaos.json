@@ -1,0 +1,84 @@
+{
+  "lnd-museu-historico": [
+    "linha-do-cafe-catedrais",
+    "memoria-negra-parana",
+    "povos-indigenas-acervos",
+    "conhecendo-o-parana"
+  ],
+  "lnd-museu-de-arte": [
+    "linha-do-cafe-catedrais",
+    "eixo-norte-urbanismo"
+  ],
+  "lnd-cine-ouro-verde": [
+    "eixo-norte-urbanismo"
+  ],
+  "lnd-catedral-londrina": [],
+  "lnd-lago-igapo": [
+    "eixo-norte-urbanismo"
+  ],
+  "lnd-praca-tomi-nakagawa": [],
+  "lnd-sesc-cadeiao": [
+    "linha-do-cafe-catedrais",
+    "sabores-vinho-cafe-malte"
+  ],
+  "lnd-arol-memoria-negra": [
+    "memoria-negra-parana"
+  ],
+  "lnd-jardim-botanico": [
+    "eixo-norte-urbanismo"
+  ],
+  "lnd-mata-dos-godoy": [
+    "eixo-norte-urbanismo"
+  ],
+  "lnd-salto-apucaraninha": [],
+  "lnd-bar-valentino": [
+    "sabores-vinho-cafe-malte"
+  ],
+  "museu-historico": [
+    "centro-historico-a-pe",
+    "um-dia-em-londrina",
+    "capital-do-cafe-sabores",
+    "rota-negra-e-indigena"
+  ],
+  "museu-de-arte": [
+    "centro-historico-a-pe",
+    "um-dia-em-londrina"
+  ],
+  "cine-ouro-verde": [
+    "centro-historico-a-pe",
+    "rota-negra-e-indigena"
+  ],
+  "catedral-metropolitana": [
+    "centro-historico-a-pe",
+    "um-dia-em-londrina"
+  ],
+  "lago-igapo-2": [
+    "um-dia-em-londrina",
+    "orla-dos-lagos-bike",
+    "por-do-sol-cervejarias-palhano"
+  ],
+  "praca-tomi-nakagawa": [
+    "terra-de-todas-as-gentes"
+  ],
+  "sesc-cadeiao": [
+    "centro-historico-a-pe",
+    "capital-do-cafe-sabores",
+    "rota-cafes-especiais",
+    "rota-negra-e-indigena"
+  ],
+  "arol-memoria-negra": [
+    "terra-de-todas-as-gentes"
+  ],
+  "jardim-botanico": [
+    "um-dia-em-londrina",
+    "parques-mata-atlantica"
+  ],
+  "mata-dos-godoy": [
+    "parques-mata-atlantica",
+    "expedicao-sul-rural"
+  ],
+  "salto-apucaraninha": [],
+  "bar-valentino": [
+    "noite-botecos-musica"
+  ]
+}

@@ -1,3 +1,4 @@
+import { lembrar } from '../lib/viagem';
 import { lerEndereco, linkDoGuia } from '../lib/destino';
 import { memoriaDaFicha } from '../lib/memoria';
 import etapas from '../data/travessia.json';
@@ -147,6 +148,7 @@ export function montarTravessia(dialog: HTMLDialogElement, acoes: Acoes) {
       btn.classList.toggle('via-passou',i < idx);
     });
     safeStorageSet('session',chave,e.slug);
+    lembrar({tipo:'viagem', id:e.slug, verso:outra, nome:e.assunto});
     // Um link da viagem acompanha a cena e sua segunda fotografia.
     const url = lerEndereco();
     if (url.searchParams.has('viagem') || url.searchParams.has('mapa') || !url.search) {

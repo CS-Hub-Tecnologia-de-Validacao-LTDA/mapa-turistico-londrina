@@ -1,3 +1,4 @@
+import { IDS_LEITURA } from '../lib/passaporte';
 import { ATRATIVOS, ATRATIVOS_POR_ID, CATEGORIAS_POR_ID, REGIOES } from '../data/catalogo';
 import {
   type FormatoPostal,
@@ -45,12 +46,20 @@ export class PassaporteModal {
 
   private render(estado: EstadoPassaporte): void {
     const visitadosIds = Object.keys(estado.visitados).filter((id) => ATRATIVOS_POR_ID.has(id));
-    const total = ATRATIVOS.length;
+    const total = ATRATIVOS.length - IDS_LEITURA.size;
+    const lidos = Object.entries(estado.leituras || {}).filter(([id]) => IDS_LEITURA.has(id));
+    const leiturasHtml = `<section class="pass-leituras">
+      <h4>Leituras · ${lidos.length} de ${IDS_LEITURA.size}</h4>
+      ${lidos.length ? lidos.map(([id, data]) => `<a href="/lugar/${escapeHtml(id)}/">
+        ${escapeHtml(ATRATIVOS_POR_ID.get(id)!.nomeCurto)} · ${escapeHtml(data.split('-').reverse().join('/'))}</a>`).join('')
+        : '<p>Nas fichas de leitura, escolha “Marcar como lido”.</p>'}
+    </section>`;
     const pct = total > 0 ? Math.round((visitadosIds.length / total) * 100) : 0;
     const nivel = nivelViajante(visitadosIds.length, total);
 
     const progressoRegioes = REGIOES.map((r) => {
-      const daRegiao = ATRATIVOS.filter((a) => a.regiao === r.id);
+      const daRegiao = ATRATIVOS.filter((a) => !a.modoLeitura && a.regiao === r.id);
+      if (!daRegiao.length) return '';
       const feitos = daRegiao.filter((a) => Boolean(estado.visitados[a.id])).length;
       const p = daRegiao.length ? Math.round((feitos / daRegiao.length) * 100) : 0;
       return `
@@ -80,7 +89,7 @@ export class PassaporteModal {
             .join('')
         : `
           <div class="pass-vazio">
-            <p><strong>Nenhum carimbo ainda.</strong> Abra qualquer lugar no mapa e toque em <em>“Carimbar visita no Passaporte”</em> para colecionar selos de Londrina no seu navegador — sem login.</p>
+            <p><strong>Nenhum carimbo ainda.</strong> Abra um lugar de visita no mapa e toque em <em>“Carimbar visita no Passaporte”</em> para colecionar selos de Londrina no seu navegador — sem login.</p>
           </div>
         `;
 
@@ -117,7 +126,8 @@ export class PassaporteModal {
           </section>
 
           <section class="pass-secao">
-            <h4>Carimbos colecionados (${visitadosIds.length})</h4>
+            ${leiturasHtml}
+          <h4>Carimbos colecionados (${visitadosIds.length})</h4>
             <div class="pass-carimbos-grid">${carimbosHtml}</div>
           </section>
 

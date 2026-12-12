@@ -1,7 +1,18 @@
+import leituras from '../data/leituras.json' with { type: 'json' };
 import type { EstadoPassaporte } from '../types.ts';
 import { safeStorageGet, safeStorageSet } from './html.ts';
 
 const CHAVE_STORAGE = 'visite-londrina-passaporte-v1';
+export const IDS_LEITURA = new Set(leituras);
+
+export function diaLocal(instante = new Date()): string {
+  return instante.toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
+}
+
+export function dataRegistro(estado: EstadoPassaporte, id: string): string | undefined {
+  return IDS_LEITURA.has(id) ? estado.leituras?.[id] : estado.visitados[id];
+}
+
 const RE_DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 export function carregarPassaporte(idsValidos?: Set<string>): EstadoPassaporte {
@@ -14,39 +25,36 @@ export function carregarPassaporte(idsValidos?: Set<string>): EstadoPassaporte {
       return { visitados: {} };
     }
     const limpo: Record<string, string> = {};
+    const lidos: Record<string, string> = {};
     for (const [chave, valor] of Object.entries(parsed.visitados)) {
       if (typeof valor !== 'string' || !RE_DATA_ISO.test(valor)) continue;
       if (idsValidos && !idsValidos.has(chave)) continue;
-      limpo[chave] = valor;
+      if (!/^[a-z0-9][a-z0-9_-]*$/.test(chave)) continue;
+      if (IDS_LEITURA.has(chave)) lidos[chave] = valor;
+      else limpo[chave] = valor;
     }
-    return { visitados: limpo };
+    return Object.keys(lidos).length ? { visitados: limpo, leituras: lidos } : { visitados: limpo };
   } catch {
     return { visitados: {} };
   }
 }
 
-export function salvarPassaporte(estado: EstadoPassaporte): void {
-  safeStorageSet('local', CHAVE_STORAGE, JSON.stringify(estado));
+// Mantém o formato v1 no disco. Uma versão anterior também consegue ler as datas.
+export function salvarPassaporte(estado: EstadoPassaporte): boolean {
+  const valor = JSON.stringify({ visitados: { ...estado.visitados, ...estado.leituras } });
+  safeStorageSet('local', CHAVE_STORAGE, valor);
+  return safeStorageGet('local', CHAVE_STORAGE) === valor;
 }
 
-export function alternarCarimbo(
-  estado: EstadoPassaporte,
-  atrativoId: string,
-  dataIso = new Date().toISOString().slice(0, 10),
-): { estado: EstadoPassaporte; carimbado: boolean } {
-  const dataSegura = RE_DATA_ISO.test(dataIso) ? dataIso : new Date().toISOString().slice(0, 10);
-  const proximo: Record<string, string> = { ...estado.visitados };
-  let carimbado = false;
-  if (proximo[atrativoId]) {
-    delete proximo[atrativoId];
-    carimbado = false;
-  } else {
-    proximo[atrativoId] = dataSegura;
-    carimbado = true;
-  }
-  const novoEstado = { visitados: proximo };
-  salvarPassaporte(novoEstado);
-  return { estado: novoEstado, carimbado };
+export function alternarCarimbo(estado: EstadoPassaporte, atrativoId: string, dataIso = diaLocal()) {
+  const campo = IDS_LEITURA.has(atrativoId) ? 'leituras' : 'visitados';
+  const proximo = { ...estado[campo] };
+  const carimbado = !proximo[atrativoId];
+  if (carimbado) proximo[atrativoId] = RE_DATA_ISO.test(dataIso) ? dataIso : diaLocal();
+  else delete proximo[atrativoId];
+  const novo = { ...estado, [campo]: proximo };
+  const salvo = salvarPassaporte(novo);
+  return { estado: salvo ? novo : estado, carimbado: salvo ? carimbado : !carimbado, salvo };
 }
 
 export function nivelViajante(

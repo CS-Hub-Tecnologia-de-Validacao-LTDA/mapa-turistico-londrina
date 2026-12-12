@@ -58,7 +58,7 @@
     "porQueVisitar": "Os sete arcos parabólicos de concreto onde os ônibus estacionavam e as grandes vidraças formam um dos marcos da arquitetura brasileira no Paraná. A visita é rápida, gratuita e climatizada.",
     "voceSabia": "Em maio de 2021, o edifício tornou-se o primeiro bem do Norte Novo do Paraná tombado nacionalmente pelo IPHAN no Livro do Tombo das Belas Artes. Por quase quatro décadas, foi o primeiro chão pisado por migrantes vindos de todo o país.",
     "dicaPratica": "Observe primeiro o conjunto externo da Praça Rocha Pombo antes de entrar para a exposição em cartaz. Excelente abrigo em dias chuvosos ou muito quentes.",
-    "horarios": "Ter a sex, 11h–17h; 1º e 2º sábados do mês (após o 5º dia útil), 9h–13h (fecha seg e dom)",
+    "horarios": "Ter a sex, 11h–17h. Primeiro e segundo sábados do mês após o 5º dia útil, 9h–13h.",
     "tempoVisita": "30–45 min",
     "acesso": "Gratuito",
     "acessibilidade": "Entrada nivelada no térreo em frente à Praça Rocha Pombo.",
@@ -77,7 +77,7 @@
       "museu-de-arte-portao-2026-nakai",
       "museu-de-arte-noturno-2026-minowa"
     ],
-    "linkOficial": "https://portal.londrina.pr.gov.br/museu-de-arte",
+    "linkOficial": "https://portal.londrina.pr.gov.br/espacos-culturais/museu-arte-sec-cultura",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=museu-de-arte"
   },
   {
@@ -440,7 +440,7 @@
     "porQueVisitar": "Grades e trechos das celas originais convivem com exposições contemporâneas, ar-condicionado, livraria e dois andares interativos contando como o café e a Geada Negra moldaram Londrina.",
     "voceSabia": "Construído entre 1939 e 1953 para ser a Cadeia Pública / 10ª SDP, virou centro cultural em 2014 e ganhou o Museu do Café do Sesc PR em agosto de 2023 (entrada franca). Na Rota Negra e Indígena, as grades preservadas ao lado do acervo cafeeiro provocam uma dupla leitura sobre trabalho negro no campo e criminalização urbana.",
     "dicaPratica": "Melhor pausa com ar-condicionado e café especial no meio da caminhada pelo Centro. Ideal em dias de chuva ou calor forte.",
-    "horarios": "Ter a sex, 9h–21h; sáb e dom, 9h–18h (fecha seg e feriados)",
+    "horarios": "Ter a sex, 9h–21h. Sáb e dom, 9h–18h. Confira a programação nos feriados.",
     "tempoVisita": "45–75 min",
     "acesso": "Gratuito",
     "acessibilidade": "Prédio totalmente restaurado com rampas, elevador e banheiros acessíveis.",
@@ -456,7 +456,7 @@
       "ODS8",
       "ODS12"
     ],
-    "linkOficial": "https://www.sescpr.com.br/unidades/sesc-cadeiao-cultural/",
+    "linkOficial": "https://www.sescpr.com.br/unidade/sesc-londrina-cadeiao/",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=sesc-cadeiao",
     "subtipo": "Museu & Café",
     "faixaPreco": "$"
@@ -658,7 +658,7 @@
       -51.17235,
       -23.327881
     ],
-    "endereco": "Av. Higienópolis × Rua Joaquim de Matos Barreto",
+    "endereco": "Lago Igapó II · acesso pela Av. Higienópolis, Londrina",
     "anoMarco": "Década de 1960–Hoje",
     "destaque": true,
     "seloEspecial": "Pôr do sol clássico",
@@ -1012,14 +1012,14 @@
       -51.175632,
       -23.364976
     ],
-    "endereco": "Av. dos Expedicionários, 1999 · Zona Sul",
+    "endereco": "Av. dos Expedicionários, 1999 · Londrina",
     "anoMarco": "2006 / 2013",
     "destaque": true,
     "resumo": "97 hectares de lagos, ponte de madeira, coleções de flora nativa e pistas tranquilas para caminhada e fotografia na saída sul da cidade.",
     "porQueVisitar": "É o parque mais fotogênico e sossegado de Londrina para passear em família, observar pássaros ou fazer uma caminhada leve longe do trânsito.",
     "voceSabia": "Administrado pelo Estado do Paraná (IAT/SEDEST), o Jardim Botânico combina visitação pública gratuita com pesquisa e conservação de espécies ameaçadas da Mata Atlântica.",
     "dicaPratica": "Há pouca sombra em alguns trechos abertos — prefira antes das 10h ou depois das 15h30 e leve água (não há lanchonete interna).",
-    "horarios": "Ter a dom, 8h–18h (fecha seg)",
+    "horarios": "Ter a dom e feriados, 8h–18h. Durante as obras, confirme o acesso com o Jardim Botânico.",
     "tempoVisita": "1h a 1h30",
     "acesso": "Gratuito",
     "acessibilidade": "Trilhas principais pavimentadas e planas ao redor dos lagos.",
@@ -1040,7 +1040,8 @@
       "jardim-botanico-estufa-2026-ricieri",
       "jardim-botanico-lago-2026-davidalves",
       "jardim-botanico-trilha-2026-coelho"
-    ]
+    ],
+    "linkOficial": "https://www.sedest.pr.gov.br/Pagina/Jardim-Botanico-de-Londrina-JBL"
   },
   {
     "id": "mata-dos-godoy",
@@ -1052,7 +1053,7 @@
       -51.242807,
       -23.442578
     ],
-    "endereco": "Rodovia PR-538, km 18 / Rod. Álvaro Lázaro de Godoy, km 4 · Distrito de Espírito Santo",
+    "endereco": "Acesso pela PR-538, a cerca de 18 km de Londrina",
     "anoMarco": "1989",
     "destaque": true,
     "seloEspecial": "Parque estadual (IAT)",
@@ -1060,7 +1061,7 @@
     "porQueVisitar": "Mostra exatamente como era a floresta antes da derrubada para o café: árvores de 30 a 40 metros, silêncio de mata fechada e altíssima biodiversidade de aves.",
     "voceSabia": "O parque estadual foi criado em 1989 a partir da reserva de mata mantida pela família Godoy.",
     "dicaPratica": "Fica a ~20 km do Centro pela PR-538 (não confundir com Estrada dos Pioneiros). Vá de calçado fechado; cadastro gratuito na portaria (agendamento obrigatório apenas para grupos/escolas).",
-    "horarios": "Qua a seg, 8h–17h (fecha terças para manutenção; consulte o IAT-PR)",
+    "horarios": "Qua a seg, 8h–17h. Agende com antecedência as atividades educativas.",
     "tempoVisita": "2h",
     "acesso": "Gratuito",
     "momentos": [
@@ -1073,7 +1074,7 @@
       "ODS12"
     ],
     "fotoPrincipal": "mata-dos-godoy-2026-guerra",
-    "linkOficial": "https://www.iat.pr.gov.br/Pagina/Parque-Estadual-Mata-dos-Godoy",
+    "linkOficial": "https://www.iat.pr.gov.br/Pagina/Parque-Estadual-Mata-dos-Godoy-PEMG",
     "linkLondrina2D": "https://ncs.org.br/londrina-2d/?cena=mata-dos-godoy"
   },
   {
@@ -1439,14 +1440,14 @@
       -51.168076,
       -23.299055
     ],
-    "endereco": "Região da Rua Araguaia · Vila Nova",
+    "endereco": "Vila Nova · Londrina (referência histórica do bairro)",
     "anoMarco": "1938 / 1957",
     "seloEspecial": "Africanidades Londrinenses",
     "resumo": "Território histórico da Vila Nova ligado à AROL (Associação Recreativa Operária de Londrina, fundada em 1957) e ao médico pioneiro Dr. Justiniano Clímaco da Silva.",
     "porQueVisitar": "Resgata a história muitas vezes silenciada da população negra e trabalhadora que ergueu Londrina desde os anos 1930, lutando por escola, cultura e igualdade.",
     "voceSabia": "Organizada sob liderança de Oscar do Nascimento, Cypriano Manoel e do Dr. Justiniano Clímaco da Silva ('Doutor Preto', primeiro deputado estadual eleito por Londrina em 1947), a AROL desfilou na Avenida Paraná no 13 de Maio de 1959 com a faixa 'Pelos povos livres sem preconceito'. Seu acervo histórico foi doado ao Museu Histórico de Londrina em 2021.",
     "dicaPratica": "Não confirmamos placa ou marco visível neste ponto da Vila Nova. O acervo da AROL foi doado ao Museu Histórico de Londrina em 2021: para ver documentos e objetos, vá ao museu.",
-    "horarios": "Percurso urbano aberto 24h",
+    "horarios": "Percurso em vias públicas. Para consultar o acervo, veja os horários do Museu Histórico de Londrina.",
     "tempoVisita": "20 min",
     "acesso": "Fachada / área externa",
     "momentos": [
@@ -1946,6 +1947,7 @@
   },
   {
     "id": "salto-apucaraninha",
+    "modoLeitura": true,
     "nome": "Salto do Apucaraninha",
     "nomeCurto": "Salto do Apucaraninha",
     "regiao": "distritos-rurais",
@@ -1954,13 +1956,13 @@
       -51.1696,
       -23.3045
     ],
-    "endereco": "Centro urbano de Londrina · referência documental (o pino fica no centro do município; a localização da Terra Indígena não é publicada)",
+    "endereco": "Londrina · referência documental, sem indicação de acesso",
     "anoMarco": "Ancestral / 1949",
     "resumo": "Queda d'água de 116 metros na Terra Indígena Apucaraninha, território Kaingang. Entra no mapa como leitura, sem convite à visita.",
     "voceSabia": "O rio Apucaraninha atravessa um território de história e presença Kaingang. Ao usar fotografias em aula, pergunte quem fez a imagem e quem pode falar pelo lugar.",
     "dicaPratica": "Respeite as decisões da comunidade Kaingang e as orientações da Funai. Este registro não é um convite a entrar no território.",
     "porQueVisitar": "A paisagem permite estudar as relações entre os rios, a energia e a história do povo Kaingang.",
-    "horarios": "Território indígena · somente leitura",
+    "horarios": "Somente leitura. A Terra Indígena Kaingang Apucaraninha tem regras da comunidade e exige autorização da FUNAI.",
     "tempoVisita": "Sem roteiro de visita",
     "acesso": "Acesso restrito",
     "momentos": [],
@@ -3133,7 +3135,7 @@
       -51.18058,
       -23.32119
     ],
-    "endereco": "Rua Prefeito Faria Lima, 486 · Jardim Presidente",
+    "endereco": "Rua Prefeito Faria Lima, 486 · Londrina",
     "anoMarco": "Desde 1979",
     "destaque": true,
     "resumo": "Bar cultural em casa de madeira, com cartazes de cinema nas paredes, shows ao vivo e massas clássicas. Segundo o próprio bar, funciona desde 1979.",
@@ -3141,13 +3143,11 @@
     "porQueVisitar": "Casa de música ao vivo e cinema na noite londrinense, frequentada por músicos, cineastas, professores e boêmios da cidade.",
     "voceSabia": "A casa de madeira de peroba-rosa foi preservada e transferida para a Faria Lima, mantendo viva a atmosfera cinéfila que batizou o bar em homenagem ao ator Rodolfo Valentino.",
     "dicaPratica": "Consulte a agenda de shows da semana; sextas e sábados a pista e o palco seguem até a madrugada.",
-    "horarios": "Ter a qui e dom, 19h–0h; sex e sáb, 19h–3h (fecha segunda)",
+    "horarios": "Atendimento à noite, conforme a programação. Confirme a agenda antes de sair.",
     "tempoVisita": "2h–3h",
     "acesso": "Consumo local",
     "momentos": [
-      "domingo",
-      "noite",
-      "chuva"
+      "noite"
     ],
     "ods": [
       "ODS8",

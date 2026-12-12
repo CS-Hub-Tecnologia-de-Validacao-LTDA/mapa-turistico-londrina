@@ -64,9 +64,11 @@ export class FichaAtrativo {
     this.aplicarFocusTrapMobile(true);
     this.container.scrollTop = 0;
     const seletorFechar = window.innerWidth < 960 ? '.ficha-voltar-mobile' : '.ficha-fechar-desktop';
-    window.requestAnimationFrame(() => {
+    // O botão precisa estar visível e fora do estado inert antes de receber o foco.
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      if (this.atrativoAtual !== atrativo || this.container.contains(document.activeElement)) return;
       this.container.querySelector<HTMLButtonElement>(seletorFechar)?.focus({ preventScroll: true });
-    });
+    }));
   }
 
   public atualizarEstadoCarimbo(carimbado: boolean, dataCarimbo?: string): void {
@@ -78,7 +80,7 @@ export class FichaAtrativo {
     const dataTxt = dataCarimbo ? ` (${escapeHtml(dataCarimbo.split('-').reverse().join('/'))})` : '';
     btn.innerHTML = `
       ${uiIconSvg(carimbado ? 'check' : 'passport', 17)}
-      <span>${carimbado ? `Carimbado no Passaporte${dataTxt}` : 'Carimbar visita no Passaporte'}</span>
+      <span>${this.atrativoAtual.modoLeitura ? (carimbado ? 'Lido' + dataTxt + ' · Desmarcar' : 'Marcar como lido') : carimbado ? `Carimbado no Passaporte${dataTxt}` : 'Carimbar visita no Passaporte'}</span>
     `;
   }
 
@@ -238,7 +240,7 @@ export class FichaAtrativo {
     const equivalente = atalhos.get(a.id);
     const urlParana = equivalente ? 'https://teamoparana.com.br/?lugar=' + encodeURIComponent(equivalente)
       : 'https://teamoparana.com.br/?cidade=4113700';
-    const leitura = a.id === 'salto-apucaraninha';
+    const leitura = !!a.modoLeitura;
     const linkSmeSeguro = safeHttpsUrl(a.linkConhecerLondrina);
     const dataTxt = dataCarimbo ? ` (${escapeHtml(dataCarimbo.split('-').reverse().join('/'))})` : '';
 
@@ -297,13 +299,27 @@ export class FichaAtrativo {
             <span class="mono-inline ficha-ano-marco"> · ${escapeHtml(a.anoMarco)}</span>
           </p>
 
+          <div class="ficha-grade-pratica">
+            <div class="info-item">
+              <span class="info-label">${uiIconSvg('clock', 13)} Horários</span>
+              <strong>${escapeHtml(a.horarios)}</strong>
+            </div>
+            <div class="info-item">
+              <span class="info-label">${uiIconSvg('ticket', 13)} Acesso e duração</span>
+              <strong>${escapeHtml(a.acesso)} · ${escapeHtml(a.tempoVisita)}</strong>
+            </div>
+          </div>
           <p class="ficha-resumo">${escapeHtml(a.resumo)}</p>
-          <a class="ler-memoria" href="/lugar/${escapeHtml(a.id)}/">Abrir a história deste lugar →</a>
+          <a class="ler-memoria ler-historia" href="/lugar/${escapeHtml(a.id)}/">Abrir a história deste lugar →</a>
 
           <a class="rede-irma" href="${urlParana}">
             ${uiIconSvg('route', 22)}<span><b>Te Amo Paraná · Atlas estadual</b>${equivalente ? 'Ver este lugar na história do Paraná' : 'Descobrir Londrina na região norte'}</span> ${uiIconSvg('arrowRight', 18)}
           </a>
-          ${leitura ? '<p>Leitura cultural sobre território Kaingang. O mapa não indica uma entrada nem autoriza visita.</p>' : `<div class="ficha-acoes-primarias">
+          ${leitura ? `<p>Leitura cultural sobre território Kaingang. O mapa não indica uma entrada nem autoriza visita.</p>
+            <button type="button" data-carimbar class="btn-carimbar" aria-pressed="${carimbado}">
+              ${uiIconSvg(carimbado ? 'check' : 'passport', 17)}
+              <span>${carimbado ? 'Lido' + dataTxt + ' · Desmarcar' : 'Marcar como lido'}</span>
+            </button>` : `<div class="ficha-acoes-primarias">
             <button
               type="button"
               class="btn-carimbar ${carimbado ? 'is-carimbado' : ''}"
@@ -327,16 +343,7 @@ export class FichaAtrativo {
             </div>
           </div>`}
 
-          <div class="ficha-grade-pratica">
-            <div class="info-item">
-              <span class="info-label">${uiIconSvg('clock', 13)} Horários</span>
-              <strong>${escapeHtml(a.horarios)}</strong>
-            </div>
-            <div class="info-item">
-              <span class="info-label">${uiIconSvg('ticket', 13)} Acesso e duração</span>
-              <strong>${escapeHtml(a.acesso)} · ${escapeHtml(a.tempoVisita)}</strong>
-            </div>
-          </div>
+
 
           ${
             a.imperdivel
