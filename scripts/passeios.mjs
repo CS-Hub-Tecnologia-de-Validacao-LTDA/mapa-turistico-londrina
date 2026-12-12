@@ -134,7 +134,7 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
   const html=`<main id="edicao" class="bilhete" data-passeios="">
     ${cabeca(true)}
     <div class="bil-inicio">
-      <div><p>${numero(escolhas.length)} roteiros · Te Amo ${local}</p><h1>Quanto tempo<br> você tem?</h1></div>
+      <div><p>${numero(escolhas.length)} roteiros · Te Amo ${local}</p><h1>Quanto tempo<br> você tem?</h1><a class="ir-bussola" href="/bussola/">Escolher pelo ponto de partida →</a></div>
       <img src="/carimbo.svg" alt="" width="125" height="125">
     </div>
     <section class="bil-filtro" hidden aria-label="Escolher passeio">

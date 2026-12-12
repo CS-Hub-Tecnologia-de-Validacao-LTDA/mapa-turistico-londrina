@@ -54,6 +54,9 @@ if (retrato && abreAtlas(new URLSearchParams(location.search))) {
     if (retrato) m.abrirRetrato(retrato);
     if (indice) m.abrirIndice(indice);
   }).catch(() => tentarRecarregarPorNovaVersao());
+  const bussola = document.querySelector<HTMLElement>('[data-bussola]');
+  if (bussola) void import('./bussola').then(m => m.abrirBussola(bussola))
+    .catch(() => tentarRecarregarPorNovaVersao());
   const atlas = document.querySelector<HTMLElement>('[data-colecao]');
   if (atlas) void import('./atlas').then(m=>m.abrirAtlas(atlas)).catch(()=>{
     if (tentarRecarregarPorNovaVersao()) return;
@@ -69,6 +72,13 @@ if (retrato && abreAtlas(new URLSearchParams(location.search))) {
       const partilha = new URL(document.querySelector<HTMLLinkElement>('link[rel=canonical]')!.href);
       const percurso = retrato?.querySelector<HTMLElement>('[data-percurso]')?.dataset.percurso;
       if (percurso && percurso === url.searchParams.get('passeio')) partilha.searchParams.set('passeio', percurso);
+      if (bussola) {
+        const { temaAtivo, alvoAtivo } = bussola.dataset;
+        if (temaAtivo && alvoAtivo) {
+          partilha.searchParams.set('tema', temaAtivo);
+          partilha.searchParams.set('ver', alvoAtivo);
+        }
+      }
       const link = partilha.href;
       try {
         if (navigator.share) await navigator.share({title: document.title, url:link});

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { memoriaDaFicha } from '../src/lib/memoria.ts';
+import { bussola, cidadeSlug } from './bussola.mjs';
 import { paisagem } from './paisagem.mjs';
 import { posicao, prancha } from './cartografia.mjs';
 
@@ -146,6 +147,7 @@ export async function lugaresDaEdicao(ctx) {
           ${fontes.length?`<details><summary>Fontes e referências</summary>${fontes.map(s=>apoio(s.url,s.label)).join('')}</details>`:''}
         </div>
         <div class="rt-passaporte">${f?mapaLocal:''}
+          ${!estudo?`<a href="/bussola/${ld?id:cidadeSlug(a.cidade)}/">${ld?'Descobrir por perto':'Sair de '+h(a.cidade)} ${seta}</a>`:''}
           ${!estudo?`<button type="button" data-carimbar aria-pressed="false" hidden><img alt="" width="70" height="70" src="/carimbo.svg"><span>Carimbar visita no passaporte</span></button><small role="status"></small>`:''}
           ${f?`<a href="/atlas/#lugar-${id}">${estudo?'Ver no acervo':'Abrir o atlas de fotos'} ${seta}</a>`:''}
         </div>
@@ -162,6 +164,7 @@ export async function lugaresDaEdicao(ctx) {
     await publicar('lugar',id,'Lugares  /  '+(a.cidade||local),a.nome,a.resumo,a.cidade||'Londrina, Paraná',f,{html,estilo,chamada:titulo});
   }
   await indice({lista,local,outra,h,estilo,publicar});
+  await bussola(ctx,lista,gravuras);
 }
 
 async function indice({lista,local,outra,h,estilo,publicar}) {
@@ -173,6 +176,7 @@ async function indice({lista,local,outra,h,estilo,publicar}) {
     <nav class="rt-topo"><a href="/">← Te Amo ${local}</a>${outra}</nav>
     <header><span class="rt-num">${lista.length} histórias <i></i> Índice</span>
       <h1>${titulo}</h1>
+      <a class="ir-bussola" href="/bussola/">Escolher pelo ponto de partida →</a>
       <form hidden role="search">
         <label>O que você procura?<input type="search" placeholder="Nome, região ou tema" maxlength="90"></label>
         <label>Região<select><option value="">Todas</option>${grupos.map(g=>`<option>${h(g)}</option>`).join('')}</select></label>
