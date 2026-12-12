@@ -108,7 +108,7 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
           </div>
           <ol aria-label="${estudo?'Lugares de estudo':'Paradas do passeio'}">
             ${pontos.map((a,k)=>`<li data-ponto="${h(a.id)}" data-nome="${h(a.nomeCurto)}">
-              <a href="/lugar/${h(a.id)}/">
+              <a href="/lugar/${h(a.id)}/?passeio=${chave}">
                 <span class="bil-seq">${numero(k+1)}</span>
                 <span>${a.cidade?`<small>${h(a.cidade)}</small>`:''}${h(a.nome)}
                   <b hidden data-carimbo>Carimbado</b>

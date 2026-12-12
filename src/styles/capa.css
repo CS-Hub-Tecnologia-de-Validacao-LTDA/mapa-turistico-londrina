@@ -103,3 +103,5 @@ body:has(#edicao),body:has(.erro-carregar){margin:0;background:var(--linho) var(
 .preparar-guia:before{content:'';display:block;width:88px;height:88px;margin-bottom:1rem;transform:rotate(-10deg);border-radius:50%;background:var(--linho) url('/carimbo.svg') center/contain}
 #edicao .vitrine figcaption{max-width:90%}
 @media(max-width:360px){#edicao .folio span{gap:4px}#edicao .folio svg{width:18px;height:18px}}
+
+#edicao .todos-lugares{display:table;margin:2rem auto 0;border-bottom:1px solid;padding:.6rem 0;font:600 1.7rem/1.1 var(--mao);color:var(--acento)}

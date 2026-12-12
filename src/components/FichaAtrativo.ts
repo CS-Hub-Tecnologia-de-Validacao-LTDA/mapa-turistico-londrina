@@ -298,6 +298,7 @@ export class FichaAtrativo {
           </p>
 
           <p class="ficha-resumo">${escapeHtml(a.resumo)}</p>
+          <a class="ler-memoria" href="/lugar/${escapeHtml(a.id)}/">Abrir a história deste lugar →</a>
 
           <a class="rede-irma" href="${urlParana}">
             ${uiIconSvg('route', 22)}<span><b>Te Amo Paraná · Atlas estadual</b>${equivalente ? 'Ver este lugar na história do Paraná' : 'Descobrir Londrina na região norte'}</span> ${uiIconSvg('arrowRight', 18)}
