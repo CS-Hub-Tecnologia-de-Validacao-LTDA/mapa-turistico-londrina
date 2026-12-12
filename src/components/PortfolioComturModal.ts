@@ -136,12 +136,12 @@ export class PortfolioComturModal {
       body.innerHTML = `
         <section class="comtur-hero">
           <p class="comtur-lead">
-            Guia aberto e gratuito em <strong>teamolondrina.com.br</strong> para o celular de quem visita ou mora em Londrina — com <strong>Satélite Híbrido</strong>, ${FOTOS.length} fotos públicas auditadas, curadoria gastronômica e boêmia independente e a <em>Rota Negra e Indígena</em> — proposto como bem público digital à governança compartilhada com o <strong>COMTUR</strong>, a <strong>CODEL</strong>, a <strong>ABRASEL</strong>, o <strong>Londrina Convention &amp; Visitors Bureau (LCVB)</strong> e o trade local.
+            Guia aberto e gratuito em <strong>teamolondrina.com.br</strong> para o celular de quem visita ou mora em Londrina — com <strong>Satélite Híbrido</strong>, ${FOTOS.length} fotos de licença aberta com autor e licença indicados, curadoria gastronômica e boêmia independente e a <em>Rota Negra e Indígena</em> — proposto como bem público digital à governança compartilhada com o <strong>COMTUR</strong>, a <strong>CODEL</strong>, a <strong>ABRASEL</strong>, o <strong>Londrina Convention &amp; Visitors Bureau (LCVB)</strong> e o trade local. Nenhuma instituição pública apoiou ou validou formalmente o projeto até o momento.
           </p>
           <div class="comtur-strip-editorial" aria-label="Indicadores do guia">
-            <div class="strip-metric"><strong>${ATRATIVOS.length}</strong><span>Lugares verificados</span></div>
+            <div class="strip-metric"><strong>${ATRATIVOS.length}</strong><span>Lugares</span></div>
             <div class="strip-metric"><strong>${ROTEIROS.length}</strong><span>Roteiros no GPS</span></div>
-            <div class="strip-metric"><strong>${FOTOS.length}</strong><span>Fotos auditadas</span></div>
+            <div class="strip-metric"><strong>${FOTOS.length}</strong><span>Fotos de licença aberta</span></div>
             <div class="strip-metric"><strong>9</strong><span>Distritos (Lei 13.718)</span></div>
           </div>
         </section>
@@ -189,7 +189,7 @@ export class PortfolioComturModal {
             <li><strong>Display QR Code imediato para hotéis e eventos:</strong> qualquer recepção, café ou congresso gera aqui mesmo seu cartaz imprimível (“O que fazer perto daqui”), apontando direto para <code>teamolondrina.com.br</code>.</li>
             <li><strong>Observatório Digital de Demanda Turística (LGPD):</strong> relatórios trimestrais agregados e sem rastreamento pessoal para COMTUR, CODEL e LCVB — mostrando quais atrativos e roteiros mais recebem cliques em “Como chegar”, horários de pico e sazonalidade em congressos e ExpoLondrina.</li>
             <li><strong>Inclusão gratuita e atualização contínua:</strong> canal editorial aberto para bares, cafés, guias CADASTUR, museus e entidades atualizarem horários, fotos próprias autorizadas e programação em minutos.</li>
-            <li><strong>Cobertura fotográfica auditada e segura juridicamente:</strong> ${FOTOS.length} fotos públicas auditadas com TASL completo (zero scraping com copyright) + Placa Editorial com acesso direto a fotos no Google Maps e parceria aberta com o <em>Blog Londrina</em> (mediante termo formal do N.COM/PML).</li>
+            <li><strong>Cobertura fotográfica com crédito completo:</strong> ${FOTOS.length} fotos de licença aberta com autoria, título, origem e licença indicados (zero scraping com copyright) + Placa Editorial com acesso direto a fotos no Google Maps e parceria aberta com o <em>Blog Londrina</em> (mediante termo formal do N.COM/PML).</li>
           </ul>
           <div class="comtur-cta-linha">
             <button type="button" class="btn-primario" data-ir-aba="parceiros">Gerar Display QR e ver proposta para Empresas &amp; Hotéis ${uiIconSvg('arrowRight', 14)}</button>
@@ -361,7 +361,7 @@ export class PortfolioComturModal {
           <h3>Política de Imagens, Cobertura e Atribuição TASL</h3>
           <p>${escapeHtml(POLITICA_FOTOS)}</p>
           <div class="blog-londrina-nota">
-            <strong>Compromisso editorial de cobertura fotográfica (${FOTOS.length} fotos auditadas em ${comFoto} de ${ATRATIVOS.length} lugares):</strong> publicamos exclusivamente fotografias sob licença aberta verificada (Wikimedia Commons CC0/DP/CC BY/CC BY-SA), com atribuição TASL completa. Nos espaços privados ou ainda sem foto aberta, exibimos a <strong>Placa Editorial</strong> com acesso direto a fotos no Google Maps e convite gratuito para o próprio responsável enviar foto autoral autorizada — além da parceria em andamento com o N.COM/PML para imagens do <strong>Blog Londrina</strong>.
+            <strong>Compromisso editorial de cobertura fotográfica (${FOTOS.length} fotos em ${comFoto} de ${ATRATIVOS.length} lugares):</strong> publicamos exclusivamente fotografias sob licença aberta indicada na origem (Wikimedia Commons CC0/DP/CC BY/CC BY-SA), com atribuição TASL completa. Nos espaços privados ou ainda sem foto aberta, exibimos a <strong>Placa Editorial</strong> com acesso direto a fotos no Google Maps e convite gratuito para o próprio responsável enviar foto autoral autorizada — além da parceria em andamento com o N.COM/PML para imagens do <strong>Blog Londrina</strong>.
           </div>
           <div class="creditos-tabela-wrap">
             <table class="creditos-tabela">
@@ -391,7 +391,7 @@ export class PortfolioComturModal {
             </table>
           </div>
           <p class="creditos-codigo-nota">
-            Projeto de código-fonte aberto (Simprax · licença MIT) com auditoria pública de dados e licenças disponível no
+            Projeto de código-fonte aberto (Simprax · licença MIT) com dados e licenças abertos para consulta no
             <a href="https://github.com/CS-Hub-Tecnologia-de-Validacao-LTDA/mapa-turistico-londrina" target="_blank" rel="noopener noreferrer">repositório aberto ${uiIconSvg('external', 12)}</a>.
           </p>
         </section>

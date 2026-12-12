@@ -159,7 +159,7 @@ export async function renderizarDisplayQr(
   ctx.font = '500 26px "Plus Jakarta Sans", system-ui, sans-serif';
   const sub = roteiro
     ? `Comece pelo roteiro: ${roteiro.nome} (${roteiro.duracao})`
-    : `${ATRATIVOS.length} lugares verificados, ${ROTEIROS.length} roteiros prontos e rotas no GPS`;
+    : `${ATRATIVOS.length} lugares, ${ROTEIROS.length} roteiros prontos e rotas no GPS`;
   ctx.fillText(sub, W / 2, 464, W - 160);
 
   // Quadro do QR Code real (uqr)
