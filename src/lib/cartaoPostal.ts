@@ -390,7 +390,7 @@ export async function renderizarCartaoPostal(
     if (fotosCandidatas.length >= 3) break;
   }
 
-  const padraoIds = ['jardim-botanico', 'museu-historico', 'salto-apucaraninha'];
+  const padraoIds = ['jardim-botanico', 'museu-historico', 'lago-igapo-2'];
   for (const id of padraoIds) {
     if (fotosCandidatas.length >= 3) break;
     const a = ATRATIVOS_POR_ID.get(id);
