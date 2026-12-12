@@ -22,9 +22,9 @@ function gravura(cafe) {
 }
 
 // Miniaturas com nome por conteúdo. O arquivo maior só é solicitado no bilhete individual.
-async function miniatura(f) {
+async function miniatura(f,limite=440) {
   const img = await loadImage('public/'+f.arquivo);
-  const w = Math.min(440,img.width), altura = Math.round(w*img.height/img.width);
+  const w = Math.min(limite,img.width), altura = Math.round(w*img.height/img.width);
   const c = createCanvas(w,altura);
   c.getContext('2d').drawImage(img,0,0,w,altura);
   const dados = await c.encode('webp',80);
@@ -33,7 +33,21 @@ async function miniatura(f) {
   return nome;
 }
 
-export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) {
+// A fotografia segue a escolha da ficha. Sem foto, o postal é uma nota pautada.
+export async function postal({a,fotosAqui,nota},h) {
+  const f=fotosAqui[0];
+  assert(a.resumo && (f ? f.espaco===a.id : nota),a.id);
+  const chamada=nota?`<span class="bil-letra">${h(nota)}</span>`:'';
+  const folha=f?`<figure>
+    <img loading="lazy" decoding="async" src="${await miniatura(f,360)}" width="${f.largura}" height="${f.altura}" alt="${h(f.legenda)}">
+    <figcaption>${chamada}
+      <a href="${h(f.origem)}" target="_blank" rel="noopener">${h(f.autor)}</a> · <a href="${h(f.licencaUrl)}" target="_blank" rel="noopener">${h(f.licenca)}</a> · miniatura
+    </figcaption>
+  </figure>`:`<div class="bil-pauta">${chamada}</div>`;
+  return `<div class="bil-postal">${folha}<p>${h(a.resumo)}</p></div>`;
+}
+
+export async function passeios({fichas,ler,h,fotos,lugares,publicar,ld,dominio,local}) {
   const cidade = ld?'Paraná':'Londrina';
   const ponte = ld?'https://teamoparana.com.br':'https://teamolondrina.com.br';
   const rotas = new Map(ler('roteiros').map(r=>[r.id,r]));
@@ -45,6 +59,11 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
     <a href="${ponte}/passeios/">Te Amo ${cidade} ${seta}</a></header>`;
   const papel = (x,n) => `<span class="bil-num">${ld?'LD':'PR'} · ${numero(n+1)}</span><span>${h(x.tempo)}</span>`;
   const credito = f => f ? `<small class="credito"><a href="${h(f.origem)}" target="_blank" rel="noopener">${h(f.autor)}</a> · <a href="${h(f.licencaUrl)}" target="_blank" rel="noopener">${h(f.licenca)}</a> · recorte</small>` : '<small class="credito">Ilustração · Te Amo Londrina</small>';
+  // A mesma parada pode aparecer em vários roteiros.
+  const postais=new Map();
+  for (const id of new Set([...rotas.values()].flatMap(r=>r.paradas))) {
+    postais.set(id,await postal(fichas.get(id),h));
+  }
   const cartoes=[];
   for (const [i,x] of escolhas.entries()) {
     const r=rotas.get(x.id), f=x.capa?fotos.get(x.capa):null;
@@ -106,17 +125,24 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
               <span id="aviso-envio" role="status"></span>
             </div>
           </div>
-          <ol aria-label="${estudo?'Lugares de estudo':'Paradas do passeio'}">
-            ${pontos.map((a,k)=>`<li data-ponto="${h(a.id)}" data-nome="${h(a.nomeCurto)}">
-              <a href="/lugar/${h(a.id)}/?passeio=${chave}">
-                <span class="bil-seq">${numero(k+1)}</span>
-                <span>${a.cidade?`<small>${h(a.cidade)}</small>`:''}${h(a.nome)}
-                  <b hidden data-carimbo>Carimbado</b>
-                </span>
-                <span class="bil-seta" aria-hidden="true">${seta}</span>
-              </a>
-            </li>`).join('')}
-          </ol>
+          <div class="bil-itinerario">
+            <div class="bil-modo">
+              <span>${numero(pontos.length)} ${estudo?'leituras':'paradas'}</span>
+              <label><input type="checkbox" aria-controls="paradas"> Álbum ilustrado</label>
+            </div>
+            <ol id="paradas" aria-label="${estudo?'Lugares de estudo':'Paradas do passeio'}">
+              ${pontos.map((a,k)=>`<li data-ponto="${h(a.id)}" data-nome="${h(a.nomeCurto)}">
+                <a href="/lugar/${h(a.id)}/?passeio=${chave}">
+                  <span class="bil-seq">${numero(k+1)}</span>
+                  <span>${a.cidade?`<small>${h(a.cidade)}</small>`:''}${h(a.nome)}
+                    <b hidden data-carimbo>Carimbado</b>
+                  </span>
+                  <span class="bil-seta" aria-hidden="true">${seta}</span>
+                </a>
+                ${postais.get(a.id)}
+              </li>`).join('')}
+            </ol>
+          </div>
         </section>
         <aside class="bil-linhas"><span>${h(x.pergunta)}</span></aside>
         <footer class="bil-papel"><div>Te Amo ${local} · ${r.paradas.length} ${estudo?'leituras':'paradas'}<br>${dominio.slice(8)+path}</div>
