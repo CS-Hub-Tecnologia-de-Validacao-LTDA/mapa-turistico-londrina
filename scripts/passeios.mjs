@@ -1,3 +1,4 @@
+import { preparar } from './lugares.mjs';
 import assert from 'node:assert/strict';
 import { renderSVG } from 'uqr';
 import { createCanvas,loadImage } from '@napi-rs/canvas';
@@ -47,7 +48,9 @@ export async function postal({a,fotosAqui,nota},h) {
   return `<div class="bil-postal">${folha}<p>${h(a.resumo)}</p></div>`;
 }
 
-export async function passeios({fichas,ler,h,fotos,lugares,publicar,ld,dominio,local}) {
+export async function passeios(ctx) {
+  const {ler,h,fotos,lugares,publicar,ld,dominio,local}=ctx;
+  const fichas=new Map(preparar(ctx).map(t=>[t.id,t]));
   const cidade = ld?'Paraná':'Londrina';
   const ponte = ld?'https://teamoparana.com.br':'https://teamolondrina.com.br';
   const rotas = new Map(ler('roteiros').map(r=>[r.id,r]));

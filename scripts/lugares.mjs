@@ -165,7 +165,6 @@ export async function lugaresDaEdicao(ctx) {
   }
   await indice({lista,local,outra,h,estilo,publicar});
   await bussola(ctx,lista,gravuras);
-  return porId;
 }
 
 async function indice({lista,local,outra,h,estilo,publicar}) {
