@@ -13,7 +13,7 @@
 #edicao.bussola #enviar{font-size:.8rem;min-height:44px;padding:.55rem .75rem;color:var(--sol)}
 .bs-nav #aviso-envio{width:100%;color:var(--sol)}
 .bs-rosa{display:block;width:100%;filter:drop-shadow(2px 6px 5px #2a160b47)}
-.bs-agulha{transform:rotate(var(--rumo,0deg));transform-box:view-box;transform-origin:0 0}
+.bs-agulha{transform:rotate(var(--rumo,0deg));transform-box:fill-box;transform-origin:50% 50%}
 .bs-mono,.bs-tempo,.bs-rotas small,.bs-escolher small,.bs-setas>span,.bs-opcoes small,.bs-fita small,.bs-fita span{font:500 .8rem/1.45 var(--legenda)}
 .bs-mono{letter-spacing:.08em;text-transform:uppercase;color:var(--acento)}
 .bs-tinta .bs-mono{color:var(--sol)}

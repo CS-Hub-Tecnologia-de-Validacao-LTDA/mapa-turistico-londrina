@@ -81,6 +81,7 @@ export function proximos({disponiveis,rotas,ld},origem) {
   });
 }
 
+// O círculo invisível de raio 84 centraliza a caixa da agulha assimétrica no pino.
 function rosa() {
   const pontas=Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45}) scale(${i%2?.68:1})">
     <path d="M0-77 11-10 0 0Z" fill="#ac6836"/><path d="M0-77 -11-10 0 0Z" fill="#f9dfab"/></g>`);
@@ -96,7 +97,7 @@ function rosa() {
    <g fill="#22423a" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="bold">
      <text y="-79" fill="#92351f">N</text><text x="87" y="7">L</text><text y="95">S</text><text x="-87" y="7">O</text>
    </g>
-   <g class="bs-agulha"><path fill="#183e38" d="M0 76 -9 0 0-7 9 0Z"/><path fill="#b6381a" d="M0-82 10 2 0-3-10 2Z"/>
+   <g class="bs-agulha"><circle r="84" fill="none"/><path fill="#183e38" d="M0 76 -9 0 0-7 9 0Z"/><path fill="#b6381a" d="M0-82 10 2 0-3-10 2Z"/>
      <path d="M0-82 10 2 0-3Z" fill="#872312"/><circle r="8" fill="#ffc97c" stroke="#6b3414" stroke-width="3"/></g>
   </svg>`;
 }
