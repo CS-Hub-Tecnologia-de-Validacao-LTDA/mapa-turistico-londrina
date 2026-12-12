@@ -78,6 +78,21 @@
 
           <!-- Barra compacta de controles do mapa -->
           <div class="mapa-controles-stack" id="mapa-controles-stack">
+            <button type="button" id="btn-buscar" class="mapa-ctrl-btn" aria-controls="painel-lateral">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+              Buscar
+            </button>
+            <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Perto de mim — localizar minha posição">
+              <span id="ico-gps" aria-hidden="true"></span>
+              <span class="ctrl-label">Perto de mim</span>
+            </button>
+            <div class="camadas-wrap">
+              <button type="button" class="mapa-ctrl-btn" id="btn-camadas" aria-label="Mais opções do mapa" aria-expanded="false" aria-controls="popover-camadas" title="Alternar camadas históricas e territoriais">
+                <span id="ico-layers" aria-hidden="true"></span>
+                <span class="ctrl-label">Mais opções</span>
+              </button>
+              <div class="camadas-popover" id="popover-camadas" hidden>
+                <div class="outras-acoes">
             <button type="button" class="mapa-ctrl-btn" id="btn-viagem" title="Viagem fotográfica" aria-label="Retomar a viagem fotográfica">
               <span id="ico-viagem" aria-hidden="true"></span><span class="ctrl-label">Viagem</span>
             </button>
@@ -85,10 +100,6 @@
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 6 10 3 16 6 22 3V18L16 21 10 18 3 21ZM10 3V10M16 6V12M4 17 9 12 13 16 16 13 21 17"/><circle cx="6.5" cy="9" r="1"/></svg>
               <span class="ctrl-label">Atlas</span>
             </a>
-            <button type="button" class="mapa-ctrl-btn" id="btn-onde-estou" title="Ver minha localização e lugares mais próximos" aria-label="Perto de mim — localizar minha posição">
-              <span id="ico-gps" aria-hidden="true"></span>
-              <span class="ctrl-label">Perto de mim</span>
-            </button>
             <button type="button" class="mapa-ctrl-btn" id="btn-ver-tudo" title="Centralizar em Londrina" aria-label="Centralizar em Londrina">
               <span id="ico-compass" aria-hidden="true"></span>
               <span class="ctrl-label">Centralizar</span>
@@ -97,12 +108,7 @@
               <span id="ico-satelite" aria-hidden="true"></span>
               <span class="ctrl-label">Satélite</span>
             </button>
-            <div class="camadas-wrap">
-              <button type="button" class="mapa-ctrl-btn" id="btn-camadas" aria-expanded="false" aria-controls="popover-camadas" title="Alternar camadas históricas e territoriais">
-                <span id="ico-layers" aria-hidden="true"></span>
-                <span class="ctrl-label">Camadas</span>
-              </button>
-              <div class="camadas-popover" id="popover-camadas" hidden>
+                </div>
                 <p class="camadas-titulo">Camadas do Atlas</p>
                 <label class="camada-toggle">
                   <input type="checkbox" id="chk-distritos" />
@@ -216,11 +222,17 @@
             <img class="selo" src="/carimbo.svg" width="160" alt="" />
           </figure>
         </div>
+        <aside class="retomada" hidden>
+          <a><span>Continuar minha viagem →</span><small></small></a>
+          <button type="button" aria-label="Esquecer histórico da viagem neste navegador" title="Esquecer histórico, mantendo carimbos e guardados">Esquecer</button>
+        </aside>
         <nav class="trilhos" aria-label="Páginas do caderno">
           <a href="https://teamolondrina.com.br/memoria/estacao/"><b>01</b>Memórias</a>
           <a href="/olhares/agua/"><b>02</b>Dois olhares</a>
           <a href="/atlas/"><b>03</b>Atlas de fotos</a>
           <a href="/passeios/"><b>04</b>Passeios</a>
+          <a href="/bussola/"><b>05</b>Bússola</a>
+          <a href="https://teamoparana.com.br/?escola=1"><b>06</b>Para a escola</a>
         </nav>
       </section>
       <section class="indice">

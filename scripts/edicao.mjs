@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { lugaresDaEdicao } from './lugares.mjs';
+import { miniaturas } from './miniaturas.mjs';
 import { atlas } from './atlas.mjs';
 import { passeios } from './passeios.mjs';
 import { imprimir } from './gravura.mjs';
@@ -73,6 +74,7 @@ async function publicar(tipo, slug, serie, titulo, descricao, etiqueta, foto, {v
   writeFileSync('dist'+path+'index.html',doc);
 }
 
+await miniaturas(fotos.values());
 await lugaresDaEdicao({ler,h,fotos,lugares,publicar,ld,dominio,local});
 for (const r of ler('roteiros')) {
   await publicar('roteiro',r.id,'Roteiros  /  '+local,r.nome,r.subtitulo,r.paradas.length+' paradas',r.paradas.map(primeiro).find(Boolean));

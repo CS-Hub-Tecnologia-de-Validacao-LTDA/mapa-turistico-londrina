@@ -7,6 +7,9 @@ export default defineConfig({
     sourcemap: false,
     target: 'es2022',
     chunkSizeWarningLimit: 1100,
+    modulePreload: {
+      resolveDependencies: (_, deps) => deps.filter(d => !/maplibre|Mapa2DFallback|Modal|displayQr/i.test(d)),
+    },
     rollupOptions: {
       output: {
         manualChunks: {

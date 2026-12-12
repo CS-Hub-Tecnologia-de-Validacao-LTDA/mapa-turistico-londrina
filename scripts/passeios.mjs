@@ -89,7 +89,8 @@ export async function passeios({ler,h,fotos,lugares,publicar,ld,dominio,local}) 
               <button type="button" hidden data-guardar aria-pressed="false">Guardar passeio</button>
             </div>
             <span class="bil-retorno" role="status"></span>
-            <a class="bil-salvos" href="/passeios/#guardados" hidden>Ver guardados neste navegador →</a>
+            <a data-continuar hidden></a><small data-seguinte></small>
+            <a class="bil-salvos" href="/passeios/#guardados">Ver guardados neste navegador →</a>
           </header>
         </div>
         <section class="bil-corpo">

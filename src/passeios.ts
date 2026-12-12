@@ -1,10 +1,11 @@
+import { normalizar, ultimaParada } from './lib/viagem';
 import { memoriaDaFicha } from './lib/memoria';
 import { carregarPassaporte } from './lib/passaporte';
 import { safeStorageGet } from './lib/html';
 
 const chave = (id: string) => 'te-amo:passeio:v1:' + id;
 const guardado = (id: string) => safeStorageGet('local', chave(id)) === '1';
-const normal = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const normal = normalizar;
 
 export function montarPasseios(el: HTMLElement) {
   const id = el.dataset.passeios!;
@@ -15,7 +16,6 @@ export function montarPasseios(el: HTMLElement) {
     imprimir.addEventListener('click',()=>window.print());
     const pontos = el.querySelectorAll<HTMLElement>('[data-ponto]');
     const msg = el.querySelector<HTMLElement>('.bil-retorno')!;
-    const salvos = el.querySelector<HTMLAnchorElement>('.bil-salvos')!;
     for (const ponto of pontos) {
       const memoria = memoriaDaFicha(ponto.dataset.ponto!);
       if (!memoria) continue;
@@ -29,24 +29,38 @@ export function montarPasseios(el: HTMLElement) {
     const atualizar = () => {
       msg.textContent = '';
       const salvo = guardado(id);
-      salvos.hidden = !salvo;
       btn.textContent = salvo ? 'Retirar dos guardados' : 'Guardar passeio';
       btn.setAttribute('aria-pressed',String(salvo));
       btn.title = salvo ? 'Tirar dos guardados' : 'Guardar neste navegador';
-      const { visitados } = carregarPassaporte();
+      const { visitados, leituras } = carregarPassaporte();
+      const ultima = ultimaParada(id);
+      const atual = Array.from(pontos).findIndex(p => p.dataset.ponto === ultima);
+      const acao = el.querySelector<HTMLAnchorElement>('[data-continuar]')!;
+      acao.hidden = atual < 0;
+      if (atual >= 0) {
+        const proxima = pontos[atual + 1];
+        acao.href = pontos[atual].querySelector('a')!.href;
+        acao.textContent = 'Retomar · ' + (atual + 1) + '/' + pontos.length + ' · ' + pontos[atual].dataset.nome;
+        el.querySelector<HTMLElement>('[data-seguinte]')!.textContent = proxima ? 'A seguir · ' + proxima.dataset.nome : 'Última parada';
+      } else el.querySelector<HTMLElement>('[data-seguinte]')!.textContent = '';
+      let lidos = 0;
       let n = 0;
       pontos.forEach(ponto=>{
-        const data = visitados[ponto.dataset.ponto!];
+        const pid = ponto.dataset.ponto!;
+        const leitura = leituras?.[pid];
+        const data = leitura || visitados[pid];
+        if (pid === ultima) ponto.setAttribute('aria-current', 'step');
+        else ponto.removeAttribute('aria-current');
         const marca = ponto.querySelector<HTMLElement>('[data-carimbo]')!;
         marca.hidden = !data;
         if (data) {
-          marca.textContent = 'Carimbado · ' + data.split('-').reverse().join('/');
-          n++;
+          marca.textContent = (leitura ? 'Lido · ' : 'Carimbado · ') + data.split('-').reverse().join('/');
+          if (leitura) lidos++; else n++;
         }
       });
       const total = el.querySelector<HTMLElement>('[data-resumo-passaporte]')!;
-      total.hidden = !n;
-      total.textContent = 'Passaporte · '+n+' de '+pontos.length+' carimbos';
+      total.hidden = !(n || lidos);
+      total.textContent = [n && ('Visitas · ' + n), lidos && ('Leituras · ' + lidos)].filter(Boolean).join(' / ');
     };
     btn.addEventListener('click',()=>{
       const remover = guardado(id);

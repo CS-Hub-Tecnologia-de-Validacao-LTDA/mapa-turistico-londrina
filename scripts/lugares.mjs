@@ -102,7 +102,7 @@ export async function lugaresDaEdicao(ctx) {
     const fontes=(d.fontes||[]).filter(s=>linkSeguro(s.url));
     const html=`<main id="edicao" class="retrato" data-retrato="${id}">
       <header class="rt-capa${f?'':' rt-gravura'}">
-        <img class="rt-fundo" fetchpriority="high" src="/${f?h(f.arquivo):gravuras.get(a.categoria).slice(1)}" alt="${f?h(f.legenda):''}">
+        <img class="rt-fundo" data-gravura="${gravuras.get(a.categoria)}" fetchpriority="high" src="/${f?h(f.arquivo):gravuras.get(a.categoria).slice(1)}" alt="${f?h(f.legenda):''}">
         <nav class="rt-topo"><a href="/">← Te Amo ${local}</a>${top}<button hidden id="enviar" aria-label="Compartilhar este lugar">${enviar}</button><span id="aviso-envio" role="status"></span></nav>
         <div class="rt-titulo">
           <div class="rt-num"><span>${sigla} · ${numero}</span> <i></i> ${h(localidade(t))}${estudo?' · Só leitura':''}</div>
@@ -115,6 +115,11 @@ export async function lugaresDaEdicao(ctx) {
           ${f?`<a href="/${h(f.arquivo)}" data-inteira aria-label="Ver a imagem inteira">${aumentar}</a>`:''}
         </div>
       </header>
+      <nav class="rt-atalhos" aria-label="Nesta página">
+        <a href="#informacoes">${estudo?'Para aprofundar':'Antes de ir'}</a>
+        ${t.irma?`<a data-irma href="${baseIrma}${endereco(t.irma)}">Te Amo ${irma} ↗</a>`:''}
+        <a href="#continuar">Continuar ↓</a>
+      </nav>
       <article id="historia" class="rt-pagina">
         <div class="rt-texto">
           <div class="rt-rubrica">${h(categoria)} · ${h(a.anoMarco.startsWith('Fase ')?regiao:a.anoMarco)}</div>
@@ -132,10 +137,10 @@ export async function lugaresDaEdicao(ctx) {
         <div class="rt-texto rt-conta">
           <h2>Da memória do lugar</h2><p>${h(d.voceSabia)}</p>
           ${memoria?`<a class="rt-ponte" href="${memoria}">Abrir a memória de Londrina ${seta}</a>`:''}
-          ${t.irma?`<a class="rt-ponte" href="${baseIrma}${endereco(t.irma)}">Este lugar no Te Amo ${irma} ${seta}</a>`:''}
+          ${t.irma?`<a class="rt-ponte" data-irma href="${baseIrma}${endereco(t.irma)}">Este lugar no Te Amo ${irma} ${seta}</a>`:''}
         </div>
       </article>
-      <section class="rt-agenda">
+      <section id="informacoes" class="rt-agenda">
         <div class="rt-texto">
           <h2>${estudo?'Para aprofundar':'Antes de ir'}</h2>
           <p>${h(d.dicaPratica)}</p>
@@ -148,11 +153,11 @@ export async function lugaresDaEdicao(ctx) {
         </div>
         <div class="rt-passaporte">${f?mapaLocal:''}
           ${!estudo?`<a href="/bussola/${ld?id:cidadeSlug(a.cidade)}/">${ld?'Descobrir por perto':'Sair de '+h(a.cidade)} ${seta}</a>`:''}
-          ${!estudo?`<button type="button" data-carimbar aria-pressed="false" hidden><img alt="" width="70" height="70" src="/carimbo.svg"><span>Carimbar visita no passaporte</span></button><small role="status"></small>`:''}
+          <button type="button" data-carimbar aria-pressed="false" hidden>${estudo?'':'<img alt="" width="70" height="70" src="/carimbo.svg">'}<span>${estudo?'Marcar como lido':'Carimbar visita no passaporte'}</span></button><small role="status"></small>
           ${f?`<a href="/atlas/#lugar-${id}">${estudo?'Ver no acervo':'Abrir o atlas de fotos'} ${seta}</a>`:''}
         </div>
       </section>
-      <nav class="rt-proximo" aria-label="Continuar a leitura">
+      <nav id="continuar" class="rt-proximo" aria-label="Continuar a leitura">
         ${navegacao(t,percurso)}
         ${rotasAqui.filter(r=>r!==percurso).map(r=>`<template>${navegacao(t,r)}</template>`).join('')}
         <footer><a href="/lugares/">Lugares</a><a href="/passeios/">Passeios</a>${outra}</footer>

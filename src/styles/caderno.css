@@ -88,3 +88,45 @@
 .mapa2d-root .mapa-cluster-btn:before{content:'';position:absolute;inset:2px;border:1px dashed #ffda9f;border-radius:50%;pointer-events:none}
 .mapa2d-root .mapa2d-ctrl-nav{background:var(--papel) var(--fibra);border-radius:2px;border:1px solid var(--fio)}
 .mapa2d-root .mapa2d-ctrl-btn{color:var(--tinta)}
+
+#btn-buscar{background:var(--tinta);color:#fffaf0;font-weight:700}
+.mapa-controles-stack .mapa-ctrl-btn{min-height:44px;min-width:44px}
+.mapa-controles-stack .ctrl-label{display:inline!important}
+.outras-acoes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.outras-acoes .mapa-ctrl-btn{padding:7px;justify-content:center}
+.camadas-popover{width:min(300px,calc(100vw - 20px));max-height:calc(100dvh - 270px);overflow-y:auto}
+.camadas-popover label{min-height:44px}
+#app .maplibregl-ctrl-group button,#app .mapa2d-ctrl-btn,
+#app :is(.regiao-pill,.chip-momento,.chip-cat,.link-limpar,.ficha-foto-nav,.ficha-fechar-desktop,.ficha-voltar-mobile,.btn-icone-discreto){min-width:44px;min-height:44px}
+#app .ficha-grade-pratica{margin:1rem 0}
+#app :is(.ler-historia,.volta-guia){display:flex;align-items:center;min-height:44px}
+.pass-leituras a{display:block;color:var(--tinta);padding:.8rem 0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:959px){
+  #app .painel-lateral{height:min(79dvh,100%);max-height:100%}
+  #app .painel-lateral.is-expanded.is-meio{height:min(53dvh,100%)}
+  #app .painel-lateral.is-expanded.is-buscando{height:100%}
+  #app .mapa-ctrl-btn{font-size:.78rem;padding:8px}
+  #app .mapa-controles-stack{max-width:calc(100vw - 20px)}
+  #app .mapa-controles-stack:has(.camadas-popover:not([hidden])){z-index:35}
+  #app .painel-mobile-handle{min-height:44px}
+  #app #input-busca{font-size:16px}
+  #app .ficha-drawer.is-open{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:370px){
+  #app #btn-onde-estou .ctrl-label{display:none!important}
+  #app .mapa-controles-stack{gap:5px}
+}
+@media(max-height:520px) and (max-width:959px){
+  #app .camadas-popover{position:fixed;top:5px;right:6px;max-height:calc(100dvh - 12px)}
+  #app .painel-lateral.is-expanded{height:100%}
+  #app .painel-lateral.is-expanded.is-meio{height:80%}
+}
+
+#app .ficha-foto-credito :is(a,button){display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+#app .ficha-foto-credito{white-space:normal;line-height:1.4;bottom:0}
+#app .mapa-pin-btn{min-width:32px;min-height:32px;justify-content:flex-end}
+#app .link-limpar{min-height:44px}
+#app .mapa-cluster-btn{min-width:44px;min-height:44px}
+@media(prefers-reduced-motion:reduce){
+  #app .ficha-drawer,#app .painel-lateral{transition:none!important}
+}

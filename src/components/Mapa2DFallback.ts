@@ -1114,13 +1114,13 @@ export class Mapa2DFallback {
       return a.atrativo.id.localeCompare(b.atrativo.id);
     });
 
-    const raioMin = this.zoom >= 14.4 ? 28 : 20;
+    const raioMin = this.zoom >= 14.4 ? 38 : 32;
     const colocados: Array<{ x: number; y: number; raio: number }> = [];
 
     // Pré-semeia os centróides dos clusters ativos como obstáculos para nenhum pino avulso ficar sob um badge
     for (const cl of this.clusters) {
       const [cwx, cwy] = lngLatToWorld(cl.coords[0], cl.coords[1], this.zoom);
-      colocados.push({ x: cwx, y: cwy, raio: 26 });
+      colocados.push({ x: cwx, y: cwy, raio: 48 });
     }
 
     for (const reg of lista) {
@@ -1180,7 +1180,7 @@ export class Mapa2DFallback {
     for (const cl of this.clusters) {
       const sx = cl.mx0 * scaleZoom + offX;
       const sy = cl.my0 * scaleZoom + offY;
-      const visivel = sx >= -48 && sx <= this.width + 48 && sy >= -48 && sy <= this.height + 48;
+      const visivel = sx >= 0 && sx <= this.width && sy >= 0 && sy <= this.height;
       if (!visivel) {
         if (cl.root.style.display !== 'none') cl.root.style.display = 'none';
       } else {
@@ -1268,7 +1268,48 @@ export class Mapa2DFallback {
         else buckets.set(key, [a]);
       }
 
+      interface GrupoCluster {
+        itens: Atrativo[];
+        wx: number;
+        wy: number;
+      }
+      const gruposBrutos: GrupoCluster[] = [];
       for (const grupo of buckets.values()) {
+        let sx = 0;
+        let sy = 0;
+        for (const g of grupo) {
+          const [gx, gy] = lngLatToWorld(g.coords[0], g.coords[1], zoomGrade);
+          sx += gx;
+          sy += gy;
+        }
+        gruposBrutos.push({ itens: [...grupo], wx: sx / grupo.length, wy: sy / grupo.length });
+      }
+
+      const DIST_MERGE_SQ = 44 * 44;
+      let fundiu = true;
+      while (fundiu) {
+        fundiu = false;
+        for (let i = 0; i < gruposBrutos.length; i++) {
+          for (let j = i + 1; j < gruposBrutos.length; j++) {
+            const dx = gruposBrutos[i].wx - gruposBrutos[j].wx;
+            const dy = gruposBrutos[i].wy - gruposBrutos[j].wy;
+            if (dx * dx + dy * dy < DIST_MERGE_SQ) {
+              const n1 = gruposBrutos[i].itens.length;
+              const n2 = gruposBrutos[j].itens.length;
+              const tot = n1 + n2;
+              gruposBrutos[i].wx = (gruposBrutos[i].wx * n1 + gruposBrutos[j].wx * n2) / tot;
+              gruposBrutos[i].wy = (gruposBrutos[i].wy * n1 + gruposBrutos[j].wy * n2) / tot;
+              gruposBrutos[i].itens.push(...gruposBrutos[j].itens);
+              gruposBrutos.splice(j, 1);
+              fundiu = true;
+              break;
+            }
+          }
+          if (fundiu) break;
+        }
+      }
+
+      for (const { itens: grupo } of gruposBrutos) {
         if (grupo.length === 1) {
           avulsos.push(grupo[0]);
         } else {

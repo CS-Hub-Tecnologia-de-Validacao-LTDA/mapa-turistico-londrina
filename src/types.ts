@@ -61,6 +61,7 @@ export interface OdsInfo {
 }
 
 export interface FotoRegistro {
+  arquivoThumb?: string;
   id: string;
   espaco: string;
   epoca: 'atual';
@@ -84,6 +85,7 @@ export interface DepoimentoLocal {
 }
 
 export interface Atrativo {
+  modoLeitura?: boolean;
   id: string;
   nome: string;
   nomeCurto: string;
@@ -117,6 +119,7 @@ export interface Atrativo {
 }
 
 export interface Roteiro {
+  somenteLeitura?: boolean;
   id: string;
   nome: string;
   subtitulo: string;
@@ -140,5 +143,6 @@ export interface FonteReferencia {
 }
 
 export interface EstadoPassaporte {
+  leituras?: Record<string, string>;
   visitados: Record<string, string>; // atrativoId -> YYYY-MM-DD
 }

@@ -28,7 +28,7 @@ export function linkDoGuia(estado: URL) {
     url.pathname = '/' + chave + '/' + id + (verso ? '/verso/' : '/');
     params.delete(chave);
     if (verso) params.delete('verso');
-    params.delete('mapa');
+    if (chave !== 'lugar') params.delete('mapa');
     return url;
   }
   if (!abreAtlas(params)) params.set('mapa','1');

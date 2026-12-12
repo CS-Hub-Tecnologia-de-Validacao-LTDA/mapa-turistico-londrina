@@ -25,6 +25,9 @@ export const ROTEIROS = roteirosRaw as Roteiro[];
 export const ODS_LISTA = odsRaw as OdsInfo[];
 export const FONTES = fontesRaw as FonteReferencia[];
 export const FOTOS = (fotosRaw as { fotos: FotoRegistro[] }).fotos;
+if ((import.meta as ImportMeta & {env?: {PROD: boolean}}).env?.PROD) {
+  for (const f of FOTOS) f.arquivoThumb = 'fotos/thumbs/' + f.id + '.webp';
+}
 export const POLITICA_FOTOS = (fotosRaw as { politica: string }).politica;
 
 export const ATRATIVOS_POR_ID = new Map<string, Atrativo>(ATRATIVOS.map((a) => [a.id, a]));
@@ -53,6 +56,7 @@ export function todasFotosDoAtrativo(atrativo: Atrativo): FotoRegistro[] {
 }
 
 export function urlComoChegar(atrativo: Atrativo, app: 'google' | 'waze' | 'osm' = 'google'): string {
+  if (atrativo.modoLeitura) return '';
   const [lng, lat] = atrativo.coords;
   if (app === 'waze') {
     return `https://waze.com/ul?ll=${lat},${lng}&navigate=yes`;
@@ -64,6 +68,7 @@ export function urlComoChegar(atrativo: Atrativo, app: 'google' | 'waze' | 'osm'
 }
 
 export function urlRoteiroGoogleMaps(roteiro: Roteiro): string {
+  if (roteiro.somenteLeitura || roteiro.paradas.some(id => ATRATIVOS_POR_ID.get(id)?.modoLeitura)) return '';
   const pontos = roteiro.paradas
     .map((id) => ATRATIVOS_POR_ID.get(id))
     .filter((a): a is Atrativo => Boolean(a));
