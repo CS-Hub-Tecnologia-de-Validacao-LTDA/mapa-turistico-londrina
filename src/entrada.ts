@@ -74,10 +74,8 @@ if (retrato && abreAtlas(new URLSearchParams(location.search))) {
       if (percurso && percurso === url.searchParams.get('passeio')) partilha.searchParams.set('passeio', percurso);
       if (bussola) {
         const { temaAtivo, alvoAtivo } = bussola.dataset;
-        if (temaAtivo && alvoAtivo) {
-          partilha.searchParams.set('tema', temaAtivo);
-          partilha.searchParams.set('ver', alvoAtivo);
-        }
+        if (temaAtivo && (alvoAtivo || temaAtivo !== 'tudo')) partilha.searchParams.set('tema', temaAtivo);
+        if (alvoAtivo) partilha.searchParams.set('ver', alvoAtivo);
       }
       const link = partilha.href;
       try {
