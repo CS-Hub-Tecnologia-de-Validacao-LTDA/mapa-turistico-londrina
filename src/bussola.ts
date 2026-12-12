@@ -4,20 +4,58 @@ import { carregarPassaporte } from './lib/passaporte';
 const normal = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
   .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+// Transportar só o tema público, sem a busca ou a sugestão da partida anterior.
+function levarTema(link: HTMLAnchorElement, tema: string) {
+  link.search = tema === 'tudo' ? '' : new URLSearchParams({tema}).toString();
+}
+
 function abrirIndice(raiz: HTMLElement) {
   const form = raiz.querySelector('form')!;
   const input = form.querySelector('input')!;
   const lista = raiz.querySelector('.bs-opcoes')!;
   const atalhos = raiz.querySelector<HTMLElement>('.bs-atalhos')!;
+  const escolha = raiz.querySelector<HTMLElement>('.bs-temas')!;
+  const botoes = [...escolha.querySelectorAll<HTMLButtonElement>('[data-tema-bs]')];
+  const atalhosDePartida = raiz.querySelectorAll<HTMLAnchorElement>('.bs-atalhos a, .bs-fim a[href*="/bussola/"]');
   const opcoes = [...lista.querySelectorAll<HTMLAnchorElement>('[data-opcao]')].map(a => ({
+    previa: document.createElement('span'),
+    ideias: JSON.parse(a.dataset.ideias!) as string[],
     a, nome: normal(a.querySelector('strong')!.textContent!), busca: normal(a.dataset.opcao!),
   }));
+  function selecionar(botao: HTMLButtonElement, trocar = false) {
+    const tema = botao.dataset.temaBs!;
+    const indice = botoes.indexOf(botao);
+    for (const btn of botoes) btn.setAttribute('aria-pressed', String(btn === botao));
+    for (const {a, previa, ideias} of opcoes) {
+      previa.textContent = ideias[indice];
+      levarTema(a, tema);
+    }
+    atalhosDePartida.forEach(a => levarTema(a, tema));
+    raiz.dataset.temaAtivo = tema;
+    if (trocar) {
+      const url = new URL(location.href);
+      if (tema === 'tudo') url.searchParams.delete('tema');
+      else url.searchParams.set('tema', tema);
+      history.replaceState(history.state, '', url);
+    }
+  }
+  for (const {a, previa} of opcoes) {
+    previa.className = 'bs-previa';
+    a.append(previa);
+  }
+  for (const btn of botoes) btn.onclick = () => selecionar(btn, true);
+  const pedido = new URLSearchParams(location.search).get('tema');
+  selecionar(botoes.find(btn => btn.dataset.temaBs === pedido) ?? botoes[0]);
+  escolha.hidden = false;
+  const aviso = raiz.querySelector<HTMLElement>('.bs-aviso')!;
+
   function pesquisar() {
     const q = normal(input.value);
     const peso = (nome: string) => nome === q ? 3 : nome.startsWith(q) ? 2 : nome.includes(q) ? 1 : 0;
     const resultado = q ? opcoes.filter(o => o.busca.includes(q))
       .sort((a,b) => peso(b.nome) - peso(a.nome)) : opcoes;
     atalhos.hidden = !!q;
+    aviso.hidden = !resultado.length;
     lista.replaceChildren(...resultado.map(o => o.a));
     form.querySelector('small')!.textContent = resultado.length
       ? resultado.length + (resultado.length === 1 ? ' opção' : ' opções')
@@ -68,6 +106,9 @@ export function abrirBussola(raiz: HTMLElement) {
     if (cenas.firstElementChild !== atual) cenas.replaceChildren(atual);
     if (painel.firstElementChild !== folha) painel.replaceChildren(folha);
     carimbos();
+    for (const a of raiz.querySelectorAll<HTMLAnchorElement>('.bs-origem a, .bs-fim a[href*="/bussola/"], .bs-perto')) {
+      levarTema(a, id);
+    }
     for (const btn of botoes) btn.setAttribute('aria-pressed', String(btn.dataset.temaBs === id));
     links.forEach((l,i) => l.setAttribute('aria-current', String(i === indice)));
     const rumo = atual.dataset.graus!;

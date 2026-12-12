@@ -81,6 +81,16 @@ export function proximos({disponiveis,rotas,ld},origem) {
   });
 }
 
+// Usar a escolha editorial da página de chegada, que pode priorizar uma foto.
+// Só o texto vai para o índice, sem coordenadas, imagens ou um segundo cálculo.
+export function sugestoes(grupos,ld) {
+  return grupos.map(({destaques:[{t,texto,local}]})=>{
+    const outraCidade=!ld && !local && !t.titulo.endsWith(' de '+t.a.cidade);
+    const onde=outraCidade?' · '+t.a.cidade:'';
+    return t.titulo+onde+' · '+texto.split(' · ')[0];
+  });
+}
+
 // O círculo invisível de raio 84 centraliza a caixa da agulha assimétrica no pino.
 function rosa() {
   const pontas=Array.from({length:8},(_,i)=>`<g transform="rotate(${i*45}) scale(${i%2?.68:1})">
@@ -119,7 +129,12 @@ export async function bussola(ctx,lista,gravuras) {
   const descricao=ld?'Escolha um lugar de Londrina para descobrir o que há por perto.':'Escolha uma das 399 cidades e encontre lugares e passeios a partir dela.';
   const termo=ld?'lugar':'cidade';
   const caminho=o=>base+o.slug+'/';
-  const entrada=o=>`<a href="${caminho(o)}" data-opcao="${h([o.nome,o.completo,o.area].join(' '))}">
+  const filtros=`<div class="bs-temas" hidden role="group" aria-label="Tipo de lugar">
+          ${temas.map(([id,nome])=>`<button type="button" data-tema-bs="${id}">${nome}</button>`).join('')}
+        </div>`;
+  const grupos=new Map(origens.map(o=>[o,proximos(rede,o)]));
+  const entrada=o=>`<a href="${caminho(o)}" data-opcao="${h([o.nome,o.completo,o.area].join(' '))}"
+    data-ideias="${h(JSON.stringify(sugestoes(grupos.get(o),ld)))}">
     <strong>${h(o.nome)}</strong><small>${ld?'':'Região de '}${h(o.area)}</small><b aria-hidden="true">→</b></a>`;
   const indice=`<main id="edicao" class="bussola" data-bussola="indice">
     <header class="bs-tinta">${cabeca}
@@ -128,6 +143,7 @@ export async function bussola(ctx,lista,gravuras) {
           <h1>De onde<br>você sai?</h1><p>${descricao}</p>
         </div>${rosa()}
       </div>
+      ${filtros}
     </header>
     <section class="bs-escolher">
       <form hidden role="search"><label for="bs-busca">Ponto de partida</label>
@@ -139,6 +155,7 @@ export async function bussola(ctx,lista,gravuras) {
         const o=origens.find(o=>o.slug===id);
         return `<a href="${caminho(o)}">${h(o.nome)}</a>`;
       }).join('')}</nav>
+      <p hidden class="bs-aviso">${ld?'Cada ponto traz uma ideia de passeio e a distância em linha reta até lá.':'As distâncias partem da sede de cada cidade, em linha reta. A sugestão pode ficar em outro município.'}</p>
       <div class="bs-opcoes">${origens.map(entrada).join('')}</div>
     </section>${rodape}
   </main>`;
@@ -179,7 +196,7 @@ export async function bussola(ctx,lista,gravuras) {
   </div>`;
 
   for (const o of origens) {
-    const opcoes=proximos(rede,o);
+    const opcoes=grupos.get(o);
     const [inicial,...outras]=opcoes;
     const {t,rumo}=inicial.destaques[0];
     const daCidade=ld?[]:lista.filter(t=>t.a.cidade===o.nome);
@@ -188,9 +205,7 @@ export async function bussola(ctx,lista,gravuras) {
       <header class="bs-tinta">${cabeca}
         <div class="bs-origem"><div><span class="bs-mono">Bússola · Ponto de partida</span><h1>${h(o.nome)}</h1></div>
           <a href="${base}">Trocar ${termo} →</a></div>
-        <div class="bs-temas" hidden role="group" aria-label="Tipo de lugar">
-          ${opcoes.map(l=>`<button type="button" data-tema-bs="${l.id}">${l.nome}</button>`).join('')}
-        </div>
+        ${filtros}
       </header>
       <div class="bs-palco">
         <div class="bs-relogio${rumo===null?' bs-sem-rumo':''}" style="--rumo:${rumo??0}deg">${rosa()}</div>
